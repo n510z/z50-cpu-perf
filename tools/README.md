@@ -10,18 +10,18 @@ The `tools/` folder holds the sources, builds and host stands of probes for the 
 
 | Folder | Purpose | Files |
 |---|---|---|
-| `hwprobe/` | **HWPROBE 4** — the big survey of the main processor: ID registers, caches, GIC, translation table, frequency, memory speed, state (Secure/Non-secure), L1 prefetch | `hwprobe.c`, `build_hwprobe.py`, `test_hwprobe.py` |
-| `hwprobe5/` | **HWPROBE 5** — a one-run verdict on the presence of FPU/NEON (line `FPU_PRESENT=`) | `hwprobe5.c`, `build_hwprobe5.py`, `test_hwprobe5.py`, `HWPROBE5.NKA` |
-| `clkprobe/` | **CLKPROBE** — read-only probe of the clock windows in the stock firmware | `clkprobe.c`, `build_clkprobe.py`, `CLKPROBE.NKA` |
-| `pgdump/` | scripts for the camera dump of the clock pages (`z50_stages.pgdump=1`) | `extract_pgdump.py`, `oc_check.py` |
-| `ui-candidates/` | the patch with the UI speed-up candidates (C3, C4) for the sibling repo z50-linux | `ui-candidates.patch`, `r98-ui-candidates.diff` — see [tools/ui-candidates/README](ui-candidates/README.md) |
+| [`hwprobe/`](hwprobe/) | **HWPROBE 4** — the big survey of the main processor: ID registers, caches, GIC, translation table, frequency, memory speed, state (Secure/Non-secure), L1 prefetch | [`hwprobe.c`](hwprobe/hwprobe.c), [`build_hwprobe.py`](hwprobe/build_hwprobe.py), [`test_hwprobe.py`](hwprobe/test_hwprobe.py) |
+| [`hwprobe5/`](hwprobe5/) | **HWPROBE 5** — a one-run verdict on the presence of FPU/NEON (line `FPU_PRESENT=`) | `hwprobe5.c`, `build_hwprobe5.py`, `test_hwprobe5.py`, `HWPROBE5.NKA` |
+| [`clkprobe/`](clkprobe/) | **CLKPROBE** — read-only probe of the clock windows in the stock firmware | [`clkprobe.c`](clkprobe/clkprobe.c), `build_clkprobe.py`, `CLKPROBE.NKA` |
+| [`pgdump/`](pgdump/) | scripts for the camera dump of the clock pages (`z50_stages.pgdump=1`) | [`extract_pgdump.py`](pgdump/extract_pgdump.py), [`oc_check.py`](pgdump/oc_check.py) |
+| [`ui-candidates/`](ui-candidates/) | the patch with the UI speed-up candidates (C3, C4) for the sibling repo z50-linux | [`ui-candidates.patch`](ui-candidates/ui-candidates.patch), [`r98-ui-candidates.diff`](ui-candidates/r98-ui-candidates.diff) — see [tools/ui-candidates/README](ui-candidates/README.md) |
 
 ## Ready artifacts — our own builds
 
 | File | Size | sha256 | Origin | On the camera |
 |---|---|---|---|---|
-| `tools/hwprobe5/HWPROBE5.NKA` | 5852 B | `46df911c9a757bd7f33873d10bdc97afc307769b72d0ad71627ebf382a7159bd` | built from `hwprobe5.c` in this folder (NKA1: image 5800 B, bss 65588 B, entry `0xa3d`, 106 relocations). A rebuild on 2026-12-05 from the source in the repo gave a byte-identical file | **never run** [PLANNED] |
-| `tools/clkprobe/CLKPROBE.NKA` | 2360 B | `7bbf81a1a063a47c8b2f9411ff13cbb8cf8e1146ca167f8f60dfbff4c74e5269` | built from `clkprobe.c` in this folder (NKA1: image 2308 B, bss 65568 B, entry `0x40d`, 39 relocations). A rebuild on 2026-12-05 gave a byte-identical file | **never run** [PLANNED] |
+| [`tools/hwprobe5/HWPROBE5.NKA`](hwprobe5/HWPROBE5.NKA) | 5852 B | `46df911c9a757bd7f33873d10bdc97afc307769b72d0ad71627ebf382a7159bd` | built from `hwprobe5.c` in this folder (NKA1: image 5800 B, bss 65588 B, entry `0xa3d`, 106 relocations). A rebuild on 2026-12-05 from the source in the repo gave a byte-identical file | **never run** [PLANNED] |
+| [`tools/clkprobe/CLKPROBE.NKA`](clkprobe/CLKPROBE.NKA) | 2360 B | `7bbf81a1a063a47c8b2f9411ff13cbb8cf8e1146ca167f8f60dfbff4c74e5269` | built from [`clkprobe.c`](clkprobe/clkprobe.c) in this folder (NKA1: image 2308 B, bss 65568 B, entry `0x40d`, 39 relocations). A rebuild on 2026-12-05 gave a byte-identical file | **never run** [PLANNED] |
 
 There is no ready HWPROBE 4 file in the repo (the collection keeps the source only). `build_hwprobe.py` produces 16,352 B, sha256 `61c6e9bfa6c0b1cd53020642b0e8574a8a5e2fca24ec11027197acd6bfc480d9` — byte-identical to the file kept in the project workspace since 2026-11-14; this is the probe version that produced the [CAM] evidence in the documents.
 
@@ -57,7 +57,7 @@ python -I -B -X utf8 tools/pgdump/extract_pgdump.py <camera transcript> <out.txt
 python -I -B -X utf8 tools/pgdump/oc_check.py <HWBOOT.BIN> <EG.bin>
 ```
 
-`extract_pgdump.py` (standard library only) extracts the dump of non-zero words of the system pages from a camera log — this is how `data/pgdump-r89-20261203-clock-pages.txt` was obtained. `oc_check.py` is a spot-check of static claims about the clock windows by disassembly; it needs the `capstone` package and two firmware images (the bootloader dump and EG), which are not part of the repo.
+`extract_pgdump.py` (standard library only) extracts the dump of non-zero words of the system pages from a camera log — this is how [`data/pgdump-r89-20261203-clock-pages.txt`](../data/pgdump-r89-20261203-clock-pages.txt) was obtained. `oc_check.py` is a spot-check of static claims about the clock windows by disassembly; it needs the `capstone` package and two firmware images (the bootloader dump and EG), which are not part of the repo.
 
 ## Status legend
 

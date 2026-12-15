@@ -29,7 +29,7 @@ Legend: **[CAM]** — measured on the real camera (logs/probes, line given); **[
 | Stock SCTLR | `0x00C5187D` | [CAM] | HWPROBE-4 |
 | Mode | **Secure** (SCR readable without exception: `SCR=00000000`, `STATE=SECURE`; an NSACR write does not trap on either core) | [CAM] | `HWPROBE-4:460-462`; Linux run28 `KERNLOG.TXT:52,58` ("write accepted: CPU is Secure") |
 | GIC | CBAR = `0x04300000` | [CAM] | HWPROBE-4 |
-| RAM | 2 GiB at `0x80000000–0xFFFFFFFF`; the first ~7 MB of firmware executes from a writable RAM copy at `0xCC400000` | [CAM] | project logs/dumps (document `01-HARDWARE-LIMITS-RU.md` of the project workspace, not included in the repo) |
+| RAM | 2 GiB at `0x80000000–0xFFFFFFFF`; the first ~7 MB of firmware executes from a writable RAM copy at `0xCC400000` | [CAM] | project logs/dumps (document [`01-HARDWARE-LIMITS-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/01-HARDWARE-LIMITS-RU.md) of the project workspace, not included in the repo) |
 
 ## 4. L1 prefetch (ACTLR) — already active under Linux
 
@@ -52,9 +52,9 @@ The key practical fact of the research series of 2026-12-04:
 
 Documents and logs of the project workspace; they are not part of the repo, except for the copies under `tools/` and `data/`.
 
-- workspace: `Z:\proshivka\isledovania\2026-12-04-CPU-VFP-NEON-CLOCK-ITOGI-RU.md` — merged report of the research series of 2026-12-04.
+- workspace: [`Z:\proshivka\isledovania\2026-12-04-CPU-VFP-NEON-CLOCK-ITOGI-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-CPU-VFP-NEON-CLOCK-ITOGI-RU.md) — merged report of the research series of 2026-12-04.
 - workspace: `Z:\proshivka\mv10\evidence\camera\HWPROBE-{1,3,4}-2026-11-14.TXT` — raw camera logs (the `HWPROBE-4:N` lines in the tables above).
 - workspace: `Z:\proshivka\mv10\apps\hwprobe\hwprobe.c`, scripts `Z:\proshivka\mv10\apps\build_hwprobe.py` and `Z:\proshivka\mv10\apps\test_hwprobe.py` — source of the camera probe, its build script and its stand; copies in [tools/hwprobe/](../tools/README.md).
-- workspace: `Z:\proshivka\mv10\docs\01-HARDWARE-LIMITS-RU.md` and `Z:\proshivka\mv10\evidence\irq-name-table-z50-z6-z30.txt` — the RAM map and the IRQ tables.
+- workspace: [`Z:\proshivka\mv10\docs\01-HARDWARE-LIMITS-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/01-HARDWARE-LIMITS-RU.md) and `Z:\proshivka\mv10\evidence\irq-name-table-z50-z6-z30.txt` — the RAM map and the IRQ tables.
 - workspace: `Z:\proshivka\линукс\out\camera-runs\run28-20261122-150326\KERNLOG.TXT` and `Z:\proshivka\линукс\out\camera-runs\run43-20261123-003209\KERNLOG.TXT` — Linux kit logs.
-- workspace: `Z:\proshivka\mv10\docs\08-HWPROBE-AND-LINUX-RU.md` — probe and methodology write-up.
+- workspace: [`Z:\proshivka\mv10\docs\08-HWPROBE-AND-LINUX-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/08-HWPROBE-AND-LINUX-RU.md) — probe and methodology write-up.

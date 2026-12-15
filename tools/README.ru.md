@@ -10,18 +10,18 @@
 
 | Папка | Назначение | Файлы |
 |---|---|---|
-| `hwprobe/` | **HWPROBE 4** — большой щуп главного процессора: ID-регистры, кэши, GIC, таблица трансляции, частота, скорость памяти, state (Secure/Non-secure), предвыборка L1 | `hwprobe.c`, `build_hwprobe.py`, `test_hwprobe.py` |
-| `hwprobe5/` | **HWPROBE 5** — вердикт о наличии FPU/NEON одним прогоном (строка `FPU_PRESENT=`) | `hwprobe5.c`, `build_hwprobe5.py`, `test_hwprobe5.py`, `HWPROBE5.NKA` |
-| `clkprobe/` | **CLKPROBE** — щуп только на чтение: тактовые окна в стоковой прошивке | `clkprobe.c`, `build_clkprobe.py`, `CLKPROBE.NKA` |
-| `pgdump/` | скрипты для камерного дампа тактовых страниц (`z50_stages.pgdump=1`) | `extract_pgdump.py`, `oc_check.py` |
-| `ui-candidates/` | патч с кандидатами ускорения UI (C3, C4) для соседнего репозитория z50-linux | `ui-candidates.patch`, `r98-ui-candidates.diff` — см. [tools/ui-candidates/README](ui-candidates/README.ru.md) |
+| [`hwprobe/`](hwprobe/) | **HWPROBE 4** — большой щуп главного процессора: ID-регистры, кэши, GIC, таблица трансляции, частота, скорость памяти, state (Secure/Non-secure), предвыборка L1 | [`hwprobe.c`](hwprobe/hwprobe.c), [`build_hwprobe.py`](hwprobe/build_hwprobe.py), [`test_hwprobe.py`](hwprobe/test_hwprobe.py) |
+| [`hwprobe5/`](hwprobe5/) | **HWPROBE 5** — вердикт о наличии FPU/NEON одним прогоном (строка `FPU_PRESENT=`) | `hwprobe5.c`, `build_hwprobe5.py`, `test_hwprobe5.py`, `HWPROBE5.NKA` |
+| [`clkprobe/`](clkprobe/) | **CLKPROBE** — щуп только на чтение: тактовые окна в стоковой прошивке | [`clkprobe.c`](clkprobe/clkprobe.c), `build_clkprobe.py`, `CLKPROBE.NKA` |
+| [`pgdump/`](pgdump/) | скрипты для камерного дампа тактовых страниц (`z50_stages.pgdump=1`) | [`extract_pgdump.py`](pgdump/extract_pgdump.py), [`oc_check.py`](pgdump/oc_check.py) |
+| [`ui-candidates/`](ui-candidates/) | патч с кандидатами ускорения UI (C3, C4) для соседнего репозитория z50-linux | [`ui-candidates.patch`](ui-candidates/ui-candidates.patch), [`r98-ui-candidates.diff`](ui-candidates/r98-ui-candidates.diff) — см. [tools/ui-candidates/README](ui-candidates/README.ru.md) |
 
 ## Готовые артефакты — наши собственные сборки
 
 | Файл | Размер | sha256 | Происхождение | На камере |
 |---|---|---|---|---|
-| `tools/hwprobe5/HWPROBE5.NKA` | 5852 Б | `46df911c9a757bd7f33873d10bdc97afc307769b72d0ad71627ebf382a7159bd` | собран из `hwprobe5.c` в этой папке (NKA1: образ 5800 Б, bss 65588 Б, точка входа `0xa3d`, 106 релокаций). Пересборка 2026-12-05 из исходника репозитория дала байт-в-байт тот же файл | **не запускался ни разу** [PLANNED] |
-| `tools/clkprobe/CLKPROBE.NKA` | 2360 Б | `7bbf81a1a063a47c8b2f9411ff13cbb8cf8e1146ca167f8f60dfbff4c74e5269` | собран из `clkprobe.c` в этой папке (NKA1: образ 2308 Б, bss 65568 Б, точка входа `0x40d`, 39 релокаций). Пересборка 2026-12-05 дала байт-в-байт тот же файл | **не запускался ни разу** [PLANNED] |
+| [`tools/hwprobe5/HWPROBE5.NKA`](hwprobe5/HWPROBE5.NKA) | 5852 Б | `46df911c9a757bd7f33873d10bdc97afc307769b72d0ad71627ebf382a7159bd` | собран из `hwprobe5.c` в этой папке (NKA1: образ 5800 Б, bss 65588 Б, точка входа `0xa3d`, 106 релокаций). Пересборка 2026-12-05 из исходника репозитория дала байт-в-байт тот же файл | **не запускался ни разу** [PLANNED] |
+| [`tools/clkprobe/CLKPROBE.NKA`](clkprobe/CLKPROBE.NKA) | 2360 Б | `7bbf81a1a063a47c8b2f9411ff13cbb8cf8e1146ca167f8f60dfbff4c74e5269` | собран из [`clkprobe.c`](clkprobe/clkprobe.c) в этой папке (NKA1: образ 2308 Б, bss 65568 Б, точка входа `0x40d`, 39 релокаций). Пересборка 2026-12-05 дала байт-в-байт тот же файл | **не запускался ни разу** [PLANNED] |
 
 Готового файла HWPROBE 4 в репозитории нет (в коллекции хранится только исходник). Сборка `build_hwprobe.py` даёт 16 352 Б, sha256 `61c6e9bfa6c0b1cd53020642b0e8574a8a5e2fca24ec11027197acd6bfc480d9` — байт-в-байт тот же файл, что хранится в рабочем окружении с 2026-11-14; именно эта версия щупа дала доказательства [CAM] в документах.
 
@@ -57,7 +57,7 @@ python -I -B -X utf8 tools/pgdump/extract_pgdump.py <камерный журна
 python -I -B -X utf8 tools/pgdump/oc_check.py <HWBOOT.BIN> <EG.bin>
 ```
 
-`extract_pgdump.py` (только стандартные модули) вытаскивает из журнала камеры дамп ненулевых слов системных страниц — так получен `data/pgdump-r89-20261203-clock-pages.txt`. `oc_check.py` — выборочная проверка статических утверждений о тактовых окнах по дизасемблированию; нужны пакет `capstone` и два образа прошивки (дамп загрузчика и EG), в репозиторий они не входят.
+`extract_pgdump.py` (только стандартные модули) вытаскивает из журнала камеры дамп ненулевых слов системных страниц — так получен [`data/pgdump-r89-20261203-clock-pages.txt`](../data/pgdump-r89-20261203-clock-pages.txt). `oc_check.py` — выборочная проверка статических утверждений о тактовых окнах по дизасемблированию; нужны пакет `capstone` и два образа прошивки (дамп загрузчика и EG), в репозиторий они не входят.
 
 ## Легенда статусов
 

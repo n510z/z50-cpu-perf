@@ -228,7 +228,7 @@ hypothesis is secondary [CODE, clkprobe.c:13-14, 176-181].
 
 | Observation | Meaning | Consequence |
 |---|---|---|
-| In `0x04280054…74` the field `0x064` (or a pair like `0x10A410A4`) | the M10V-school RATE encoding for 400 MHz | a strong confirmation: the CPU PLL has been found → the next read-only stage: annotating the 115 slots of the IPCU ARM926 (`mv10\evidence\arm926-ipcu-handlers.txt`) |
+| In `0x04280054…74` the field `0x064` (or a pair like `0x10A410A4`) | the M10V-school RATE encoding for 400 MHz | a strong confirmation: the CPU PLL has been found → the next read-only stage: annotating the 115 slots of the IPCU ARM926 ([`mv10\evidence\arm926-ipcu-handlers.txt`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/evidence/arm926-ipcu-handlers.txt)) |
 | The field `0x190` ("400 directly") or a divider of 25/2.5 | alternative encodings | the same, but the semantics must be refined against the dump [HYP] |
 | Everything `00000000` / NOT DEVICE in the CGU window | the window is not clocked or the base is a different one | **do not** start writes; return to the statics (the IPCU, the MMIO trace of the emulator with `pc=`) |
 | The pass-B words ≠ the pass-A words | the firmware retunes the clocks on the fly | find the writers with an MMIO trace in the emulator (the tool has not been made) |
@@ -935,8 +935,8 @@ Sources (all were read and cross-checked in this research series):
 `f-fpu-neon\{hwprobe5.c, build_hwprobe5.py,
 test_hwprobe5.py, out\*.txt}`; `g-clock-overclock\{clkprobe.c, REPORT-RU.md}`; `2026-12-04-CPU-VFP-NEON-
 CLOCK-ITOGI-RU.md` §2/3/7; `mv10\docs\08-…-RU.md`; `mv10\docs\48-…-RU.md` §2/3/4/5/7/9;
-`a5-lcd-controller\INTERIM-RU.md` §19; `a1-github\LCD-JDS DISP-REGMAP-FOR-Z50-RU.md`;
-`2026-11-25-LINUX-Z50-ITOGI-RU.md`; `2026-12-04-LINUX-BOOT-HDMI-BROWSER-SENSOR-ITOGI-RU.md`
+[`a5-lcd-controller\INTERIM-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-11-24-socionext-lcd/a5-lcd-controller/INTERIM-RU.md) §19; [`a1-github\LCD-JDS DISP-REGMAP-FOR-Z50-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-11-24-socionext-lcd/a1-github/LCD-JDS%20DISP-REGMAP-FOR-Z50-RU.md);
+[`2026-11-25-LINUX-Z50-ITOGI-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-11-25-LINUX-Z50-ITOGI-RU.md); [`2026-12-04-LINUX-BOOT-HDMI-BROWSER-SENSOR-ITOGI-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-LINUX-BOOT-HDMI-BROWSER-SENSOR-ITOGI-RU.md)
 (part I §3, §6, §7); `firewere\firmware\include\hw\hw_map.h:72-92`;
 `линукс\{debugshell_linux.go, lcd_linux.go, lcd_sequence.txt, journal_linux.go, bt_console.py,
 verify_kit.py, README.md, build_lcd_release.py, kernel/z50-stage-led.patch,

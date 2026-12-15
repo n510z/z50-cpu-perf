@@ -8,8 +8,8 @@ The folder holds the patch for the sibling repository **z50-linux** with the two
 
 | File | What it is |
 |---|---|
-| `ui-candidates.patch` | one unified diff with candidates **C3 + C4** and a new unit test against the main tree of z50-linux; applied with `patch -p1` in the root of z50-linux. 4494 B, sha256 `957530ad2540d8f8f831c0a38760313d4ffec3d80a90efb840ecc7803f08b625` |
-| `r98-ui-candidates.diff` | historical record of the proposal of 2026-12-04: all four candidates (C1-C4) and tests against the sources of the linux-r98-responsive kit (`a/src/...` → `b/src/...`, applied as `patch -p1` from the folder holding `src/`). 13,160 B, sha256 `84863c0e78d0f05ed6ce8966b810cf79ac8e09ab41c02df348684f50483687a6`. It does not need to be applied to the current z50-linux tree: C1/C2 are already there, C3/C4 are in `ui-candidates.patch` |
+| [`ui-candidates.patch`](ui-candidates.patch) | one unified diff with candidates **C3 + C4** and a new unit test against the main tree of z50-linux; applied with `patch -p1` in the root of z50-linux. 4494 B, sha256 `957530ad2540d8f8f831c0a38760313d4ffec3d80a90efb840ecc7803f08b625` |
+| [`r98-ui-candidates.diff`](r98-ui-candidates.diff) | historical record of the proposal of 2026-12-04: all four candidates (C1-C4) and tests against the sources of the linux-r98-responsive kit (`a/src/...` → `b/src/...`, applied as `patch -p1` from the folder holding `src/`). 13,160 B, sha256 `84863c0e78d0f05ed6ce8966b810cf79ac8e09ab41c02df348684f50483687a6`. It does not need to be applied to the current z50-linux tree: C1/C2 are already there, C3/C4 are in [`ui-candidates.patch`](ui-candidates.patch) |
 
 ## How to apply the patch
 

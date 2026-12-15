@@ -8,7 +8,7 @@
 
 ## `tools/hwprobe/` — камерный щуп HWPROBE (проверен на железе 2026-11-14)
 
-Оригинал: `Z:\proshivka\mv10\apps\hwprobe\hwprobe.c` (+ `build_hwprobe.py`, `test_hwprobe.py`; старые версии `hwprobe{1,2,3}.c.bak` там же). Журналы: `Z:\proshivka\mv10\evidence\camera\HWPROBE-{1,3,4}-2026-11-14.TXT`. Описание и методика: `Z:\proshivka\mv10\docs\08-HWPROBE-AND-LINUX-RU.md`. Именно этот щуп дал доказательную базу фактов о CPU ([proven-cpu-facts](proven-cpu-facts.ru.md)).
+Оригинал: `Z:\proshivka\mv10\apps\hwprobe\hwprobe.c` (+ `build_hwprobe.py`, `test_hwprobe.py`; старые версии `hwprobe{1,2,3}.c.bak` там же). Журналы: `Z:\proshivka\mv10\evidence\camera\HWPROBE-{1,3,4}-2026-11-14.TXT`. Описание и методика: [`Z:\proshivka\mv10\docs\08-HWPROBE-AND-LINUX-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/08-HWPROBE-AND-LINUX-RU.md). Именно этот щуп дал доказательную базу фактов о CPU ([proven-cpu-facts](proven-cpu-facts.ru.md)).
 
 ## `tools/hwprobe5/` — HWPROBE5, подтверждение отсутствия FPU/NEON одним прогоном
 
@@ -30,11 +30,11 @@
 
 | Файл | Что внутри | Оригинал |
 |---|---|---|
-| `pgdump-r89-20261203-clock-pages.txt` | дамп тактовых окон с камеры (r89, 2026-12-03) | `coord-pgdump\` |
-| `pll-rate-table.csv` | кодировки RATE 400…800 МГц (школа SC2000; на EXPEED 6 не проверены) | `oc-clock\pll-rate-table.csv` |
-| `cp15-raw-scan.txt` | сырой скан CPACR/NSACR/ACTLR по обоим образам (обе порядки полуслов) | `f-fpu-neon\out\` |
-| `vfp-scan-own-mode.txt` | два прохода повторного скана VFP/NEON (все «попадания» ложные) | `f-fpu-neon\out\` |
-| `z50-strict-scan.txt` | строгий скан (под-исследование F): 0 VMRS/VMSR, 0 NEON, 9 ложных декодов | `f-fpu-neon\agent-f-draft\` |
+| [`pgdump-r89-20261203-clock-pages.txt`](../data/pgdump-r89-20261203-clock-pages.txt) | дамп тактовых окон с камеры (r89, 2026-12-03) | `coord-pgdump\` |
+| [`pll-rate-table.csv`](../data/pll-rate-table.csv) | кодировки RATE 400…800 МГц (школа SC2000; на EXPEED 6 не проверены) | `oc-clock\pll-rate-table.csv` |
+| [`cp15-raw-scan.txt`](../data/cp15-raw-scan.txt) | сырой скан CPACR/NSACR/ACTLR по обоим образам (обе порядки полуслов) | `f-fpu-neon\out\` |
+| [`vfp-scan-own-mode.txt`](../data/vfp-scan-own-mode.txt) | два прохода повторного скана VFP/NEON (все «попадания» ложные) | `f-fpu-neon\out\` |
+| [`z50-strict-scan.txt`](../data/z50-strict-scan.txt) | строгий скан (под-исследование F): 0 VMRS/VMSR, 0 NEON, 9 ложных декодов | `f-fpu-neon\agent-f-draft\` |
 
 ## Расследование артефакта `C:tmpz50-perfuistdtest/main.go` — НЕ инструмент перфа
 

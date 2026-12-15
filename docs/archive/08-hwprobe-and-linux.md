@@ -4,10 +4,10 @@
 
 > Archival document. Original: Z:\proshivka\mv10\docs\08-HWPROBE-AND-LINUX-RU.md, 2026-11-14.
 
-Tags (the tags of the original are given in Latin form): Document classes (it refers to ../DEV-GUIDE-RU.md): [CAM] — measurements/logs on the camera; [STATIC] — our firmware statics (image, disassembly); [UNI] — Unicorn (test stand/model); [HYP] — hypothesis/estimate.
+Tags (the tags of the original are given in Latin form): Document classes (it refers to [../DEV-GUIDE-RU.md](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/DEV-GUIDE-RU.md)): [CAM] — measurements/logs on the camera; [STATIC] — our firmware statics (image, disassembly); [UNI] — Unicorn (test stand/model); [HYP] — hypothesis/estimate.
 
 
-Date: 2026-11-14. The evidence classes are as in `../DEV-GUIDE-RU.md`.
+Date: 2026-11-14. The evidence classes are as in [`../DEV-GUIDE-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/DEV-GUIDE-RU.md).
 The probe was run on the camera on 2026-11-14, the results are in section 7; the report: `../evidence/camera/HWPROBE-1-2026-11-14.TXT`.
 
 ## 1. What it is
@@ -236,7 +236,7 @@ errors of the stand were fixed, because of which it did not pass even with HWPRO
 SCR = 0, as a secure mode), line 40 in the GIC model was not enabled, the check "words restored" compared against zero,
 instead of the value `OLD`. On the camera HWPROBE 3 was run on 2026-11-14 — §8.4.
 
-A discrepancy: in `01-HARDWARE-LIMITS-RU.md` the GIC base is given as `0x2C000000` — that is the QEMU model; on the camera `CBAR=0x04300000`.
+A discrepancy: in [`01-HARDWARE-LIMITS-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/01-HARDWARE-LIMITS-RU.md) the GIC base is given as `0x2C000000` — that is the QEMU model; on the camera `CBAR=0x04300000`.
 
 ### 8.4. HWPROBE 3 on the camera (2026-11-14) [CAM]
 

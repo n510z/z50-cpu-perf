@@ -72,7 +72,7 @@
 
 Документы и журналы рабочего окружения проекта; в репозиторий они не входят.
 
-- workspace: `Z:\proshivka\isledovania\2026-12-04-perf-overclock\COORD-SUMMARY-RU.md` `0.1, `1.4.
-- workspace: `Z:\proshivka\isledovania\2026-12-04-perf-overclock\ui-perf\REPORT-RU.md` `1 (полная хронология и арифметика).
+- workspace: [`Z:\proshivka\isledovania\2026-12-04-perf-overclock\COORD-SUMMARY-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/COORD-SUMMARY-RU.md) `0.1, `1.4.
+- workspace: [`Z:\proshivka\isledovania\2026-12-04-perf-overclock\ui-perf\REPORT-RU.md`, §1](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/ui-perf/REPORT-RU.md#1-время-загрузки-до-рабочего-стола-по-этапам) (полная хронология и арифметика).
 - workspace: `Z:\proshivka\линукс\out\camera-runs\` — камерные журналы (r88/r89/r98).
 - Ядро и DTB — репозиторий [z50-linux](https://github.com/n510z/z50-linux/blob/main/README.ru.md).

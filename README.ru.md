@@ -25,35 +25,35 @@
 
 | Вопрос | Ответ | Статус |
 |---|---|---|
-| Какой CPU? | 2 x Cortex-A7 r0p5 (`MIDR=410FC075`) на 400 МГц в тестах, Secure-режим, L1 32K+32K, **L2 нет** | [CAM] доказано |
-| Может, VFP/NEON есть, но заблокированы? | **Нет — их нет в кремнии.** Поля cp10/cp11 регистров CPACR/NSACR ведут себя RAZ/WI ровно по правилу TRM «FPU и Advanced SIMD не реализованы»; штатная прошивка сама запрещает VFP, и кода разрешения в образе нет | [CAM]+[STATIC]+[TRM] доказано |
-| Можно ли разогнать CPU? | **Проверенного пути нет.** Регистра частоты нет ни в прошивке, ни в вендорских исходниках; окна-кандидаты уже прочитаны на камере — слов CLKSEL/PLLCNT/CLKSTOP в них нет. Опытов с повышением частоты Z50 здесь нет. | пока только чтение |
-| Что уже ускоряет? | Предвыборка L1 (`ACTLR=0x6040`) **уже действует под Linux** (штатная прошивка выключает её у себя): замер ×2.9-3.3 на операциях с памятью | [CAM] |
-| Чтение SD | На камере в [позднем тесте](https://github.com/n510z/z50-linux/blob/main/research-2026-12/linux3/docs/25-RETRO-SNES-EARLY4-RU.md) получили около 10,5 МиБ/с при прямом чтении, 48 МиБ за 4,49 и 4,56 с. Оценка 3–5,5 МБ/с относится к ранней загрузке. Предел 12,5 МГц для этой сборки не установлен. | [CAM] |
-| Самые большие выигрыши? | Скан-аут RGBA8888 (одна готовая команда), кандидаты C1-C4 (уже реализованы, хост-тесты пройдены), правки bootargs, конфиг ядра как у всех трёх вендоров | см. docs |
+| [Какой CPU?](docs/proven-cpu-facts.ru.md) | 2 x Cortex-A7 r0p5 (`MIDR=410FC075`) на 400 МГц в тестах, Secure-режим, L1 32K+32K, **L2 нет** | [CAM] доказано |
+| [Может, VFP/NEON есть, но заблокированы?](docs/fpu-neon-absence.ru.md) | **Нет — их нет в кремнии.** Поля cp10/cp11 регистров CPACR/NSACR ведут себя RAZ/WI ровно по правилу TRM «FPU и Advanced SIMD не реализованы»; штатная прошивка сама запрещает VFP, и кода разрешения в образе нет | [CAM]+[STATIC]+[TRM] доказано |
+| [Можно ли разогнать CPU?](docs/overclock-dead-ends.ru.md) | **Проверенного пути нет.** Регистра частоты нет ни в прошивке, ни в вендорских исходниках; окна-кандидаты уже прочитаны на камере — слов CLKSEL/PLLCNT/CLKSTOP в них нет. Опытов с повышением частоты Z50 здесь нет. | пока только чтение |
+| [Что уже ускоряет?](docs/proven-cpu-facts.ru.md) | Предвыборка L1 (`ACTLR=0x6040`) **уже действует под Linux** (штатная прошивка выключает её у себя): замер ×2.9-3.3 на операциях с памятью | [CAM] |
+| [Чтение SD](docs/sd-card-bottleneck.ru.md) | На камере в [позднем тесте](https://github.com/n510z/z50-linux/blob/main/research-2026-12/linux3/docs/25-RETRO-SNES-EARLY4-RU.md) получили около 10,5 МиБ/с при прямом чтении, 48 МиБ за 4,49 и 4,56 с. Оценка 3–5,5 МБ/с относится к ранней загрузке. Предел 12,5 МГц для этой сборки не установлен. | [CAM] |
+| [Самые большие выигрыши?](docs/missed-accelerations.ru.md) | Скан-аут RGBA8888 (одна готовая команда), кандидаты C1-C4 (уже реализованы, хост-тесты пройдены), правки bootargs, конфиг ядра как у всех трёх вендоров | [Ускорение интерфейса](docs/ui-speedup-candidates.ru.md) |
 | Что нового по этим темам (2026-12-07)? | Такт SD-карты: патч готов, но прогон камеры 02:41 оспаривает его предпосылки; полный кадр стола по уточнённой оценке 20–31 мс, а не 35–50; пять причин медленной работы, карта ускорителей SoC и порядок работ — в z50-linux | [sd-card-speed](https://github.com/n510z/z50-linux/blob/main/docs/sd-card-speed.ru.md), [theories](https://github.com/n510z/z50-linux/blob/main/docs/theories.ru.md) |
 
 ## Карта репозитория
 
 | Путь | Содержимое |
 |---|---|
-| `docs/proven-cpu-facts.ru.md` / `.md` | личность CPU, кэши, Secure-режим, 400 МГц, предвыборка L1 — с доказательной цепочкой |
-| `docs/fpu-neon-absence.ru.md` / `.md` | полное доказательство отсутствия FPU/NEON; значение для userspace Linux и математики кодеков |
-| `docs/clock-tree.ru.md` / `.md` | тактовые окна, что на самом деле пишут BootLoader/EG, камерный pgdump, отображение на школу M10V |
-| `docs/overclock-dead-ends.ru.md` / `.md` | что проверено и закрыто, что осталось гипотезами, правила безопасности |
-| `docs/sd-card-bottleneck.ru.md` / `.md` | предел драйвера 12,5 МГц, хронология загрузки, правки по убыванию выигрыш/риск |
-| `docs/missed-accelerations.ru.md` / `.md` | рейтинг ускорителей: RGBA scan-out, спрайты, скейлинг, GPU, XH2D, JPEG, H.264-декодер, DMA, QoS |
-| `docs/ui-speedup-candidates.ru.md` / `.md` | почему «слайд-шоу/RDP», готовые кандидаты C1-C4, 14 рычагов, план по этапам |
-| `docs/unicorn-bench-appendix.ru.md` / `.md` | особенности Unicorn 2.1.4 ARM (трюк UDEF→svc, банковый VBAR, layout CP_REG и др.) |
-| `docs/tools-and-artifacts.ru.md` / `.md` | что такое каждый инструмент/файл данных, откуда взят, sha256 |
-| `docs/archive/` | дословные копии исходных отчётов исследований (русский оригинал + полный английский перевод): HWPROBE и Linux, аппаратные ускорители, тактовые окна и разгон, HDMI-щупы — [указатель](docs/archive/README.ru.md) |
-| `tools/hwprobe/` | камерный щуп HWPROBE, проверенный на железе (исходник + сборка + стенд) |
-| `tools/hwprobe5/` | HWPROBE5 — вердикт о FPU/NEON одним прогоном (на камере не запускался; решение о запуске не принято) |
-| `tools/clkprobe/` | CLKPROBE — read-only щуп тактовых окон (не запускался) |
-| `tools/pgdump/` | скрипты для камерного дампа тактовых окон |
-| `tools/ui-candidates/` | готовые кандидаты C1-C4 на Go + диф + APPLY.txt |
-| `tools/research/` | рабочие сканы серии 2026-12-04, из которых выросли доказательства FPU/NEON и тактовых окон ([README](tools/research/README.ru.md)) |
-| `data/` | камерный pgdump тактовых страниц, скан-журналы «нет VFP-кода», pll-rate-table.csv |
+| [`docs/proven-cpu-facts.ru.md`](docs/proven-cpu-facts.ru.md) · [EN](docs/proven-cpu-facts.md) | идентификация CPU, кэши, Secure-режим, 400 МГц, предвыборка L1 — с доказательной цепочкой |
+| [`docs/fpu-neon-absence.ru.md`](docs/fpu-neon-absence.ru.md) · [EN](docs/fpu-neon-absence.md) | полное доказательство отсутствия FPU/NEON; значение для userspace Linux и математики кодеков |
+| [`docs/clock-tree.ru.md`](docs/clock-tree.ru.md) · [EN](docs/clock-tree.md) | тактовые окна, что на самом деле пишут BootLoader/EG, камерный pgdump, сопоставление с M10V |
+| [`docs/overclock-dead-ends.ru.md`](docs/overclock-dead-ends.ru.md) · [EN](docs/overclock-dead-ends.md) | что проверено и закрыто, что осталось гипотезами, правила безопасности |
+| [`docs/sd-card-bottleneck.ru.md`](docs/sd-card-bottleneck.ru.md) · [EN](docs/sd-card-bottleneck.md) | проверка гипотезы о пределе 12,5 МГц, хронология загрузки и оценка рисков |
+| [`docs/missed-accelerations.ru.md`](docs/missed-accelerations.ru.md) · [EN](docs/missed-accelerations.md) | рейтинг ускорителей: RGBA scan-out, спрайты, скейлинг, GPU, XH2D, JPEG, H.264-декодер, DMA, QoS |
+| [`docs/ui-speedup-candidates.ru.md`](docs/ui-speedup-candidates.ru.md) · [EN](docs/ui-speedup-candidates.md) | почему «слайд-шоу/RDP», готовые кандидаты C1-C4, 14 рычагов, план по этапам |
+| [`docs/unicorn-bench-appendix.ru.md`](docs/unicorn-bench-appendix.ru.md) · [EN](docs/unicorn-bench-appendix.md) | особенности Unicorn 2.1.4 ARM (трюк UDEF→svc, банковый VBAR, layout CP_REG и др.) |
+| [`docs/tools-and-artifacts.ru.md`](docs/tools-and-artifacts.ru.md) · [EN](docs/tools-and-artifacts.md) | что такое каждый инструмент/файл данных, откуда взят, sha256 |
+| [`docs/archive/`](docs/archive/) | дословные копии исходных отчётов исследований (русский оригинал + полный английский перевод): HWPROBE и Linux, аппаратные ускорители, тактовые окна и разгон, HDMI-щупы — [указатель](docs/archive/README.ru.md) |
+| [`tools/hwprobe/`](tools/hwprobe/) | камерный щуп HWPROBE, проверенный на железе (исходник + сборка + стенд) |
+| [`tools/hwprobe5/`](tools/hwprobe5/) | HWPROBE5 — вердикт о FPU/NEON одним прогоном (на камере не запускался; решение о запуске не принято) |
+| [`tools/clkprobe/`](tools/clkprobe/) | CLKPROBE — read-only щуп тактовых окон (не запускался) |
+| [`tools/pgdump/`](tools/pgdump/) | скрипты для камерного дампа тактовых окон |
+| [`tools/ui-candidates/`](tools/ui-candidates/) | [Инструкция](tools/ui-candidates/README.ru.md), [патч C3 и C4](tools/ui-candidates/ui-candidates.patch) и [исходный diff C1–C4](tools/ui-candidates/r98-ui-candidates.diff) |
+| [`tools/research/`](tools/research/) | рабочие сканы серии 2026-12-04, из которых выросли доказательства FPU/NEON и тактовых окон ([README](tools/research/README.ru.md)) |
+| [`data/`](data/) | камерный pgdump тактовых страниц, скан-журналы «нет VFP-кода», [pll-rate-table.csv](data/pll-rate-table.csv) |
 
 Каждый документ существует парой: английский `.md` и полный русский `.ru.md`, перекрёстные ссылки в шапке.
 
@@ -63,7 +63,7 @@
 - [z50-h264-codec](https://github.com/n510z/z50-h264-codec/blob/main/README.ru.md) — бюджет H.264-энкодера на `0x24070000`; аппаратный декодер того же блока отмечен здесь.
 - [z50-firmware-re](https://github.com/n510z/z50-firmware-re/blob/main/README.ru.md) — статический анализ прошивки EG (писатели CPACR/ACTLR и клоковых окон, цитируемые здесь).
 - [z50-ghidra](https://github.com/n510z/z50-firmware-re/blob/main/z50-ghidra/README.ru.md) — декомпиляция прошивки в Ghidra, индекс функций и карты символов (как найдены цитируемые здесь адреса).
-- [z50-qemu-emulator](https://github.com/n510z/z50-qemu-emulator/blob/main/README.ru.md) — QEMU-стенд (его модель CPU `cortex-a15` — модельное решение, см. [proven-cpu-facts](docs/proven-cpu-facts.ru.md) `5).
+- [z50-qemu-emulator](https://github.com/n510z/z50-qemu-emulator/blob/main/README.ru.md) — QEMU-стенд (его модель CPU `cortex-a15` — модельное решение, см. [proven-cpu-facts, §5](docs/proven-cpu-facts.ru.md#5-прочее-что-важно-не-перепутать)).
 - [z50-sapp](https://github.com/n510z/z50-sapp/blob/main/README.ru.md) — загрузчик SAPP (повторяет клок-доменные записи загрузчика; «скрытого разгона» нет).
 - [z50-open-gate](https://github.com/n510z/z50-open-gate/blob/main/README.ru.md), [z50-apps-menu](https://github.com/n510z/z50-apps-menu/blob/main/README.ru.md), [nikon-research-landscape](https://github.com/n510z/z50-open-gate/blob/main/collection/nikon-research-landscape/README.ru.md) — другие направления того же проекта.
 - [z50-firmware-reconstruction](https://github.com/n510z/z50-firmware-reconstruction/blob/main/README.ru.md) — реконструкция модуля EG на читаемом C по проверенным контрактам, карта символов с классами доказательности, образ EG-RECON с самотестами
@@ -84,8 +84,8 @@ shell, данные измерений и тексты. Файлы без соб
 лицензией репозитория.
 
 - Четыре собственных файла несут SPDX-заголовок `GPL-3.0-or-later` (заголовки сохранены без
-  изменений): `tools/hwprobe/hwprobe.c`, `tools/hwprobe5/hwprobe5.c`, `tools/clkprobe/clkprobe.c`
-  и рабочая копия `tools/research/f-fpu-neon/hwprobe5.c`; заголовок совпадает с лицензией
+  изменений): [`tools/hwprobe/hwprobe.c`](tools/hwprobe/hwprobe.c), [`tools/hwprobe5/hwprobe5.c`](tools/hwprobe5/hwprobe5.c), [`tools/clkprobe/clkprobe.c`](tools/clkprobe/clkprobe.c)
+  и рабочая копия [`tools/research/f-fpu-neon/hwprobe5.c`](tools/research/f-fpu-neon/hwprobe5.c); заголовок совпадает с лицензией
   репозитория.
 - Стороннего кода в репозитории нет. Внешние инструменты (Unicorn Engine, QEMU, компилятор Go)
   распространяются под своими лицензиями и в дерево не входят.
@@ -96,4 +96,4 @@ shell, данные измерений и тексты. Файлы без соб
 
 ## Первоисточники и статус
 
-Всё здесь — выжимка из серии исследований от 2026-12-04 (исходные папки `Z:\proshivka\isledovania\2026-12-04-cpu-fpu-clock\` и `Z:\proshivka\isledovania\2026-12-04-perf-overclock\` и их сводные отчёты `*-ITOGI-RU.md`) и из камерных доказательств 2026-11-14 / 2026-11-22 / 2026-11-23 / 2026-12-03. В этой серии ничего не прошивалось и на камере не запускалось; инструменты в `tools/` даны как подготовленные артефакты, запуск HWPROBE5/CLKPROBE на камере пока не проводился — решение о нём не принято.
+Всё здесь — выжимка из серии исследований от 2026-12-04 (исходные папки `Z:\proshivka\isledovania\2026-12-04-cpu-fpu-clock\` и `Z:\proshivka\isledovania\2026-12-04-perf-overclock\` и их сводные отчёты `*-ITOGI-RU.md`) и из камерных доказательств 2026-11-14 / 2026-11-22 / 2026-11-23 / 2026-12-03. В этой серии ничего не прошивалось и на камере не запускалось; инструменты в [`tools/`](tools/) даны как подготовленные артефакты, запуск HWPROBE5/CLKPROBE на камере пока не проводился — решение о нём не принято.

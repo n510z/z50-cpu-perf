@@ -29,7 +29,7 @@
 | SCTLR сток | `0x00C5187D` | [CAM] | HWPROBE-4 |
 | Режим | **Secure** (SCR читается без исключения: `SCR=00000000`, `STATE=SECURE`; запись nsACR не ловит исключение на обоих ядрах) | [CAM] | `HWPROBE-4:460-462`; Linux run28 `KERNLOG.TXT:52,58` («write accepted: CPU is Secure») |
 | GIC | CBAR = `0x04300000` | [CAM] | HWPROBE-4 |
-| ОЗУ | 2 ГиБ в `0x80000000–0xFFFFFFFF`; первые ~7 МБ прошивки исполняются из записываемой RAM-копии `0xCC400000` | [CAM] | проектные логи/дампы (документ `01-HARDWARE-LIMITS-RU.md` рабочего окружения, в репозиторий не входит) |
+| ОЗУ | 2 ГиБ в `0x80000000–0xFFFFFFFF`; первые ~7 МБ прошивки исполняются из записываемой RAM-копии `0xCC400000` | [CAM] | проектные логи/дампы (документ [`01-HARDWARE-LIMITS-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/01-HARDWARE-LIMITS-RU.md) рабочего окружения, в репозиторий не входит) |
 
 ## 4. Предвыборка L1 (ACTLR) — под Linux уже включена
 
@@ -52,9 +52,9 @@
 
 Документы и журналы рабочего окружения проекта; в репозиторий они не входят, кроме копий в `tools/` и `data/`.
 
-- workspace: `Z:\proshivka\isledovania\2026-12-04-CPU-VFP-NEON-CLOCK-ITOGI-RU.md` — сводный отчёт серии исследований от 2026-12-04.
+- workspace: [`Z:\proshivka\isledovania\2026-12-04-CPU-VFP-NEON-CLOCK-ITOGI-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-CPU-VFP-NEON-CLOCK-ITOGI-RU.md) — сводный отчёт серии исследований от 2026-12-04.
 - workspace: `Z:\proshivka\mv10\evidence\camera\HWPROBE-{1,3,4}-2026-11-14.TXT` — сырые журналы камеры (строки `HWPROBE-4:N` в таблицах выше).
 - workspace: `Z:\proshivka\mv10\apps\hwprobe\hwprobe.c`, скрипты `Z:\proshivka\mv10\apps\build_hwprobe.py` и `Z:\proshivka\mv10\apps\test_hwprobe.py` — исходник камерного щупа, его сборка и стенд; копии в [tools/hwprobe/](../tools/README.ru.md).
-- workspace: `Z:\proshivka\mv10\docs\01-HARDWARE-LIMITS-RU.md` и `Z:\proshivka\mv10\evidence\irq-name-table-z50-z6-z30.txt` — карта ОЗУ и таблицы IRQ.
+- workspace: [`Z:\proshivka\mv10\docs\01-HARDWARE-LIMITS-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/01-HARDWARE-LIMITS-RU.md) и `Z:\proshivka\mv10\evidence\irq-name-table-z50-z6-z30.txt` — карта ОЗУ и таблицы IRQ.
 - workspace: `Z:\proshivka\линукс\out\camera-runs\run28-20261122-150326\KERNLOG.TXT` и `Z:\proshivka\линукс\out\camera-runs\run43-20261123-003209\KERNLOG.TXT` — журналы Linux-комплектов.
-- workspace: `Z:\proshivka\mv10\docs\08-HWPROBE-AND-LINUX-RU.md` — описание щупа и методики.
+- workspace: [`Z:\proshivka\mv10\docs\08-HWPROBE-AND-LINUX-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/08-HWPROBE-AND-LINUX-RU.md) — описание щупа и методики.

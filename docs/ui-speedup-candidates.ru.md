@@ -24,8 +24,8 @@
 |---|---|---|---|---|
 | **C1** | `xdesktop_linux.go` | скан X-кадра без полной зеркальной копии RGBA: изменённые строки кодируются прямо из BGRA Xvfb (`encodeXRows`); `f.rgba` живёт только под курсором (`syncXCursor`) | −8-15 мс перекраски с полного кадра | **уже в дереве z50-linux** |
 | **C2** | `lcd_pixels.go`, `menu_render_linux.go` | парный целочисленный энкодер `lcdYCbCrPair` — **бит-в-бит** равен stdlib (золотой тест `lcd_pixels_pair_test.go`, 200 000 случайных пар); `encodeXRows` — прямой BGRA→YYUV со skip-ом повторов | кодирование 30-43 → 10-15 мс; полный кадр ~40 → ~25-30 мс | **уже в дереве z50-linux** |
-| **C3** | `journal_linux.go` | после `init.enter` консоль printk переводится на уровень 4 (`syscall.Klogctl`); bootargs-ключ `z50.loud` возвращает уровень из bootargs | −1,5-3,5 с ядра + снятие contention с чтением слоёв | **не в дереве**: доставляется патчем `ui-candidates.patch` [PLANNED] |
-| **C4** | `lcd_linux.go` | пауза реплея LCD из bootargs `z50.pokedelay_us=N` (по умолчанию 2000 мкс = прежнее поведение, минимум 100) | до −1,9 с реплея при `z50.pokedelay_us=300` | **не в дереве**: доставляется патчем `ui-candidates.patch` [PLANNED] |
+| **C3** | `journal_linux.go` | после `init.enter` консоль printk переводится на уровень 4 (`syscall.Klogctl`); bootargs-ключ `z50.loud` возвращает уровень из bootargs | −1,5-3,5 с ядра + снятие contention с чтением слоёв | **не в дереве**: доставляется патчем [`ui-candidates.patch`](../tools/ui-candidates/ui-candidates.patch) [PLANNED] |
+| **C4** | `lcd_linux.go` | пауза реплея LCD из bootargs `z50.pokedelay_us=N` (по умолчанию 2000 мкс = прежнее поведение, минимум 100) | до −1,9 с реплея при `z50.pokedelay_us=300` | **не в дереве**: доставляется патчем [`ui-candidates.patch`](../tools/ui-candidates/ui-candidates.patch) [PLANNED] |
 
 **Почему C1 и C2 не входят в патч.** Сверка файлов с деревом z50-linux (2026-12-05): `menu_render_linux.go` и `lcd_pixels_pair_test.go` совпадают с предложенными вариантами байт в байт, `lcd_pixels.go` отличается одним словом в комментарии, а `xdesktop_linux.go` содержит те же изменения, развитые дальше (инкрементальный скан строк с бюджетом времени, `syncXCursor` по `f.previous`, сервер видеоплоскости). Включать старые версии этих файлов в патч значило бы откатить более новые правки.
 
@@ -69,7 +69,7 @@ patch -p1 < ../z50-cpu-perf/tools/ui-candidates/ui-candidates.patch
 - **Этап A** (сразу, без сборок): замер загрузки; идентификация поллеров (`cat /proc/{1,79,81,82,105}/cmdline` + `stat` с интервалом 60 с); скорость карты (`sha256` DESK93); `write /run/lcd-mode rgba bars`; дочитать тактовые окна (порции по 0x10 с журналом); HDMI только-чтение (R5).
 - **Этап B** (один комплект r99): bootargs `loglevel=3`; `z50.sdhandover_ms=`; кандидаты C3/C4 (C1/C2 уже в дереве); задержки XTest; X до media; такт карты; поллер кнопок; ядро `-O2`/PREEMPT/HZ=250/PERF_EVENTS/NEON=n; Thumb-2 отдельно.
 - **Этап C**: RGBA scan-out в Go (нейтрализовать GRY2R, перестановки IPO).
-- **Этап D**: HDMI (регламенты R5→R6 в отчёте `probes-hdmi\REPORT-RU.md` рабочего окружения).
+- **Этап D**: HDMI (регламенты R5→R6 в отчёте [`probes-hdmi\REPORT-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/probes-hdmi/REPORT-RU.md) рабочего окружения).
 - **Этап E**: разгон — только чтение (см. [overclock-dead-ends](overclock-dead-ends.ru.md)).
 
 ## 5. Критерии успеха серии [HYP]
@@ -80,7 +80,7 @@ patch -p1 < ../z50-cpu-perf/tools/ui-candidates/ui-candidates.patch
 
 Документы и журналы рабочего окружения проекта; в репозиторий они не входят, кроме патча в `tools/ui-candidates/`.
 
-- workspace: `Z:\proshivka\isledovania\2026-12-04-perf-overclock\ui-perf\REPORT-RU.md` — полный разбор (путь кадра по шагам, проценты, google.com по секундам, план измерений §6).
+- workspace: [`Z:\proshivka\isledovania\2026-12-04-perf-overclock\ui-perf\REPORT-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/ui-perf/REPORT-RU.md) — полный разбор (путь кадра по шагам, проценты, google.com по секундам, план измерений §6).
 - workspace: `Z:\proshivka\isledovania\2026-12-04-perf-overclock\ui-perf\candidates\` — первичные файлы кандидатов C1-C4 и дифф от 2026-12-04 (копия диффа — `tools/ui-candidates/r98-ui-candidates.diff`).
-- workspace: `Z:\proshivka\isledovania\2026-12-04-perf-overclock\probes-hdmi\REPORT-RU.md` — регламенты HDMI (этап D).
+- workspace: [`Z:\proshivka\isledovania\2026-12-04-perf-overclock\probes-hdmi\REPORT-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/probes-hdmi/REPORT-RU.md) — регламенты HDMI (этап D).
 - workspace: `Z:\proshivka\линукс\out\camera-runs\` — камерные журналы r83/r88/r98.

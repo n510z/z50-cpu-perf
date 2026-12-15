@@ -92,6 +92,6 @@ VMRS сама требует доступа cp10; на ядре без FPU ре�
 
 Документы и данные рабочего окружения проекта; в репозиторий они не входят, кроме копий в `tools/` и `data/`.
 
-- workspace: `Z:\proshivka\isledovania\2026-12-04-CPU-VFP-NEON-CLOCK-ITOGI-RU.md` (§1, §2) — сводка серии исследований от 2026-12-04.
+- workspace: [`Z:\proshivka\isledovania\2026-12-04-CPU-VFP-NEON-CLOCK-ITOGI-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-CPU-VFP-NEON-CLOCK-ITOGI-RU.md) (§1, §2) — сводка серии исследований от 2026-12-04.
 - workspace: `Z:\proshivka\isledovania\2026-12-04-cpu-fpu-clock\f-fpu-neon\` — щуп, стенд, сканы; копии данных в `data/`, код — в [tools/hwprobe5/](../tools/README.ru.md).
 - workspace: `C:\tmp\z50-r3\work\coord\trm-a7\cortex-a7-r0p3_djvu.txt` — локальная расшифровка текста TRM (строки 10096–10255 — ACTLR/CPACR); первоисточник — публичный документ ARM DDI 0464D.

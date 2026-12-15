@@ -218,7 +218,7 @@ REGGROUP 04280080
 
 | Наблюдение | Значение | Следствие |
 |---|---|---|
-| В `0x04280054…74` поле `0x064` (или пара, как `0x10A410A4`) | кодировка RATE 400 МГц школы M10V | сильное подтверждение: CPU-PLL найдена → следующий этап read-only: разметка 115 слотов IPCU ARM926 (`mv10\evidence\arm926-ipcu-handlers.txt`) |
+| В `0x04280054…74` поле `0x064` (или пара, как `0x10A410A4`) | кодировка RATE 400 МГц школы M10V | сильное подтверждение: CPU-PLL найдена → следующий этап read-only: разметка 115 слотов IPCU ARM926 ([`mv10\evidence\arm926-ipcu-handlers.txt`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/evidence/arm926-ipcu-handlers.txt)) |
 | Поле `0x190` («400 напрямую») или делитель 25/2,5 | альтернативные кодировки | то же, но семантику уточнять по дампу [HYP] |
 | Всё `00000000` / NOT DEVICE в CGU-окне | окно не затактовано или база другая | **не** начинать записи; вернуться к статике (IPCU, MMIO-трасса эмулятора с `pc=`) |
 | Слова прохода B ≠ прохода A | прошивка перестраивает такты на ходу | найти писателей трассой MMIO в эмуляторе (инструмент не сделан) |
@@ -881,8 +881,8 @@ cat /proc/uptime
 Источники (все прочитаны и сверены в этом раунде): `f-fpu-neon\{hwprobe5.c, build_hwprobe5.py,
 test_hwprobe5.py, out\*.txt}`; `g-clock-overclock\{clkprobe.c, REPORT-RU.md}`; `2026-12-04-CPU-VFP-NEON-
 CLOCK-ITOGI-RU.md` §2/3/7; `mv10\docs\08-…-RU.md`; `mv10\docs\48-…-RU.md` §2/3/4/5/7/9;
-`a5-lcd-controller\INTERIM-RU.md` §19; `a1-github\LCD-JDS DISP-REGMAP-FOR-Z50-RU.md`;
-`2026-11-25-LINUX-Z50-ITOGI-RU.md`; `2026-12-04-LINUX-BOOT-HDMI-BROWSER-SENSOR-ITOGI-RU.md`
+[`a5-lcd-controller\INTERIM-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-11-24-socionext-lcd/a5-lcd-controller/INTERIM-RU.md) §19; [`a1-github\LCD-JDS DISP-REGMAP-FOR-Z50-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-11-24-socionext-lcd/a1-github/LCD-JDS%20DISP-REGMAP-FOR-Z50-RU.md);
+[`2026-11-25-LINUX-Z50-ITOGI-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-11-25-LINUX-Z50-ITOGI-RU.md); [`2026-12-04-LINUX-BOOT-HDMI-BROWSER-SENSOR-ITOGI-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-LINUX-BOOT-HDMI-BROWSER-SENSOR-ITOGI-RU.md)
 (часть I §3, §6, §7); `firewere\firmware\include\hw\hw_map.h:72-92`;
 `линукс\{debugshell_linux.go, lcd_linux.go, lcd_sequence.txt, journal_linux.go, bt_console.py,
 verify_kit.py, README.md, build_lcd_release.py, kernel/z50-stage-led.patch,

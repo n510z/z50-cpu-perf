@@ -90,8 +90,8 @@ RATE encodings (RATE = MHz×10/40, ref 40 MHz; confirmed for SC2000 only, unveri
 
 Documents of the project workspace; they are not part of the repo, except for the copies under `data/` and `tools/`.
 
-- workspace: `Z:\proshivka\isledovania\2026-12-04-perf-overclock\COORD-SUMMARY-RU.md` §1.1-1.2 — the consolidated check and the dump.
-- workspace: `Z:\proshivka\isledovania\2026-12-04-perf-overclock\oc-clock\REPORT-RU.md` — the full school clock tree and window map.
-- workspace: `Z:\proshivka\isledovania\2026-12-04-CPU-VFP-NEON-CLOCK-ITOGI-RU.md` §3 — merged report of the research series of 2026-12-04.
+- workspace: [`Z:\proshivka\isledovania\2026-12-04-perf-overclock\COORD-SUMMARY-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/COORD-SUMMARY-RU.md) §1.1-1.2 — the consolidated check and the dump.
+- workspace: [`Z:\proshivka\isledovania\2026-12-04-perf-overclock\oc-clock\REPORT-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/oc-clock/REPORT-RU.md) — the full school clock tree and window map.
+- workspace: [`Z:\proshivka\isledovania\2026-12-04-CPU-VFP-NEON-CLOCK-ITOGI-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-CPU-VFP-NEON-CLOCK-ITOGI-RU.md) §3 — merged report of the research series of 2026-12-04.
 - workspace: `Z:\proshivka\линукс\out\camera-runs\r89-fault-20261203-225821.txt` — camera log of kit r89 (lines 620-706 — the page dump).
 - Copies in this repo: `data/pgdump-r89-20261203-clock-pages.txt`, `data/pll-rate-table.csv`, `tools/pgdump/`.

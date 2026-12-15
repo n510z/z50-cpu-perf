@@ -4,9 +4,9 @@
 
 > Архивный документ. Первоисточник: Z:\proshivka\mv10\docs\08-HWPROBE-AND-LINUX-RU.md, 2026-11-14.
 
-Обозначения (теги оригинала приведены к латинским): Классы документа (он отсылает к ../DEV-GUIDE-RU.md): [CAM] — измерения/логи на камере; [STATIC] — наша статика прошивки (образ, дизасемблирование); [UNI] — Unicorn (стенд/модель); [HYP] — гипотеза/оценка.
+Обозначения (теги оригинала приведены к латинским): Классы документа (он отсылает к [../DEV-GUIDE-RU.md](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/DEV-GUIDE-RU.md)): [CAM] — измерения/логи на камере; [STATIC] — наша статика прошивки (образ, дизасемблирование); [UNI] — Unicorn (стенд/модель); [HYP] — гипотеза/оценка.
 
-Дата: 2026-11-14. Классы доказательств — как в `../DEV-GUIDE-RU.md`.
+Дата: 2026-11-14. Классы доказательств — как в [`../DEV-GUIDE-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/DEV-GUIDE-RU.md).
 Зонд запущен на камере 2026-11-14, результаты — в разделе 7; отчёт: `../evidence/camera/HWPROBE-1-2026-11-14.TXT`.
 
 ## 1. Что это
@@ -235,7 +235,7 @@ python -I -B ../apps/check_hwboot.py HWBOOT.BIN <z50-eg-stock.bin> HWPROBE.TXT
 SCR = 0, как защищённый режим), линия 40 в модели GIC не была включена, проверка «слова восстановлены» сравнивала с нулём,
 а не со значением `OLD`. На камере HWPROBE 3 запущен 2026-11-14 — §8.4.
 
-Расхождение: в `01-HARDWARE-LIMITS-RU.md` база GIC указана `0x2C000000` — это модель QEMU; на камере `CBAR=0x04300000`.
+Расхождение: в [`01-HARDWARE-LIMITS-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/01-HARDWARE-LIMITS-RU.md) база GIC указана `0x2C000000` — это модель QEMU; на камере `CBAR=0x04300000`.
 
 ### 8.4. HWPROBE 3 на камере (2026-11-14) [CAM]
 

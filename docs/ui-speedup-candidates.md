@@ -24,8 +24,8 @@ compare 2×1.38 MB (5.5-9 ms) + RGBA recolour (≤4-6 ms) + encoding 345,600 `co
 |---|---|---|---|---|
 | **C1** | `xdesktop_linux.go` | X-frame scan without a full RGBA mirror: changed rows are encoded straight from Xvfb BGRA (`encodeXRows`); `f.rgba` lives only under the cursor (`syncXCursor`) | −8-15 ms of recolouring per full frame | **already in the z50-linux tree** |
 | **C2** | `lcd_pixels.go`, `menu_render_linux.go` | paired integer encoder `lcdYCbCrPair` — **bit-exact** vs stdlib (golden test `lcd_pixels_pair_test.go`, 200,000 random pairs); `encodeXRows` — direct BGRA→YYUV with repeated-pair skip | encoding 30-43 → 10-15 ms; full frame ~40 → ~25-30 ms | **already in the z50-linux tree** |
-| **C3** | `journal_linux.go` | after `init.enter` the printk console drops to level 4 (`syscall.Klogctl`); the bootargs key `z50.loud` restores the bootargs loglevel | −1.5-3.5 s of kernel time + removes contention with layer reads | **not in the tree**: delivered by the patch `ui-candidates.patch` [PLANNED] |
-| **C4** | `lcd_linux.go` | LCD replay pause from bootargs `z50.pokedelay_us=N` (default 2000 µs = the previous behaviour, minimum 100) | up to −1.9 s of replay at `z50.pokedelay_us=300` | **not in the tree**: delivered by the patch `ui-candidates.patch` [PLANNED] |
+| **C3** | `journal_linux.go` | after `init.enter` the printk console drops to level 4 (`syscall.Klogctl`); the bootargs key `z50.loud` restores the bootargs loglevel | −1.5-3.5 s of kernel time + removes contention with layer reads | **not in the tree**: delivered by the patch [`ui-candidates.patch`](../tools/ui-candidates/ui-candidates.patch) [PLANNED] |
+| **C4** | `lcd_linux.go` | LCD replay pause from bootargs `z50.pokedelay_us=N` (default 2000 µs = the previous behaviour, minimum 100) | up to −1.9 s of replay at `z50.pokedelay_us=300` | **not in the tree**: delivered by the patch [`ui-candidates.patch`](../tools/ui-candidates/ui-candidates.patch) [PLANNED] |
 
 **Why C1 and C2 are not part of the patch.** File comparison with the z50-linux tree (2026-12-05): `menu_render_linux.go` and `lcd_pixels_pair_test.go` are byte-identical to the proposed versions, `lcd_pixels.go` differs by one word in a comment, and `xdesktop_linux.go` carries the same changes developed further (incremental row scanning with a time budget, `syncXCursor` reading `f.previous`, the video plane server). Putting the older versions of these files into the patch would roll back newer edits.
 
@@ -69,7 +69,7 @@ The plan has been proposed; the decision to carry it out is still open.
 - **Stage A** (immediately, no builds): boot timing; poller identification (`cat /proc/{1,79,81,82,105}/cmdline` + `stat` every 60 s); card speed (`sha256` of DESK93); `write /run/lcd-mode rgba bars`; read the remaining clock windows (0x10 chunks with a log); HDMI read-only (R5).
 - **Stage B** (one kit, r99): bootargs `loglevel=3`; `z50.sdhandover_ms=`; candidates C3/C4 (C1/C2 are already in the tree); XTest delays; X before media; card clock; key poller; kernel `-O2`/PREEMPT/HZ=250/PERF_EVENTS/NEON=n; Thumb-2 separately.
 - **Stage C**: RGBA scan-out in Go (neutralise GRY2R, IPO permutations).
-- **Stage D**: HDMI (runbooks R5→R6 in the report `probes-hdmi\REPORT-RU.md` of the project workspace).
+- **Stage D**: HDMI (runbooks R5→R6 in the report [`probes-hdmi\REPORT-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/probes-hdmi/REPORT-RU.md) of the project workspace).
 - **Stage E**: overclocking — read-only (see [overclock-dead-ends](overclock-dead-ends.md)).
 
 ## 5. Success criteria of the series [HYP]
@@ -80,7 +80,7 @@ Target values (not results already achieved): `x11-ready` ≤ 65 s; full desktop
 
 Documents and logs of the project workspace; they are not part of the repo, except for the patch under `tools/ui-candidates/`.
 
-- workspace: `Z:\proshivka\isledovania\2026-12-04-perf-overclock\ui-perf\REPORT-RU.md` — the full breakdown (frame path step by step, CPU percentages, google.com by seconds, the §6 measurement plan).
+- workspace: [`Z:\proshivka\isledovania\2026-12-04-perf-overclock\ui-perf\REPORT-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/ui-perf/REPORT-RU.md) — the full breakdown (frame path step by step, CPU percentages, google.com by seconds, the §6 measurement plan).
 - workspace: `Z:\proshivka\isledovania\2026-12-04-perf-overclock\ui-perf\candidates\` — the original candidate files C1-C4 and the diff of 2026-12-04 (a copy of the diff is `tools/ui-candidates/r98-ui-candidates.diff`).
-- workspace: `Z:\proshivka\isledovania\2026-12-04-perf-overclock\probes-hdmi\REPORT-RU.md` — the HDMI runbooks (stage D).
+- workspace: [`Z:\proshivka\isledovania\2026-12-04-perf-overclock\probes-hdmi\REPORT-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/probes-hdmi/REPORT-RU.md) — the HDMI runbooks (stage D).
 - workspace: `Z:\proshivka\линукс\out\camera-runs\` — camera logs r83/r88/r98.

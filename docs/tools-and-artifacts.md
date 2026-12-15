@@ -8,7 +8,7 @@ Everything was copied from read-only working folders under `Z:\proshivka` (origi
 
 ## `tools/hwprobe/` — the HWPROBE camera probe (hardware-proven 2026-11-14)
 
-Original: `Z:\proshivka\mv10\apps\hwprobe\hwprobe.c` (+ `build_hwprobe.py`, `test_hwprobe.py`; older `hwprobe{1,2,3}.c.bak` live there too). Logs: `Z:\proshivka\mv10\evidence\camera\HWPROBE-{1,3,4}-2026-11-14.TXT`. Write-up and methodology: `Z:\proshivka\mv10\docs\08-HWPROBE-AND-LINUX-RU.md`. This probe produced the evidence base of the CPU facts ([proven-cpu-facts](proven-cpu-facts.md)).
+Original: `Z:\proshivka\mv10\apps\hwprobe\hwprobe.c` (+ `build_hwprobe.py`, `test_hwprobe.py`; older `hwprobe{1,2,3}.c.bak` live there too). Logs: `Z:\proshivka\mv10\evidence\camera\HWPROBE-{1,3,4}-2026-11-14.TXT`. Write-up and methodology: [`Z:\proshivka\mv10\docs\08-HWPROBE-AND-LINUX-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/08-HWPROBE-AND-LINUX-RU.md). This probe produced the evidence base of the CPU facts ([proven-cpu-facts](proven-cpu-facts.md)).
 
 ## `tools/hwprobe5/` — HWPROBE5, a one-run confirmation that FPU/NEON are absent
 
@@ -30,11 +30,11 @@ Original: `Z:\proshivka\isledovania\2026-12-04-perf-overclock\ui-perf\candidates
 
 | File | Contents | Original |
 |---|---|---|
-| `pgdump-r89-20261203-clock-pages.txt` | the camera dump of the clock windows (r89, 2026-12-03) | `coord-pgdump\` |
-| `pll-rate-table.csv` | RATE encodings 400…800 MHz (SC2000 school; unverified on EXPEED 6) | `oc-clock\pll-rate-table.csv` |
-| `cp15-raw-scan.txt` | raw CPACR/NSACR/ACTLR scan over both images (both halfword orders) | `f-fpu-neon\out\` |
-| `vfp-scan-own-mode.txt` | two repeat VFP/NEON scan passes (all "hits" false) | `f-fpu-neon\out\` |
-| `z50-strict-scan.txt` | strict scan (sub-investigation F): 0 VMRS/VMSR, 0 NEON, 9 false decodes | `f-fpu-neon\agent-f-draft\` |
+| [`pgdump-r89-20261203-clock-pages.txt`](../data/pgdump-r89-20261203-clock-pages.txt) | the camera dump of the clock windows (r89, 2026-12-03) | `coord-pgdump\` |
+| [`pll-rate-table.csv`](../data/pll-rate-table.csv) | RATE encodings 400…800 MHz (SC2000 school; unverified on EXPEED 6) | `oc-clock\pll-rate-table.csv` |
+| [`cp15-raw-scan.txt`](../data/cp15-raw-scan.txt) | raw CPACR/NSACR/ACTLR scan over both images (both halfword orders) | `f-fpu-neon\out\` |
+| [`vfp-scan-own-mode.txt`](../data/vfp-scan-own-mode.txt) | two repeat VFP/NEON scan passes (all "hits" false) | `f-fpu-neon\out\` |
+| [`z50-strict-scan.txt`](../data/z50-strict-scan.txt) | strict scan (sub-investigation F): 0 VMRS/VMSR, 0 NEON, 9 false decodes | `f-fpu-neon\agent-f-draft\` |
 
 ## The `C:tmpz50-perfuistdtest/main.go` artifact investigation — NOT a perf tool
 
