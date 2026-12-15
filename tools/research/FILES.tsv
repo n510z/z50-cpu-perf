@@ -1,0 +1,10 @@
+path	bytes	date	first comment	non-stdlib imports	flags
+f-fpu-neon/build_hwprobe5.py	1003	2026-12-04	Build HWPROBE5.NKA with the project's NKA builder (read-only use of Z:/proshivka/emulator/tools/build_nka.py).	build_nka	USERPATH
+f-fpu-neon/hwprobe5.c	20430	2026-12-04	HWPROBE 5: FPU/NEON presence probe of the Nikon Z50 main processor (NKA application). Draft by agent F (2026-12-04), finished by the coordinator. Based on apps/hwprobe/hw		
+f-fpu-neon/scan_cp15_raw.py	3066	2026-12-04	Raw CP15-coprocessor access scan of the stock images in both byte orders (Thumb-32: high halfword first;		FWREF
+f-fpu-neon/scan_vfp_neon_coord.py	3350	2026-12-04	Coordinator's independent VFP/NEON scan of the stock images (linear sweep per function, both modes).	capstone	FWREF
+f-fpu-neon/scan_vfp_neon_coord2.py	3198	2026-12-04	VFP/NEON scan, part 2: sweep each function in its own mode. A function counts as ARM when its first word is an	capstone	FWREF
+f-fpu-neon/test_hwprobe5.py	23543	2026-12-04	Unicorn stand for HWPROBE 5 (hwprobe5.c): the FPU/NEON presence probe of the Z50 main processor.	unicorn	FWREF
+g-clock-overclock/build_clkprobe.py	952	2026-12-04	Build CLKPROBE.NKA with the project's NKA builder (read-only use of Z:/proshivka/emulator/tools/build_nka.py).	build_nka	USERPATH
+g-clock-overclock/find_clk_owners.py	1014	2026-12-04	Find which indexed EG function (if any) contains a given address (literal pools have no owner).		USERPATH
+g-clock-overclock/scan_fw.py	4243	2026-12-04	Read-only scanner of the Z50 stock EG image (base 0x10020000).		USERPATH FWREF

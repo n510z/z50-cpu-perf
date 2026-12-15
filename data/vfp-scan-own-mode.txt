@@ -1,0 +1,916 @@
+10036B6C	ARM	vstmdbvs r0!, {s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28, s29, s30, s31}	firmware\auto\kernel\syscalls\10036874_FUN_10036874.c
+      10036B60 906d00eb   bl #0x100521a8
+      10036B64 feffffea   b #0x10036b64
+      10036B68 63707500   rsbseq r7, r5, r3, rrx
+    > 10036B6C 203a206d   vstmdbvs r0!, {s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28, s29, s30, s31}
+      10036B70 6f64756c   ldclvs p4, c6, [r5], #-0x1bc
+      10036B74 6520696e   cdpvs p0, #6, c2, c9, c5, #3
+10076764	THUMB	vtbx.8 d31, {d31, fpinst2, mvfr0, mvfr1}, d10	firmware\auto\services\capture\100765a0_FUN_100765a0.c
+      10076758 e066       str r0, [r4, #0x6c]
+      1007675A 42e0       b #0x100767e2
+      1007675C 2200       movs r2, r4
+      1007675E 3904       lsls r1, r7, #0x10
+      10076760 5876       strb r0, [r3, #0x19]
+      10076762 38c2       stm r2!, {r3, r4, r5}
+    > 10076764 ffffcafb   vtbx.8 d31, {d31, fpinst2, mvfr0, mvfr1}, d10
+      10076768 180b       lsrs r0, r3, #0xc
+      1007676A 8cc1       stm r1!, {r2, r3, r7}
+      1007676C 3832       adds r2, #0x38
+      1007676E 3111       asrs r1, r6, #4
+1008E7E2	ARM	vmin.s8 d20, d10, d6	firmware\auto\services\capture\1008e7da_FUN_1008e7da.c
+      1008E7D6 104610bd   ldclt p6, c4, [r0, #-0x40]
+      1008E7DA 514b2de9   push {r0, r4, r6, r8, sb, fp, lr}
+      1008E7DE f041dd68   ldmvs sp, {r4, r5, r6, r7, r8, lr} ^
+    > 1008E7E2 16464af2   vmin.s8 d20, d10, d6
+100925AE	THUMB	vext.8 q15, q8, q15, #0xd	firmware\auto\modules\gen\0x1009\100924b6_FUN_100924b6.c
+      100925A2 cdcd       ldm r5!, {r0, r2, r3, r6, r7}
+      100925A4 cdcd       ldm r5!, {r0, r2, r3, r6, r7}
+      100925A6 f7f5f4f4   bl #0xfa89f92
+      100925AA f3f3f2f1   bl #0x10885992
+    > 100925AE f0efeeed   vext.8 q15, q8, q15, #0xd
+      100925B2 ed00       lsls r5, r5, #3
+      100925B4 5fea0b00   movs.w r0, fp
+      100925B8 08d0       beq #0x100925cc
+100A041C	THUMB	vld1.8 {d12, d13, d14, d15}, [ip:0x40], r1	firmware\auto\services\capture\100a0352_FUN_100a0352.c
+      100A0410 0ee0       b #0x100a0430
+      100A0412 0000       movs r0, r0
+      100A0414 18b9       cbnz r0, #0x100a041e
+      100A0416 11c2       stm r2!, {r0, r4}
+      100A0418 849d       ldr r5, [sp, #0x210]
+      100A041A 88c1       stm r1!, {r3, r7}
+    > 100A041C 2cf911c2   vld1.8 {d12, d13, d14, d15}, [ip:0x40], r1
+100A300E	THUMB	vsri.32 d31, d28, #0xf	firmware\auto\services\capture\100a2f30_FUN_100a2f30.c
+      100A3002 cde90301   strd r0, r1, [sp, #0xc]
+      100A3006 05e0       b #0x100a3014
+      100A3008 849d       ldr r5, [sp, #0x210]
+      100A300A 88c1       stm r1!, {r3, r7}
+      100A300C 605a       ldrh r0, [r4, r1]
+    > 100A300E f1ff3cf4   vsri.32 d31, d28, #0xf
+      100A3012 11c2       stm r2!, {r0, r4}
+      100A3014 0df2bc51   addw r1, sp, #0x5bc
+      100A3018 0ac9       ldm r1, {r1, r3}
+100C42F0	THUMB	vtbx.8 d31, {d31, fpinst2, mvfr0, mvfr1}, d19	firmware\auto\services\capture\100c4268_FUN_100c4268.c
+      100C42E4 efbe       bkpt #0xef
+      100C42E6 adde       udf #0xad
+      100C42E8 58c4       stm r4!, {r3, r4, r6}
+      100C42EA 38c2       stm r2!, {r3, r4, r5}
+      100C42EC 0500       movs r5, r0
+      100C42EE 1c04       lsls r4, r3, #0x10
+    > 100C42F0 ffffe3fb   vtbx.8 d31, {d31, fpinst2, mvfr0, mvfr1}, d19
+      100C42F4 6c28       cmp r0, #0x6c
+      100C42F6 8cc1       stm r1!, {r2, r3, r7}
+      100C42F8 30be       bkpt #0x30
+      100C42FA 38c2       stm r2!, {r3, r4, r5}
+100CBA40	THUMB	vst3.8 {d12[3], d13[3], d14[3]}, [r0], r1	firmware\auto\services\capture\100cb970_FUN_100cb970.c
+      100CBA34 fe03       lsls r6, r7, #0xf
+      100CBA36 a074       strb r0, [r4, #0x12]
+      100CBA38 e86f       ldr r0, [r5, #0x7c]
+      100CBA3A 00f58050   add.w r0, r0, #0x1000
+      100CBA3E 11e0       b #0x100cba64
+    > 100CBA40 80f961c2   vst3.8 {d12[3], d13[3], d14[3]}, [r0], r1
+      100CBA44 483a       subs r2, #0x48
+      100CBA46 68c2       stm r2!, {r3, r5, r6}
+      100CBA48 b8bd       pop {r3, r4, r5, r7, pc}
+      100CBA4A 8dc1       stm r1!, {r0, r2, r3, r7}
+100F9148	THUMB	vaddl.u32 q8, d15, d7	firmware\auto\drivers\shutter\100f9110_FUN_100f9110.c
+      100F913C 4556       ldrsb r5, [r0, r1]
+      100F913E 3230       adds r0, #0x32
+      100F9140 0000       movs r0, r0
+      100F9142 0000       movs r0, r0
+      100F9144 6400       lsls r4, r4, #1
+      100F9146 0100       movs r1, r0
+    > 100F9148 efff0700   vaddl.u32 q8, d15, d7
+      100F914C d788       ldrh r7, [r2, #6]
+      100F914E 0f10       asrs r7, r1, #0x20
+10100C30	ARM	vand d11, d0, d16	firmware\auto\drivers\videopipe\10100c28_FUN_10100c28.c
+      10100C24 c8db44e4   strb sp, [r4], #-0xbc8
+      10100C28 70b5d1e9   ldmib r1, {r4, r5, r6, r8, sl, ip, sp, pc} ^
+      10100C2C 01560c46   strmi r5, [ip], -r1, lsl #12
+    > 10100C30 30b100f2   vand d11, d0, d16
+      10100C34 91402b46   qadd8mi r4, fp, r1
+      10100C38 0a463146   ldrtmi r4, [r1], -sl, lsl #12
+1010A41E	THUMB	vtbl.8 d25, {d15}, d17	firmware\auto\drivers\sensor\1010a318_FUN_1010a318.c
+      1010A412 09e0       b #0x1010a428
+      1010A414 0cae       add r6, sp, #0x30
+      1010A416 8fc1       stm r1!, {r0, r1, r2, r3, r7}
+      1010A418 68e6       b #0x1010a0ec
+      1010A41A 96c2       stm r2!, {r1, r2, r4, r7}
+      1010A41C 03d9       bls #0x1010a426
+    > 1010A41E ffff2198   vtbl.8 d25, {d15}, d17
+      1010A422 1010       asrs r0, r2, #0x20
+1011CF00	THUMB	vqsub.s32 d12, d24, d6	firmware\auto\drivers\videopipe\1011ce46_FUN_1011ce46.c
+      1011CEF4 90d0       beq #0x1011ce18
+      1011CEF6 0300       movs r3, r0
+      1011CEF8 44a1       adr r1, #0x110
+      1011CEFA 9a11       asrs r2, r3, #6
+      1011CEFC 54a4       adr r4, #0x150
+      1011CEFE 9a11       asrs r2, r3, #6
+    > 1011CF00 28ef96c2   vqsub.s32 d12, d24, d6
+      1011CF04 401c       adds r0, r0, #1
+      1011CF06 0400       movs r4, r0
+      1011CF08 6846       mov r0, sp
+1013068C	THUMB	vrhadd.u32 d28, d16, d10	firmware\auto\drivers\lens\10130640_FUN_10130640.c
+      10130680 388a       ldrh r0, [r7, #0x10]
+      10130682 8bc1       stm r1!, {r0, r1, r3, r7}
+      10130684 b88b       ldrh r0, [r7, #0x1c]
+      10130686 8bc1       stm r1!, {r0, r1, r3, r7}
+      10130688 30e5       b #0x101300ec
+      1013068A 8ac1       stm r1!, {r1, r3, r7}
+    > 1013068C 60ff8ac1   vrhadd.u32 d28, d16, d10
+      10130690 30f18ac1   blx #0x10e609a8
+      10130694 d0ef8ac1   vaddw.s16 q14, q8, d10
+10130694	THUMB	vaddw.s16 q14, q8, d10	firmware\auto\drivers\lens\10130640_FUN_10130640.c
+      10130688 30e5       b #0x101300ec
+      1013068A 8ac1       stm r1!, {r1, r3, r7}
+      1013068C 60ff8ac1   vrhadd.u32 d28, d16, d10
+      10130690 30f18ac1   blx #0x10e609a8
+    > 10130694 d0ef8ac1   vaddw.s16 q14, q8, d10
+      10130698 a0ee8ac1   cdp p1, #0xa, c12, c0, c10, #4
+      1013069C 20ed8ac1   stc p1, c12, [r0, #-0x228]!
+1013A40E	THUMB	vtbx.8 d20, {d0, d1, d2}, d24	firmware\auto\drivers\lens\1013a27c_FUN_1013a27c.c
+      1013A402 8dc1       stm r1!, {r0, r2, r3, r7}
+      1013A404 2e00       movs r6, r5
+      1013A406 2e04       lsls r6, r5, #0x10
+      1013A408 0090       str r0, [sp]
+      1013A40A d003       lsls r0, r2, #0xf
+      1013A40C c0bd       pop {r6, r7, pc}
+    > 1013A40E f0ff684a   vtbx.8 d20, {d0, d1, d2}, d24
+      1013A412 8ec1       stm r1!, {r1, r2, r3, r7}
+      1013A414 8084       strh r0, [r0, #0x24]
+      1013A416 1e00       movs r6, r3
+      1013A418 20a1       adr r1, #0x80
+1014BA3A	ARM	vadd.i8 d22, d17, d10	firmware\auto\services\movie\1014ba2a_FUN_1014ba2a.c
+      1014BA2E 00301446   ldrmi r3, [r4], -r0
+      1014BA32 00900120   andhs sb, r1, r0
+      1014BA36 8e89cd69   stmibvs sp, {r1, r2, r3, r7, r8, fp, pc} ^
+    > 1014BA3A 8a6841f2   vadd.i8 d22, d17, d10
+      1014BA3E 0e517604   ldrbteq r5, [r6], #-0x10e
+      1014BA42 019101d5   strle sb, [r1, #-0x101]
+1014D154	ARM	vmax.s8 d18, d1, d2	firmware\auto\services\movie\1014d144_FUN_1014d144.c
+      1014D148 00431546   ldrmi r4, [r5], -r0, lsl #6
+      1014D14C 00930120   andhs sb, r1, r0, lsl #6
+      1014D150 0f7cd1e9   ldmib r1, {r0, r1, r2, r3, sl, fp, ip, sp, lr} ^
+    > 1014D154 022641f2   vmax.s8 d18, d1, d2
+1014E118	ARM	vcgt.s8 d18, d4, d1	firmware\auto\services\movie\1014e110_FUN_1014e110.c
+      1014E10C f1fe1cbd   ldclt p14, c15, [ip, #-0x3c4]
+      1014E110 70b5d1e9   ldmib r1, {r4, r5, r6, r8, sl, ip, sp, pc} ^
+      1014E114 03250c68   stmdavs ip, {r0, r1, r8, sl, sp}
+    > 1014E118 012344f2   vcgt.s8 d18, d4, d1
+1014E064	THUMB	vld4.32 {d12, d14, d16, d18}, [r4], fp	firmware\auto\services\movie\1014de68_FUN_1014de68.c
+      1014E058 8102       lsls r1, r0, #0xa
+      1014E05A 5668       ldr r6, [r2, #4]
+      1014E05C 3e42       tst r6, r7
+      1014E05E 1ad0       beq #0x1014e096
+      1014E060 63b1       cbz r3, #0x1014e07c
+      1014E062 04e0       b #0x1014e06e
+    > 1014E064 24f98bc1   vld4.32 {d12, d14, d16, d18}, [r4], fp
+      1014E068 fcd1       bne #0x1014e064
+      1014E06A 37c2       stm r2!, {r0, r1, r2, r4, r5}
+      1014E06C 0ee0       b #0x1014e08c
+      1014E06E 012b       cmp r3, #1
+10151D3A	ARM	vqrshl.s8 d16, d6, d17	firmware\auto\services\videopipe\10151d2a_FUN_10151d2a.c
+      10151D2E 00431546   ldrmi r4, [r5], -r0, lsl #6
+      10151D32 00930120   andhs sb, r1, r0, lsl #6
+      10151D36 8a898968   stmvs sb, {r1, r3, r7, r8, fp, pc}
+    > 10151D3A 960541f2   vqrshl.s8 d16, d6, d17
+      10151D3E 1e520192   andls r5, r1, #0xe0000001
+      10151D42 13d5e2b2   rsclt sp, r2, #0x4c00000
+10152376	ARM	vcgt.s8 d18, d4, d1	firmware\auto\services\videopipe\1015236e_FUN_1015236e.c
+      1015236A 284664e5   strb r4, [r4, #-0x628]!
+      1015236E 70b5d1e9   ldmib r1, {r4, r5, r6, r8, sl, ip, sp, pc} ^
+      10152372 07520c68   stmdavs ip, {r0, r1, r2, sb, ip, lr}
+    > 10152376 012344f2   vcgt.s8 d18, d4, d1
+1015895C	ARM	vhadd.s8 d19, d1, d0	firmware\auto\services\videopipe\10158958_FUN_10158958.c
+      10158950 81f90146   strmi pc, [r1], -r1, lsl #19
+      10158954 084610bd   ldclt p6, c4, [r0, #-0x20]
+      10158958 7cb5d1e9   ldmib r1, {r2, r3, r4, r5, r6, r8, sl, ip, sp, pc} ^
+    > 1015895C 003041f2   vhadd.s8 d19, d1, d0
+      10158960 a7550090   andls r5, r0, r7, lsr #11
+      10158964 0120d1e9   ldmib r1, {r0, sp} ^
+10158A1C	ARM	vhadd.s8 d19, d1, d0	firmware\auto\services\videopipe\10158a18_FUN_10158a18.c
+      10158A10 104610bd   ldclt p6, c4, [r0, #-0x40]
+      10158A14 01207047   ldrbmi r2, [r0, -r1]!
+      10158A18 7cb5d1e9   ldmib r1, {r2, r3, r4, r5, r6, r8, sl, ip, sp, pc} ^
+    > 10158A1C 003041f2   vhadd.s8 d19, d1, d0
+      10158A20 8b560090   andls r5, r0, fp, lsl #13
+      10158A24 01200c69   stmdbvs ip, {r0, sp}
+10158C8C	ARM	vhadd.s8 d25, d1, d1	firmware\auto\services\videopipe\10158c84_FUN_10158c84.c
+      10158C80 084610bd   ldclt p6, c4, [r0, #-0x20]
+      10158C84 feb5d1e9   ldmib r1, {r1, r2, r3, r4, r5, r6, r7, r8, sl, ip, sp, pc} ^
+      10158C88 00601746   ldrmi r6, [r7], -r0
+    > 10158C8C 019041f2   vhadd.s8 d25, d1, d1
+      10158C90 90508d68   stmvs sp, {r4, r7, ip, lr}
+      10158C94 01240290   andls r2, r2, r1, lsl #8
+10158D9A	ARM	vhadd.s8 d19, d1, d0	firmware\auto\services\videopipe\10158d96_FUN_10158d96.c
+      10158D8E 62ff0146   strmi pc, [r1], -r2, ror #30
+      10158D92 084610bd   ldclt p6, c4, [r0, #-0x20]
+      10158D96 7cb5d1e9   ldmib r1, {r2, r3, r4, r5, r6, r8, sl, ip, sp, pc} ^
+    > 10158D9A 003041f2   vhadd.s8 d19, d1, d0
+      10158D9E 92550090   mulls r0, r2, r5
+      10158DA2 0120d1e9   ldmib r1, {r0, sp} ^
+1015B720	ARM	vhadd.s8 d20, d1, d0	firmware\auto\services\videopipe\1015b71c_FUN_1015b71c.c
+
+1016E380	THUMB	vrhadd.s32 d12, d20, d11	firmware\auto\services\capture-info\1016e258_CaptureInformationService_c_1016e258.c
+      1016E374 0ee0       b #0x1016e394
+      1016E376 26e0       b #0x1016e3c6
+      1016E378 bc5b       ldrh r4, [r7, r6]
+      1016E37A 1610       asrs r6, r2, #0x20
+      1016E37C f091       str r1, [sp, #0x3c0]
+      1016E37E 37c2       stm r2!, {r0, r1, r2, r4, r5}
+    > 1016E380 24ef8bc1   vrhadd.s32 d12, d20, d11
+10184854	ARM	vhsub.s8 d17, d4, d0	firmware\auto\services\settings\10184850_FUN_10184850.c
+      10184848 2875607b   blvc #0x119a1cf0
+      1018484C 687570bd   ldcllt p5, c7, [r0, #-0x1a0]!
+      10184850 70b5d0e9   ldmib r0, {r4, r5, r6, r8, sl, ip, sp, pc} ^
+    > 10184854 001244f2   vhsub.s8 d17, d4, d0
+      10184858 0003cc7a   bvc #0xf485460
+      1018485C 14708d78   stmvc sp, {r2, r4, ip, sp, lr}
+1018794A	THUMB	vtbx.8 d21, {d31}, d6	firmware\auto\services\settings\10187628_FUN_10187628.c
+      1018793E 5611       asrs r6, r2, #5
+      10187940 dd61       str r5, [r3, #0x1c]
+      10187942 5611       asrs r6, r2, #5
+      10187944 6e68       ldr r6, [r5, #4]
+      10187946 5611       asrs r6, r2, #5
+      10187948 00e0       b #0x1018794c
+    > 1018794A ffffc658   vtbx.8 d21, {d31}, d6
+      1018794E 5611       asrs r6, r2, #5
+      10187950 4c5a       ldrh r4, [r1, r1]
+      10187952 5611       asrs r6, r2, #5
+101901DC	THUMB	vqadd.u64 d1, d9, d8	firmware\auto\services\settings\1018fc16_FUN_1018fc16.c
+      101901D0 987a       ldrb r0, [r3, #0xa]
+      101901D2 d8c1       stm r1!, {r3, r4, r6, r7}
+      101901D4 3caf       add r7, sp, #0xf0
+      101901D6 80c1       stm r1!, {r7}
+      101901D8 f330       adds r0, #0xf3
+      101901DA 1842       tst r0, r3
+    > 101901DC 39ff1810   vqadd.u64 d1, d9, d8
+      101901E0 bd00       lsls r5, r7, #2
+      101901E2 1910       asrs r1, r3, #0x20
+      101901E4 b700       lsls r7, r6, #2
+      101901E6 1910       asrs r1, r3, #0x20
+10193166	THUMB	vtbl.8 d19, {d15, d16, d17, d18}, d8	firmware\auto\modules\gen\0x1019\101930d0_FUN_101930d0.c
+      1019315A b4f85420   ldrh.w r2, [r4, #0x54]
+      1019315E adf81620   strh.w r2, [sp, #0x16]
+      10193162 0de0       b #0x10193180
+      10193164 0080       strh r0, [r0]
+    > 10193166 ffff083b   vtbl.8 d19, {d15, d16, d17, d18}, d8
+      1019316A 0100       movs r1, r0
+      1019316C b831       adds r1, #0xb8
+      1019316E 17c2       stm r2!, {r0, r1, r2, r4}
+1019F46C	THUMB	vqadd.u8 d4, d16, d31	firmware\auto\modules\gen\0x1019\1019f134_FUN_1019f134.c
+      1019F460 0ae0       b #0x1019f478
+      1019F462 0000       movs r0, r0
+      1019F464 7690       str r0, [sp, #0x1d8]
+      1019F466 4611       asrs r6, r0, #5
+      1019F468 0000       movs r0, r0
+      1019F46A 0840       ands r0, r1
+    > 1019F46C 00ffbf40   vqadd.u8 d4, d16, d31
+      1019F470 8cee4411   cdp p1, #8, c1, c12, c4, #2
+      1019F474 86e84411   stm.w r6, {r2, r6, r8, ip}
+101A743A	THUMB	vcvt.u16.f16 q15, q4, #1	firmware\auto\services\settings\101a73b2_FUN_101a73b2.c
+      101A742E 4feaa333   asr.w r3, r3, #0xe
+      101A7432 4feaa030   asr.w r0, r0, #0xe
+      101A7436 11e0       b #0x101a745c
+      101A7438 00e0       b #0x101a743c
+    > 101A743A ffff58ed   vcvt.u16.f16 q15, q4, #1
+      101A743E 5611       asrs r6, r2, #5
+      101A7440 4fec5611   mcrr p1, #5, r1, pc, c6
+101A89C0	THUMB	vsra.u64 d1, d9, #0x20	firmware\auto\services\settings\101a88ca_FUN_101a88ca.c
+      101A89B4 6023       movs r3, #0x60
+      101A89B6 9a11       asrs r2, r3, #6
+      101A89B8 a00c       lsrs r0, r4, #0x12
+      101A89BA 9a11       asrs r2, r3, #6
+      101A89BC 6009       lsrs r0, r4, #5
+      101A89BE 9a11       asrs r2, r3, #6
+    > 101A89C0 a0ff9911   vsra.u64 d1, d9, #0x20
+      101A89C4 c031       adds r1, #0xc0
+      101A89C6 9a11       asrs r2, r3, #6
+      101A89C8 003b       subs r3, #0
+      101A89CA 9a11       asrs r2, r3, #6
+101A8150	THUMB	veor d17, d24, d9	firmware\auto\services\settings\101a7ec0_FUN_101a7ec0.c
+      101A8144 b8fe9911   mrc2 p1, #5, r1, c8, c9, #4
+      101A8148 0000       movs r0, r0
+      101A814A 1440       ands r4, r2
+      101A814C e83d       subs r5, #0xe8
+      101A814E 9a11       asrs r2, r3, #6
+    > 101A8150 48ff9911   veor d17, d24, d9
+      101A8154 5034       adds r4, #0x50
+      101A8156 9a11       asrs r2, r3, #6
+      101A8158 4038       subs r0, #0x40
+      101A815A 9a11       asrs r2, r3, #6
+101AAC20	THUMB	vudot.u8 d3, d4, d12[0]	firmware\auto\services\settings\101aab14_FUN_101aab14.c
+      101AAC14 22aa       add r2, sp, #0x88
+      101AAC16 7d3a       subs r2, #0x7d
+      101AAC18 0000       movs r0, r0
+      101AAC1A c93f       subs r7, #0xc9
+      101AAC1C 22aa       add r2, sp, #0x88
+      101AAC1E fd39       subs r1, #0xfd
+    > 101AAC20 24fe1c3d   vudot.u8 d3, d4, d12[0]
+      101AAC24 c78a       ldrh r7, [r0, #0x16]
+      101AAC26 d83c       subs r4, #0xd8
+      101AAC28 1e67       str r6, [r3, #0x70]
+      101AAC2A 383d       subs r5, #0x38
+101CB9B4	ARM	vrshl.s8 d18, d0, d0	firmware\auto\services\audio\101cb9b0_FUN_101cb9b0.c
+      101CB9A8 aaf8e224   strbths pc, [r2], #0x8aa
+      101CB9AC bde8f09f   svcls #0xf0e8bd
+      101CB9B0 f0b5d0e9   ldmib r0, {r4, r5, r6, r7, r8, sl, ip, sp, pc} ^
+    > 101CB9B4 002540f2   vrshl.s8 d18, d0, d0
+101CCBE2	ARM	vmax.s8 d19, d0, d0	firmware\auto\services\audio\101ccbde_FUN_101ccbde.c
+
+101CCBE6	ARM	vaba.s8 d18, d16, d19	firmware\auto\services\audio\101ccbde_FUN_101ccbde.c
+      101CCBDA bde8fe8f   svchi #0xfee8bd
+      101CCBDE f0b5d0e9   ldmib r0, {r4, r5, r6, r7, r8, sl, ip, sp, pc} ^
+      101CCBE2 003640f2   vmax.s8 d19, d0, d0
+    > 101CCBE6 b32740f2   vaba.s8 d18, d16, d19
+101D8F3C	THUMB	vcvt.u32.f32 d23, d23, #3	firmware\auto\drivers\gpio\101d8f08_FUN_101d8f08.c
+      101D8F30 626b       ldr r2, [r4, #0x34]
+      101D8F32 2846       mov r0, r5
+      101D8F34 e16d       ldr r1, [r4, #0x5c]
+      101D8F36 bde87040   pop.w {r4, r5, r6, lr}
+      101D8F3A 1047       bx r2
+    > 101D8F3C fdff377f   vcvt.u32.f32 d23, d23, #3
+      101D8F40 cd88       ldrh r5, [r1, #6]
+      101D8F42 1d10       asrs r5, r3, #0x20
+      101D8F44 0c24       movs r4, #0xc
+      101D8F46 97c2       stm r2!, {r0, r1, r2, r4, r7}
+101EA060	THUMB	vext.8 q15, q8, q15, #0xd	firmware\auto\services\settings\101ea048_FUN_101ea048.c
+      101EA054 0229       cmp r1, #2
+      101EA056 2ed1       bne #0x101ea0b6
+      101EA058 252a       cmp r2, #0x25
+      101EA05A 2cd2       bhs #0x101ea0b6
+      101EA05C dfe802f0   tbb [pc, r2]
+    > 101EA060 f0efeeed   vext.8 q15, q8, q15, #0xd
+101FF858	THUMB	vmov.i32 d17, #0x3f	firmware\auto\services\capture\101ff800_FUN_101ff800.c
+      101FF84C d07c       ldrb r0, [r2, #0x13]
+      101FF84E 38c2       stm r2!, {r3, r4, r5}
+      101FF850 d87d       ldrb r0, [r3, #0x17]
+      101FF852 38c2       stm r2!, {r3, r4, r5}
+      101FF854 c07b       ldrb r0, [r0, #0xf]
+      101FF856 38c2       stm r2!, {r3, r4, r5}
+    > 101FF858 c3ef1f10   vmov.i32 d17, #0x3f
+10211BDC	THUMB	vshr.u32 d16, d15, #1	firmware\auto\services\clock\102117a0_FUN_102117a0.c
+      10211BD0 010b       lsrs r1, r0, #0xc
+      10211BD2 2edc       bgt #0x10211c32
+      10211BD4 0198       ldr r0, [sp, #4]
+      10211BD6 401c       adds r0, r0, #1
+      10211BD8 26e0       b #0x10211c28
+      10211BDA 0000       movs r0, r0
+    > 10211BDC ffff1f00   vshr.u32 d16, d15, #1
+10248C48	THUMB	vrhadd.u16 d14, d12, d31	firmware\auto\services\storage\10248bb4_FUN_10248bb4.c
+      10248C3C 00f48a8f   beq.w #0x101c9b54
+      10248C40 0020       movs r0, #0
+      10248C42 7047       bx lr
+      10248C44 01c0       stm r0!, {r0}
+      10248C46 8fe2       b #0x10249168
+    > 10248C48 1cff2fe1   vrhadd.u16 d14, d12, d31
+      10248C4C e4f598ed   blx #0x1002d780
+      10248C50 1146       mov r1, r2
+10248C88	THUMB	vrhadd.u16 d14, d14, d31	firmware\auto\services\storage\10248bb4_FUN_10248bb4.c
+      10248C7C 8210       asrs r2, r0, #2
+      10248C7E 51e0       b #0x10248d24
+      10248C80 0100       movs r1, r0
+      10248C82 8052       strh r0, [r0, r2]
+      10248C84 0a10       asrs r2, r1, #0x20
+      10248C86 8142       cmp r1, r0
+    > 10248C88 1eff2fe1   vrhadd.u16 d14, d14, d31
+      10248C8C 0000       movs r0, r0
+      10248C8E 0000       movs r0, r0
+      10248C90 0000       movs r0, r0
+      10248C92 0000       movs r0, r0
+10248CD8	THUMB	vrhadd.u16 d14, d14, d31	firmware\auto\services\storage\10248bb4_FUN_10248bb4.c
+      10248CCC 912f       cmp r7, #0x91
+      10248CCE 8001       lsls r0, r0, #6
+      10248CD0 0000       movs r0, r0
+      10248CD2 5203       lsls r2, r2, #0xd
+      10248CD4 0000       movs r0, r0
+      10248CD6 001a       subs r0, r0, r0
+    > 10248CD8 1eff2fe1   vrhadd.u16 d14, d14, d31
+      10248CDC 4ff07ff5   bl #0x106987de
+102768D6	THUMB	vshll.u32 q11, d16, #0x1f	firmware\auto\services\storage\1027686c_FUN_1027686c.c
+      102768CA f7c1       stm r1!, {r0, r1, r2, r4, r5, r6, r7}
+      102768CC 186c       ldr r0, [r3, #0x40]
+      102768CE f7c1       stm r1!, {r0, r1, r2, r4, r5, r6, r7}
+      102768D0 0077       strb r0, [r0, #0x1c]
+      102768D2 0100       movs r1, r0
+      102768D4 0000       movs r0, r0
+    > 102768D6 ffff306a   vshll.u32 q11, d16, #0x1f
+      102768DA 81c1       stm r1!, {r0, r7}
+      102768DC 052a       cmp r2, #5
+      102768DE 0bd0       beq #0x102768f8
+      102768E0 8168       ldr r1, [r0, #8]
+102A9408	THUMB	vtbl.8 d18, {d31, fpinst2, mvfr0}, d0	firmware\auto\lib\efiutils\102a92c6_FUN_102a92c6.c
+      102A93FC 5190       str r0, [sp, #0x144]
+      102A93FE 2a10       asrs r2, r5, #0x20
+      102A9400 e18f       ldrh r1, [r4, #0x3e]
+      102A9402 2a10       asrs r2, r5, #0x20
+      102A9404 0080       strh r0, [r0]
+      102A9406 7f2a       cmp r2, #0x7f
+    > 102A9408 ffff802a   vtbl.8 d18, {d31, fpinst2, mvfr0}, d0
+      102A940C 63f30411   bfi r1, r3, #4, #1
+      102A9410 030c       lsrs r3, r0, #0x10
+102B323C	THUMB	vrsqrts.f32 d11, d18, d27	firmware\auto\lib\efiutils\102b31ec_FUN_102b31ec.c
+      102B3230 6163       str r1, [r4, #0x34]
+      102B3232 6b65       str r3, [r5, #0x54]
+      102B3234 7420       movs r0, #0x74
+      102B3236 6265       str r2, [r4, #0x54]
+      102B3238 6769       ldr r7, [r4, #0x14]
+      102B323A 6e3d       subs r5, #0x6e
+    > 102B323C 22efbbbf   vrsqrts.f32 d11, d18, d27
+      102B3240 2220       movs r0, #0x22
+      102B3242 6964       str r1, [r5, #0x44]
+      102B3244 3d22       movs r2, #0x3d
+      102B3246 5735       adds r5, #0x57
+102BCE0C	ARM	vfma.f32 d16, d0, d2	firmware\auto\lib\efiutils\102bcdf8_FUN_102bcdf8.c
+      102BCE00 a1f58244   strmi pc, [r2], #0x5a1
+      102BCE04 d03c01d0   ldrdle r3, r4, [r1], -r0
+      102BCE08 d6a119e0   ldrsb sl, [sb], -r6
+    > 102BCE0C 120c40f2   vfma.f32 d16, d0, d2
+      102BCE10 0464a242   adcmi r6, r2, #4, #8
+      102BCE14 a2f20461   smlatbvs r4, r2, r2, pc
+102C6B6A	THUMB	vstmia sp!, {s29, s30, s31}	firmware\auto\services\lifeshare\102c6b2a_FUN_102c6b2a.c
+      102C6B5E 91a4       adr r4, #0x244
+      102C6B60 afb2       uxth r7, r5
+      102C6B62 b5b9       cbnz r5, #0x102c6b92
+      102C6B64 e4f2f8fc   bl #0x105ab558
+      102C6B68 ee61       str r6, [r5, #0x1c]
+    > 102C6B6A edecebea   vstmia sp!, {s29, s30, s31}
+      102C6B6E e9e86569   strd r6, sb, [sb], #0x194
+      102C6B72 2e68       ldr r6, [r5]
+      102C6B74 3046       mov r0, r6
+102D082E	THUMB	vtbx.8 d22, {d9, d10, d11, d12}, d31	firmware\auto\services\lifeshare\102d07b8_FUN_102d07b8.c
+      102D0822 0549       ldr r1, [pc, #0x14]
+      102D0824 4018       adds r0, r0, r1
+      102D0826 09e0       b #0x102d083c
+      102D0828 6174       strb r1, [r4, #0x11]
+      102D082A 6475       strb r4, [r4, #0x15]
+      102D082C 785d       ldrb r0, [r7, r5]
+    > 102D082E f9ff6f6b   vtbx.8 d22, {d9, d10, d11, d12}, d31
+      102D0832 696e       ldr r1, [r5, #0x64]
+      102D0834 9086       strh r0, [r2, #0x34]
+      102D0836 8b99       ldr r1, [sp, #0x22c]
+      102D0838 fc17       asrs r4, r7, #0x1f
+102DACEE	THUMB	vdup.8 d18, d0[7]	firmware\auto\services\lifeshare\102dacba_FUN_102dacba.c
+      102DACE2 8ec1       stm r1!, {r1, r2, r3, r7}
+      102DACE4 0100       movs r1, r0
+      102DACE6 1304       lsls r3, r2, #0x10
+      102DACE8 a086       strh r0, [r4, #0x34]
+      102DACEA 0100       movs r1, r0
+      102DACEC 8574       strb r5, [r0, #0x12]
+    > 102DACEE ffff002c   vdup.8 d18, d0[7]
+      102DACF2 eefe00b2   cdp2 p2, #0xe, c11, c14, c0, #0
+      102DACF6 ce00       lsls r6, r1, #3
+102E654A	THUMB	vhadd.u8 d0, d0, d1	firmware\auto\services\wdc\102e64c0_FUN_102e64c0.c
+      102E653E 96c2       stm r2!, {r1, r2, r4, r7}
+      102E6540 0300       movs r3, r0
+      102E6542 00fe0500   cdp2 p0, #0, c0, c0, c5, #0
+      102E6546 0002       lsls r0, r0, #8
+      102E6548 0200       movs r2, r0
+    > 102E654A 00ff0100   vhadd.u8 d0, d0, d1
+      102E654E 0001       lsls r0, r0, #4
+      102E6550 a493       str r3, [sp, #0x290]
+      102E6552 9a11       asrs r2, r3, #6
+      102E6554 01d5       bpl #0x102e655a
+1034EDA0	THUMB	vand d17, d12, d24	firmware\auto\services\ptp\1034ed50_FUN_1034ed50.c
+      1034ED94 adf80650   strh.w r5, [sp, #6]
+      1034ED98 6846       mov r0, sp
+      1034ED9A 09e0       b #0x1034edb0
+      1034ED9C 30ee3811   mrc p1, #1, r1, c0, c8, #1
+    > 1034EDA0 4cef3811   vand d17, d12, d24
+      1034EDA4 70ba       rev16 r0, r6
+      1034EDA6 8ec1       stm r1!, {r1, r2, r3, r7}
+      1034EDA8 58f03811   orrs r1, r8, #0x380038
+1039D3CC	THUMB	vtbx.8 d31, {d27, d28, d29, d30}, d21	firmware\auto\services\playback\1039d348_FUN_1039d348.c
+      1039D3C0 06e0       b #0x1039d3d0
+      1039D3C2 0000       movs r0, r0
+      1039D3C4 e8b3       cbz r0, #0x1039d442
+      1039D3C6 88c2       stm r2!, {r3, r7}
+      1039D3C8 d469       ldr r4, [r2, #0x1c]
+      1039D3CA 8ec1       stm r1!, {r1, r2, r3, r7}
+    > 1039D3CC fbffe5fb   vtbx.8 d31, {d27, d28, d29, d30}, d21
+      1039D3D0 16f186fc   bl #0x104b3ce0
+      1039D3D4 d0f85c0d   ldr.w r0, [r0, #0xd5c]
+103A9BA2	THUMB	vqsub.u8 q1, q8, q8	firmware\auto\modules\gen\0x103a\103a9ad0_FUN_103a9ad0.c
+      103A9B96 3046       mov r0, r6
+      103A9B98 fff7d2fe   bl #0x103a9940
+      103A9B9C a088       ldrh r0, [r4, #4]
+      103A9B9E 09e0       b #0x103a9bb4
+      103A9BA0 ff00       lsls r7, r7, #3
+    > 103A9BA2 00fff022   vqsub.u8 q1, q8, q8
+      103A9BA6 84c1       stm r1!, {r2, r7}
+      103A9BA8 8c3b       subs r3, #0x8c
+      103A9BAA 07c2       stm r2!, {r0, r1, r2}
+      103A9BAC 682e       cmp r6, #0x68
+103A9252	THUMB	vhadd.u8 d2, d0, d0	firmware\auto\modules\gen\0x103a\103a91c2_FUN_103a91c2.c
+      103A9246 07c2       stm r2!, {r0, r1, r2}
+      103A9248 0823       movs r3, #8
+      103A924A 84c1       stm r1!, {r2, r7}
+      103A924C 0200       movs r2, r0
+      103A924E 1304       lsls r3, r2, #0x10
+      103A9250 ff00       lsls r7, r7, #3
+    > 103A9252 00ff0020   vhadd.u8 d2, d0, d0
+      103A9256 68f041f9   bl #0x104114dc
+      103A925A 0c90       str r0, [sp, #0x30]
+      103A925C 0020       movs r0, #0
+103C9D92	THUMB	vadd.f16 d27, d27, d12	firmware\auto\modules\gen\0x103c\103c9d66_FUN_103c9d66.c
+      103C9D86 8847       blx r1
+      103C9D88 6968       ldr r1, [r5, #4]
+      103C9D8A 2046       mov r0, r4
+      103C9D8C 0ce0       b #0x103c9da8
+      103C9D8E 0000       movs r0, r0
+      103C9D90 cc72       strb r4, [r1, #0xb]
+    > 103C9D92 5bef8cbd   vadd.f16 d27, d27, d12
+103DF88C	THUMB	vqadd.s32 d1, d5, d29	firmware\auto\modules\gen\0x103d\103df842_FUN_103df842.c
+      103DF880 78ca       ldm r2!, {r3, r4, r5, r6}
+      103DF882 02c2       stm r2!, {r1}
+      103DF884 74cc       ldm r4, {r2, r4, r5, r6}
+      103DF886 02c2       stm r2!, {r1}
+      103DF888 fcda       bge #0x103df884
+      103DF88A 02c2       stm r2!, {r1}
+    > 103DF88C 25ef3d10   vqadd.s32 d1, d5, d29
+      103DF890 0546       mov r5, r0
+      103DF892 40f6cb51   movw r1, #0xdcb
+      103DF896 3046       mov r0, r6
+103E16E0	THUMB	vtbx.8 d31, {d31, fpinst2, mvfr0, mvfr1}, d25	firmware\auto\services\display\103e16c6_FUN_103e16c6.c
+      103E16D4 6169       ldr r1, [r4, #0x14]
+      103E16D6 8842       cmp r0, r1
+      103E16D8 0ed1       bne #0x103e16f8
+      103E16DA a069       ldr r0, [r4, #0x18]
+      103E16DC f8bd       pop {r3, r4, r5, r6, r7, pc}
+      103E16DE 0000       movs r0, r0
+    > 103E16E0 ffffe9fb   vtbx.8 d31, {d31, fpinst2, mvfr0, mvfr1}, d25
+      103E16E4 0200       movs r2, r0
+      103E16E6 1604       lsls r6, r2, #0x10
+      103E16E8 f512       asrs r5, r6, #0xb
+      103E16EA 3e10       asrs r6, r7, #0x20
+103F2C84	THUMB	vshr.u32 d17, d30, #0x19	firmware\auto\modules\gen\0x103f\103f2c3a_FUN_103f2c3a.c
+      103F2C78 6fd0       beq #0x103f2d5a
+      103F2C7A 0b28       cmp r0, #0xb
+      103F2C7C 6dd0       beq #0x103f2d5a
+      103F2C7E 0c28       cmp r0, #0xc
+      103F2C80 6dd0       beq #0x103f2d5e
+      103F2C82 19e0       b #0x103f2cb8
+    > 103F2C84 e7ff3e10   vshr.u32 d17, d30, #0x19
+      103F2C88 a3fe3e10   mcr2 p0, #5, r1, c3, c14, #1
+      103F2C8C 0024       movs r4, #0
+      103F2C8E 83c1       stm r1!, {r0, r1, r7}
+103FC2F6	ARM	vshl.s8 d18, d20, d1	firmware\auto\modules\gen\0x103f\103fc2ee_FUN_103fc2ee.c
+      103FC2EA 80687047   ldrbmi r6, [r0, -r0, lsl #17]!
+      103FC2EE 994a01eb   bl #0x1044ed5a
+      103FC2F2 410130b5   ldrlt r0, [r0, #-0x141]!
+    > 103FC2F6 242441f2   vshl.s8 d18, d20, d1
+1041EFA8	THUMB	vtbx.8 d15, {d30, d31, fpinst2, mvfr0}, d6	firmware\auto\services\ptp\1041ef48_FUN_1041ef48.c
+      1041EF9C 0fe0       b #0x1041efbe
+      1041EF9E 07e0       b #0x1041efb0
+      1041EFA0 d0e7       b #0x1041ef44
+      1041EFA2 81c1       stm r1!, {r0, r7}
+      1041EFA4 8900       lsls r1, r1, #2
+      1041EFA6 3904       lsls r1, r7, #0x10
+    > 1041EFA8 beffc6fb   vtbx.8 d15, {d30, d31, fpinst2, mvfr0}, d6
+      1041EFAC 8c4d       ldr r5, [pc, #0x230]
+      1041EFAE 82c1       stm r1!, {r1, r7}
+      1041EFB0 40f20140   movw r0, #0x401
+1045DF1E	THUMB	vqshlu.s32 d20, d25, #0x1f	firmware\auto\services\display\1045d710_FUN_1045d710.c
+      1045DF12 3443       orrs r4, r6
+      1045DF14 0000       movs r0, r0
+      1045DF16 c842       cmn r0, r1
+      1045DF18 0000       movs r0, r0
+      1045DF1A 80bf       hint #8
+      1045DF1C 0000       movs r0, r0
+    > 1045DF1E ffff3946   vqshlu.s32 d20, d25, #0x1f
+      1045DF22 b9f56ffb   bl #0x10217604
+      1045DF26 8146       mov sb, r0
+1048486E	THUMB	vtbx.8 d21, {d14, d15, d16, d17}, d16	firmware\auto\modules\gen\0x1048\10484696_FUN_10484696.c
+      10484862 636b       ldr r3, [r4, #0x34]
+      10484864 6772       strb r7, [r4, #9]
+      10484866 6f75       strb r7, [r5, #0x15]
+      10484868 6e64       str r6, [r5, #0x44]
+      1048486A 0000       movs r0, r0
+      1048486C 6079       ldrb r0, [r4, #5]
+    > 1048486E feff605b   vtbx.8 d21, {d14, d15, d16, d17}, d16
+      10484872 0300       movs r3, r0
+      10484874 ac50       str r4, [r5, r2]
+      10484876 0200       movs r2, r0
+      10484878 7501       lsls r5, r6, #5
+1048487E	THUMB	vaddl.u8 q8, d0, d0	firmware\auto\modules\gen\0x1048\10484696_FUN_10484696.c
+      10484872 0300       movs r3, r0
+      10484874 ac50       str r4, [r5, r2]
+      10484876 0200       movs r2, r0
+      10484878 7501       lsls r5, r6, #5
+      1048487A 0100       movs r1, r0
+      1048487C 0000       movs r0, r0
+    > 1048487E c0ff0000   vaddl.u8 q8, d0, d0
+      10484882 6040       eors r0, r4
+      10484884 006a       ldr r0, [r0, #0x20]
+      10484886 f840       lsrs r0, r7
+      10484888 0000       movs r0, r0
+104A587C	THUMB	vld3.8 {d28[0], d29[0], d30[0]}, [r8], r6	firmware\auto\modules\gen\0x104a\104a56fe_FUN_104a56fe.c
+      104A5870 653b       subs r3, #0x65
+      104A5872 4a10       asrs r2, r1, #1
+      104A5874 533c       subs r4, #0x53
+      104A5876 4a10       asrs r2, r1, #1
+      104A5878 d53c       subs r4, #0xd5
+      104A587A 4a10       asrs r2, r1, #1
+    > 104A587C e8f906c2   vld3.8 {d28[0], d29[0], d30[0]}, [r8], r6
+      104A5880 7420       movs r0, #0x74
+      104A5882 84c1       stm r1!, {r2, r7}
+      104A5884 08e0       b #0x104a5898
+      104A5886 0320       movs r0, #3
+104B988C	THUMB	vaddl.u32 q8, d0, d7	firmware\auto\services\playback\104b981a_FUN_104b981a.c
+      104B9880 b0de       udf #0xb0
+      104B9882 96c2       stm r2!, {r1, r2, r4, r7}
+      104B9884 2c5d       ldrb r4, [r5, r4]
+      104B9886 96c2       stm r2!, {r1, r2, r4, r7}
+      104B9888 b0ac       add r4, sp, #0x2c0
+      104B988A 8fc1       stm r1!, {r0, r1, r2, r3, r7}
+    > 104B988C e0ff0700   vaddl.u32 q8, d0, d7
+      104B9890 1cd0       beq #0x104b98cc
+      104B9892 96c2       stm r2!, {r1, r2, r4, r7}
+      104B9894 28dd       ble #0x104b98e8
+      104B9896 96c2       stm r2!, {r1, r2, r4, r7}
+104C0D28	THUMB	vmvn.i32 d16, #0x8f	firmware\auto\modules\gen\0x104c\104c0b3a_FUN_104c0b3a.c
+      104C0D1C bcf1800f   cmp.w ip, #0x80
+      104C0D20 06db       blt #0x104c0d30
+      104C0D22 03e0       b #0x104c0d2c
+      104C0D24 26f46310   bic r0, r6, #0x38c000
+    > 104C0D28 c0ff3f00   vmvn.i32 d16, #0x8f
+      104C0D2C ccf5807c   rsb.w ip, ip, #0x100
+      104C0D30 ddf804e0   ldr.w lr, [sp, #4]
+104D188C	ARM	vld1.32 {d4[0]}, [r0:0x20], lr	firmware\auto\services\network\104d1888_FUN_104d1888.c
+
+104D189C	ARM	vld3.16 {d4[0], d6[0], d8[0]}, [r0], r0	firmware\auto\services\network\104d1888_FUN_104d1888.c
+      104D1890 affc0400   andeq pc, r4, pc, lsr #25
+      104D1894 05d02068   stmdavs r0!, {r0, r2, ip, lr, pc}
+      104D1898 06f0f8fd   ldc2l p0, c15, [r8, #0x18]!
+    > 104D189C 2046a0f4   vld3.16 {d4[0], d6[0], d8[0]}, [r0], r0
+      104D18A0 5cfd3948   ldmdami sb!, {r2, r3, r4, r6, r8, sl, fp, ip, sp, lr, pc}
+      104D18A4 a0f4cbfb   blx #0xf7ceb2e
+104FD098	ARM	vldmdblt r8!, {d6, d7, d8, d9, d10, d11, d12, d13, d14, d15, d16, d17, d18, d19, d20, d21}	firmware\auto\modules\gen\0x104f\104fd088_FUN_104fd088.c
+      104FD08C 00540020   andhs r5, r0, r0, lsl #8
+      104FD090 0090a06b   blvs #0xed21098
+      104FD094 884201d1   smlabble r1, r8, r2, r4
+    > 104FD098 606b38bd   vldmdblt r8!, {d6, d7, d8, d9, d10, d11, d12, d13, d14, d15, d16, d17, d18, d19, d20, d21}
+      104FD09C 6a462046   strtmi r4, [r0], -sl, ror #12
+      104FD0A0 00f0bdf9   rfeib #2!
+10507D66	THUMB	vtbl.8 d29, {d14, d15, d16}, d4	firmware\auto\modules\gen\0x1050\10507d22_FUN_10507d22.c
+
+105128F4	THUMB	vstr d14, [pc, #-0x3b0]	firmware\auto\modules\gen\0x1051\10512822_FUN_10512822.c
+      105128E8 0629       cmp r1, #6
+      105128EA 71d0       beq #0x105129d0
+      105128EC 05dc       bgt #0x105128fa
+      105128EE 10d2       bhs #0x10512912
+      105128F0 dfe801f0   tbb [pc, r1]
+    > 105128F4 0fedeceb   vstr d14, [pc, #-0x3b0]
+      105128F8 eae90929   strd r2, sb, [sl, #0x24]!
+      105128FC 69d0       beq #0x105129d2
+      105128FE 04dc       bgt #0x1051290a
+10548E9C	THUMB	vbif d1, d12, d24	firmware\auto\modules\gen\0x1054\10548e8a_FUN_10548e8a.c
+      10548E90 d0f6e1f9   bl #0x10419256
+      10548E94 40b1       cbz r0, #0x10548ea8
+      10548E96 6420       movs r0, #0x64
+      10548E98 10bd       pop {r4, pc}
+      10548E9A 0000       movs r0, r0
+    > 10548E9C 3cff3811   vbif d1, d12, d24
+      10548EA0 a0bc       pop {r5, r7}
+      10548EA2 8ec1       stm r1!, {r1, r2, r3, r7}
+      10548EA4 078f       ldrh r7, [r0, #0x38]
+      10548EA6 5410       asrs r4, r2, #1
+# EG ARM functions 1470, instructions 32770, VFP/NEON-named 22
+# EG THUMB functions 50144, instructions 1792857, VFP/NEON-named 54
+# bootloader ARM (4-aligned linear sweep): instructions 24671, VFP/NEON-named 52
+10000110	ARM	vldrlt d14, [pc, #-0x230]	HWBOOT
+      10000104 30c148bf   svclt #0x48c130
+      10000108 0b607047   ldrbmi r6, [r0, -fp]!
+1000C9DC	ARM	vstrls d4, [r6, #-0x118]	HWBOOT
+      1000C9D0 f5e72de9   push {r0, r2, r4, r5, r6, r7, r8, sb, sl, sp, lr, pc}
+      1000C9D4 f04100eb   bl #0x1001d19c
+      1000C9D8 00161c46   ldrmi r1, [ip], -r0, lsl #12
+    > 1000C9DC 464b069d   vstrls d4, [r6, #-0x118]
+      1000C9E0 03ebc603   biceq lr, r6, #0xc00
+      1000C9E4 93f82a60   mlavs sl, r3, r8, pc
+1000CBC4	ARM	vdivvs.f64 d26, d1, d2	HWBOOT
+      1000CBB8 f8d001fb   blx #0x10080fa2
+      1000CBBC 107204eb   bl #0x10129404
+      1000CBC0 80000094   strls r0, [r0], #-0x80
+    > 1000CBC4 02abc16e   vdivvs.f64 d26, d1, d2
+1000D18C	ARM	vqadd.u32 d28, d0, d22	HWBOOT
+
+1000D33C	ARM	vcgt.s8 d18, d0, d1	HWBOOT
+      1000D330 03d5e106   strbteq sp, [r1], r3, lsl #10
+      1000D334 0dd42107   streq sp, [r1, -sp, lsl #8]!
+      1000D338 0bd4059a   bls #0x1018236c
+    > 1000D33C 012340f2   vcgt.s8 d18, d0, d1
+      1000D340 03110d42   andmi r1, sp, #0xc0000000
+1000D654	ARM	vnmlsvc.f32 s18, s2, s0	HWBOOT
+      1000D648 fff781fd   stc2 p7, c15, [r1, #0x3fc]
+      1000D64C 38490400   andeq r4, r4, r8, lsr sb
+      1000D650 36480dd4   strle r4, [sp], #-0x836
+    > 1000D654 009a117e   vnmlsvc.f32 s18, s2, s0
+      1000D658 052907d0   andle r2, r7, r5, lsl #18
+      1000D65C e52905d0   andle r2, r5, r5, ror #19
+1000DA9C	ARM	vstrhs d7, [r0, #-0x390]	HWBOOT
+      1000DA90 50654e08   stmdaeq lr, {r4, r6, r8, sl, sp, lr} ^
+1000DAB0	ARM	vmov.i16 q11, #0x9100	HWBOOT
+      1000DAA4 04249465   ldrvs r2, [r4, #0x404]
+1000DCE4	ARM	vhadd.s8 q8, q8, q5	HWBOOT
+      1000DCD8 b88fb96c   ldcvs p15, c8, [sb], #0x2e0
+1000E110	ARM	vmax.s8 d20, d0, d6	HWBOOT
+      1000E104 384608e5   str r4, [r8, #-0x638]
+      1000E108 4b4806e5   str r4, [r6, #-0x84b]
+      1000E10C 2de9fc41   mvnsmi lr, sp, lsr #18
+    > 1000E110 064640f2   vmax.s8 d20, d0, d6
+      1000E114 1b304949   stmdbmi sb, {r0, r1, r3, r4, ip, sp} ^
+      1000E118 704301eb   bl #0x1005eee0
+1000E520	ARM	vdivne.f16 s14, s18, s12	HWBOOT
+      1000E514 95f82a70   mlavc sl, r5, r8, pc
+      1000E518 15f8286f   svcvs #0x28f815
+      1000E51C 1b04bf1b   blne #0xefcf590
+    > 1000E520 0679891e   vdivne.f16 s14, s18, s12
+      1000E524 6d6bb940   adcsmi r6, sb, sp, ror #22
+      1000E528 47792944   strtmi r7, [sb], #-0x947
+1000E6B4	ARM	vldrle.16 s4, [r1, #-0]	HWBOOT
+      1000E6A8 07ff1498   ldmdals r4, {r0, r1, r2, r8, sb, sl, fp, ip, sp, lr, pc}
+      1000E6AC 15e00198   stmdals r1, {r0, r2, r4, sp, lr, pc}
+      1000E6B0 c0f18001   orreq pc, r0, r0, asr #3
+    > 1000E6B4 002911dd   vldrle.16 s4, [r1, #-0]
+      1000E6B8 019a4900   subeq sb, sb, r1, lsl #20
+      1000E6BC 0b9800eb   bl #0x100346f0
+1000E9B8	ARM	vhadd.s8 d16, d0, d4	HWBOOT
+      1000E9AC a0682860   eorvs r6, r8, r0, lsr #17
+      1000E9B0 3c600020   andhs r6, r0, ip, lsr r0
+      1000E9B4 f7e730b5   ldrlt lr, [r0, #-0x7f7]!
+    > 1000E9B8 040040f2   vhadd.s8 d16, d0, d4
+      1000E9BC 1b3001fb   blx #0x1005aa32
+      1000E9C0 00f18c48   stmmi ip, {r8, ip, sp, lr, pc}
+1000F1AC	ARM	vqadd.s8 d29, d0, d15	HWBOOT
+      1000F1A0 09e01d98   ldmdals sp, {r0, r3, sp, lr, pc}
+      1000F1A4 02f0f6fa   blx #0xfdcb1b4
+      1000F1A8 5fea000b   bleq #0x10049b2c
+    > 1000F1AC 1fd040f2   vqadd.s8 d29, d0, d15
+1000FF00	ARM	vhadd.s8 d29, d0, d7	HWBOOT
+      1000FEF4 05468842   addmi r4, r8, #0x500000
+      1000FEF8 0bd154b1   cmplt r4, fp, lsl #2
+      1000FEFC 5fea0900   andeq lr, sb, pc, asr sl
+    > 1000FF00 07d040f2   vhadd.s8 d29, d0, d7
+      1000FF04 a8120146   strmi r1, [r1], -r8, lsr #5
+      1000FF08 204600e0   and r4, r0, r0, lsr #12
+100100CC	ARM	vhadd.s8 d29, d0, d5	HWBOOT
+
+100103B8	ARM	vpmax.s8 d15, d3, d2	HWBOOT
+      100103AC a3eb0603   movweq lr, #0x6ba3
+      100103B0 b8fbf1fc   ldc2l p11, c15, [r1], #0x2e0
+      100103B4 18900998   stmdals sb, {r3, r4, ip, pc}
+    > 100103B8 02fa03f2   vpmax.s8 d15, d3, d2
+      100103BC 099e01fb   blx #0x10077bea
+      100103C0 1c81b1fb   blx #0xec7083a
+10010510	ARM	vmlseq.f64 d14, d3, d0	HWBOOT
+      10010504 01930b0e   cdpeq p3, #0, c9, c11, c1, #0
+1001051C	ARM	vnmlami.f64 d14, d11, d14	HWBOOT
+      10010510 40eb030e   vmlseq.f64 d14, d3, d0
+      10010514 4fea0b43   movwmi lr, #0xba4f
+      10010518 c918019b   blls #0x10056844
+    > 1001051C 4eeb1b4e   vnmlami.f64 d14, d11, d14
+      10010520 4fea1322   andshs lr, r3, #0x4f000
+      10010524 4fea0363   movwvs lr, #0x3a4f
+10010534	ARM	vmlseq.f64 d14, d7, d14	HWBOOT
+      10010528 c9184eeb   bl #0x11396854
+10010540	ARM	vmlsmi.f64 d14, d2, d14	HWBOOT
+      10010534 4eeb070e   vmlseq.f64 d14, d7, d14
+      10010538 09184eeb   bl #0x11396564
+      1001053C 0c2e0918   stmdane sb, {r2, r3, sb, sl, fp, sp}
+    > 10010540 4eeb024e   vmlsmi.f64 d14, d2, d14
+      10010544 98f80f20   mulhs pc, r8, r8
+      10010548 08184eeb   bl #0x11396570
+10010724	ARM	vhadd.u32 d27, d16, d15	HWBOOT
+      10010718 70472de9   push {r4, r5, r6, r8, sb, sl, lr}
+100109BC	ARM	vhadd.s8 d16, d0, d13	HWBOOT
+      100109B0 8242f1dc   ldclle p2, c4, [r1], #0x208
+      100109B4 0020f0bd   ldcllt p0, c2, [r0, #0]!
+      100109B8 704770b5   ldrblt r4, [r0, #-0x770]!
+    > 100109BC 0d0040f2   vhadd.s8 d16, d0, d13
+      100109C0 1b3100fb   blx #0x1001ce36
+      100109C4 01f02249   stmdbmi r2!, {r0, ip, sp, lr, pc}
+10010B64	ARM	vstrle.16 s0, [sb, #-0xc]	HWBOOT
+
+10010BB0	ARM	vstrhs d13, [r1, #-0x3dc]	HWBOOT
+      10010BA4 0890401c   mcrrne p0, #0, sb, r0, c8
+100111A0	ARM	vstrle d2, [r1, #-0x2c]	HWBOOT
+      10011194 04e0082b   blhs #0x102491ac
+1001169C	ARM	vmin.s8 d20, d8, d0	HWBOOT
+
+100117BC	ARM	vadd.i8 q11, q0, q8	HWBOOT
+      100117B0 10bd01eb   bl #0x10080bf8
+      100117B4 c0040122   andhs r0, r1, #192, #8
+      100117B8 41f83020   eorshs pc, r0, r1, asr #16
+    > 100117BC 606840f2   vadd.i8 q11, q0, q8
+10011A18	ARM	vfmavs.f16 s12, s20, s3	HWBOOT
+      10011A0C 0490012f   svchs #0x19004
+      10011A10 009001eb   bl #0x10075a18
+      10011A14 c30503d1   smlabtle r3, r3, r5, r0
+    > 10011A18 2169aa6e   vfmavs.f16 s12, s20, s3
+      10011A1C 91426fd8   stmdale pc!, {r0, r4, r7, sb, lr} ^
+      10011A20 2a6d5307   ldrbeq r6, [r3, -sl, lsr #26]
+10011C10	ARM	vpmax.u8 d15, d1, d18	HWBOOT
+      10011C04 236058d1   cmple r8, r3, lsr #32
+      10011C08 895c0829   stmdbhs r8, {r0, r3, r7, sl, fp, ip, lr}
+      10011C0C 55d00021   qaddhs sp, r5, r0
+    > 10011C10 22fa01f3   vpmax.u8 d15, d1, d18
+      10011C14 13f0010f   svceq #0x1f013
+      10011C18 05d0491c   mcrrne p0, #0, sp, sb, c5
+10011C80	ARM	vmlslo.f16 s28, s5, s8	HWBOOT
+
+10011DA0	ARM	vnmlsne.f32 s13, s4, s21	HWBOOT
+      10011D94 00c0009a   bls #0x10041d9c
+10012258	ARM	vldmdbhi sp!, {d12, d13, d14, d15}	HWBOOT
+      1001224C 9dd8899d   stcls p8, c13, [sb, #0x274]
+      10012250 ed25b497   ldrls r2, [r4, sp, ror #11]!
+      10012254 92244992   subls r2, sb, #0x92000000
+    > 10012258 08cb3d8d   vldmdbhi sp!, {d12, d13, d14, d15}
+      1001225C 88888888   stmhi r8, {r3, r7, fp, pc}
+      10012260 42082184   strthi r0, [r1], #-0x842
+100122A4	ARM	vpmax.u8 d15, d3, d1	HWBOOT
+      10012298 20030ad5   strle r0, [sl, #-0x320]
+10017C80	ARM	vshl.s8 d4, d18, d1	HWBOOT
+
+10017C84	ARM	vshl.s16 d4, d18, d1	HWBOOT
+
+10017C88	ARM	vshl.s32 d4, d18, d1	HWBOOT
+
+10017C8C	ARM	vshl.s64 d4, d18, d1	HWBOOT
+      10017C80 224401f2   vshl.s8 d4, d18, d1
+      10017C84 224411f2   vshl.s16 d4, d18, d1
+      10017C88 224421f2   vshl.s32 d4, d18, d1
+    > 10017C8C 224431f2   vshl.s64 d4, d18, d1
+      10017C90 224441f2   vshl.s8 d20, d18, d1
+      10017C94 224451f2   vshl.s16 d20, d18, d1
+10017C90	ARM	vshl.s8 d20, d18, d1	HWBOOT
+      10017C84 224411f2   vshl.s16 d4, d18, d1
+      10017C88 224421f2   vshl.s32 d4, d18, d1
+      10017C8C 224431f2   vshl.s64 d4, d18, d1
+    > 10017C90 224441f2   vshl.s8 d20, d18, d1
+      10017C94 224451f2   vshl.s16 d20, d18, d1
+      10017C98 224461f2   vshl.s32 d20, d18, d1
+10017C94	ARM	vshl.s16 d20, d18, d1	HWBOOT
+      10017C88 224421f2   vshl.s32 d4, d18, d1
+      10017C8C 224431f2   vshl.s64 d4, d18, d1
+      10017C90 224441f2   vshl.s8 d20, d18, d1
+    > 10017C94 224451f2   vshl.s16 d20, d18, d1
+      10017C98 224461f2   vshl.s32 d20, d18, d1
+      10017C9C 224471f2   vshl.s64 d20, d18, d1
+10017C98	ARM	vshl.s32 d20, d18, d1	HWBOOT
+      10017C8C 224431f2   vshl.s64 d4, d18, d1
+      10017C90 224441f2   vshl.s8 d20, d18, d1
+      10017C94 224451f2   vshl.s16 d20, d18, d1
+    > 10017C98 224461f2   vshl.s32 d20, d18, d1
+      10017C9C 224471f2   vshl.s64 d20, d18, d1
+10017C9C	ARM	vshl.s64 d20, d18, d1	HWBOOT
+      10017C90 224441f2   vshl.s8 d20, d18, d1
+      10017C94 224451f2   vshl.s16 d20, d18, d1
+      10017C98 224461f2   vshl.s32 d20, d18, d1
+    > 10017C9C 224471f2   vshl.s64 d20, d18, d1
+10017CAC	ARM	vext.32 d4, d1, d18, #1	HWBOOT
+
+10017CBC	ARM	vext.32 d20, d1, d18, #1	HWBOOT
+
+10017CC0	ARM	vshl.u8 d4, d18, d1	HWBOOT
+
+10017CC4	ARM	vshl.u16 d4, d18, d1	HWBOOT
+
+10017CC8	ARM	vshl.u32 d4, d18, d1	HWBOOT
+      10017CBC 2244f1f2   vext.32 d20, d1, d18, #1
+      10017CC0 224401f3   vshl.u8 d4, d18, d1
+      10017CC4 224411f3   vshl.u16 d4, d18, d1
+    > 10017CC8 224421f3   vshl.u32 d4, d18, d1
+      10017CCC 224431f3   vshl.u64 d4, d18, d1
+      10017CD0 224441f3   vshl.u8 d20, d18, d1
+10017CCC	ARM	vshl.u64 d4, d18, d1	HWBOOT
+      10017CC0 224401f3   vshl.u8 d4, d18, d1
+      10017CC4 224411f3   vshl.u16 d4, d18, d1
+      10017CC8 224421f3   vshl.u32 d4, d18, d1
+    > 10017CCC 224431f3   vshl.u64 d4, d18, d1
+      10017CD0 224441f3   vshl.u8 d20, d18, d1
+      10017CD4 224451f3   vshl.u16 d20, d18, d1
+10017CD0	ARM	vshl.u8 d20, d18, d1	HWBOOT
+      10017CC4 224411f3   vshl.u16 d4, d18, d1
+      10017CC8 224421f3   vshl.u32 d4, d18, d1
+      10017CCC 224431f3   vshl.u64 d4, d18, d1
+    > 10017CD0 224441f3   vshl.u8 d20, d18, d1
+      10017CD4 224451f3   vshl.u16 d20, d18, d1
+      10017CD8 224461f3   vshl.u32 d20, d18, d1
+10017CD4	ARM	vshl.u16 d20, d18, d1	HWBOOT
+      10017CC8 224421f3   vshl.u32 d4, d18, d1
+      10017CCC 224431f3   vshl.u64 d4, d18, d1
+      10017CD0 224441f3   vshl.u8 d20, d18, d1
+    > 10017CD4 224451f3   vshl.u16 d20, d18, d1
+      10017CD8 224461f3   vshl.u32 d20, d18, d1
+      10017CDC 224471f3   vshl.u64 d20, d18, d1
+10017CD8	ARM	vshl.u32 d20, d18, d1	HWBOOT
+      10017CCC 224431f3   vshl.u64 d4, d18, d1
+      10017CD0 224441f3   vshl.u8 d20, d18, d1
+      10017CD4 224451f3   vshl.u16 d20, d18, d1
+    > 10017CD8 224461f3   vshl.u32 d20, d18, d1
+      10017CDC 224471f3   vshl.u64 d20, d18, d1
+10017CDC	ARM	vshl.u64 d20, d18, d1	HWBOOT
+      10017CD0 224441f3   vshl.u8 d20, d18, d1
+      10017CD4 224451f3   vshl.u16 d20, d18, d1
+      10017CD8 224461f3   vshl.u32 d20, d18, d1
+    > 10017CDC 224471f3   vshl.u64 d20, d18, d1

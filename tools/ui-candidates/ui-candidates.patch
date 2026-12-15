@@ -1,0 +1,112 @@
+Z50 UI speed-up candidates C3 and C4 for the main tree of the sibling repository z50-linux.
+How to apply, inside the root of z50-linux: patch -p1 < ui-candidates.patch
+How to undo: patch -R -p1 < ui-candidates.patch
+C3: journal_linux.go - after init.enter the printk console drops to level 4 (syscall.Klogctl); the bootargs key z50.loud keeps the bootargs loglevel.
+C4: lcd_linux.go - the LCD replay pause comes from bootargs z50.pokedelay_us=N (default 2000 us = the previous fixed 2 ms, minimum 100 us, never above the default).
+C4: lcd_pokedelay_test.go - new unit test of the C4 argument parsing.
+Candidates C1 and C2 of the same research series are already in the z50-linux tree and are not part of this patch.
+Description: z50-cpu-perf/docs/ui-speedup-candidates.md (research series of 2026-12-04).
+Base, sha256 of the z50-linux files before the patch (state of 2026-12-05):
+journal_linux.go = 3f897506c64556a7bb28a184018e9411dfc6599658c52aa92360fc424ed2cfca
+lcd_linux.go = 5ff63c764c2fb393004ac921578c20c458998461605e2320af9f96243172d4b8
+Result, sha256 after the patch:
+journal_linux.go = f928cacd7576838899a59f8772469b7ea7945f1c4699aab7b9623872e7a48c99
+lcd_linux.go = 709c7102aa6f2f679109a38ecad869a9623273e8b7e9ff42991cd8f99e4f7579
+lcd_pokedelay_test.go = 101f14a920ebe7691b021c2bb16e78c198aa54eaf386da960a5451023b752040
+--- a/journal_linux.go
++++ b/journal_linux.go
+@@ -124,6 +124,19 @@
+ 	j := new(bootJournal)
+ 	log.SetOutput(io.MultiWriter(os.Stderr, j))
+ 	log.Print("stage=init.enter")
++	// From here on the boot story is kept in the printk ring (KERNLOG) and in
++	// this journal, so the live card console can go quiet: each otherwise
++	// printed kernel line costs a synchronous sector write to the log
++	// partition, which contends with the desktop image reads at boot.
++	// Warnings and worse still print. z50.loud in bootargs restores the
++	// bootargs loglevel. Klogctl passes len(buf) as the syslog argument, and
++	// SYSLOG_ACTION_CONSOLE_LEVEL takes the level from that argument (the
++	// same trick busybox "dmesg -n" uses).
++	if !strings.Contains(read("/proc/cmdline"), "z50.loud") {
++		if _, err := syscall.Klogctl(8, make([]byte, 4)); err != nil {
++			log.Print("console loglevel: ", err)
++		}
++	}
+ 	return j
+ }
+ 
+--- a/lcd_linux.go
++++ b/lcd_linux.go
+@@ -115,6 +115,35 @@
+ 	}
+ }
+ 
++// lcdPokeDelay is the settling pause after every register write of the LCD
++// replay (1082 writes: 2 ms default ≈ 2.2 s of pure waiting). The genuine
++// sync points are the SPI TX wait (0x2c0a0914) and the power-domain wait
++// (0x0428700c), so a boot can replay faster via bootargs, e.g.
++// z50.pokedelay_us=300. The clamp keeps a pause and never exceeds the
++// measured default: panel words were tuned empirically over USB.
++func lcdPokeDelay() time.Duration {
++	return lcdPokeDelayFrom(read("/proc/cmdline"))
++}
++
++func lcdPokeDelayFrom(cmdline string) time.Duration {
++	const def = 2000
++	us := def
++	for _, arg := range strings.Fields(cmdline) {
++		if strings.HasPrefix(arg, "z50.pokedelay_us=") {
++			if n, err := strconv.Atoi(strings.TrimPrefix(arg, "z50.pokedelay_us=")); err == nil {
++				us = n
++			}
++		}
++	}
++	if us < 100 {
++		us = 100
++	}
++	if us > def {
++		us = def
++	}
++	return time.Duration(us) * time.Microsecond
++}
++
+ func cameraLCDInit() error {
+ 	if !isZ50() {
+ 		return fmt.Errorf("not a Nikon Z50")
+@@ -186,7 +215,7 @@
+ 		}
+ 		// Preserve ordering and allow settling between register writes. The
+ 		// original USB replay had much longer command round trips.
+-		time.Sleep(2 * time.Millisecond)
++		time.Sleep(lcdPokeDelay())
+ 		if a == 0x2c0a0900 { // TX must finish BEFORE disabling SPI or releasing CS.
+ 			if e = m.wait(0x2c0a0914, 5, 4); e != nil {
+ 				return e
+--- /dev/null
++++ b/lcd_pokedelay_test.go
+@@ -0,0 +1,25 @@
++package main
++
++import (
++	"testing"
++	"time"
++)
++
++func TestLCDPokeDelayFromCmdline(t *testing.T) {
++	cases := []struct {
++		cmdline string
++		want    time.Duration
++	}{
++		{"rdinit=/init loglevel=7", 2000 * time.Microsecond},
++		{"rdinit=/init z50.pokedelay_us=300", 300 * time.Microsecond},
++		{"z50.pokedelay_us=50", 100 * time.Microsecond},    // clamped low
++		{"z50.pokedelay_us=9999", 2000 * time.Microsecond}, // clamped high
++		{"z50.pokedelay_us=abc", 2000 * time.Microsecond},  // ignored
++		{"z50.pokedelay_us=", 2000 * time.Microsecond},     // ignored
++	}
++	for _, c := range cases {
++		if got := lcdPokeDelayFrom(c.cmdline); got != c.want {
++			t.Errorf("%q: got %v want %v", c.cmdline, got, c.want)
++		}
++	}
++}

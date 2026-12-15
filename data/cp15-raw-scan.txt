@@ -1,0 +1,38 @@
+# EG: CP15 watch-register instructions (both orders, any alignment)
+#   ACTLR MCR: 1
+#   ACTLR MRC: 1
+#   CPACR MCR: 2
+#   CPACR MRC: 2
+#   MPIDR MRC: 745
+#   NSACR MCR: 2
+#   NSACR MRC: 2
+#   SCTLR MCR: 6
+#   SCTLR MRC: 6
+#   VBAR MCR: 1
+1002BCDC	ARM	MRC p15, 0, r0, c1, c0, 1	ACTLR
+1002BCE8	ARM	MCR p15, 0, r0, c1, c0, 1	ACTLR
+100356E4	ARM	MRC p15, 0, r0, c1, c1, 2	NSACR
+100356EC	ARM	MCR p15, 0, r0, c1, c1, 2	NSACR
+100356F0	ARM	MRC p15, 0, r0, c1, c0, 2	CPACR
+100356FC	ARM	MCR p15, 0, r0, c1, c0, 2	CPACR
+1003570C	ARM	MRC p15, 0, r0, c1, c1, 2	NSACR
+10035714	ARM	MCR p15, 0, r0, c1, c1, 2	NSACR
+10035718	ARM	MRC p15, 0, r0, c1, c0, 2	CPACR
+10035724	ARM	MCR p15, 0, r0, c1, c0, 2	CPACR
+# EG: VFP system register transfers (VMRS/VMSR, both orders): 6
+106DBD40	ARM	VMRS r15, MVFR2
+107321E2	ARM	VMSR r15, MVFR0
+10736D38	ARM	VMRS r14, VFPsys?2
+1095146E	ARM	VMSR r14, VFPsys?14
+109AF0D2	ARM	VMSR r1, FPEXC
+10C7D286	ARM	VMRS r2, FPSCR(opc2=2)
+# bootloader: CP15 watch-register instructions (both orders, any alignment)
+#   ACTLR MCR: 1
+#   ACTLR MRC: 1
+#   MPIDR MRC: 1
+#   SCTLR MCR: 3
+#   SCTLR MRC: 3
+#   VBAR MCR: 1
+100126E8	ARM	MRC p15, 0, r0, c1, c0, 1	ACTLR
+100126F0	ARM	MCR p15, 0, r0, c1, c0, 1	ACTLR
+# bootloader: VFP system register transfers (VMRS/VMSR, both orders): 0

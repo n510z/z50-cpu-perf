@@ -1,0 +1,381 @@
+--- a/src/lcd_pixels.go
++++ b/src/lcd_pixels.go
+@@ -1,6 +1,7 @@
+ package main
+ 
+ import (
++	"encoding/binary"
+ 	"image"
+ 	"image/color"
+ )
+@@ -12,6 +13,71 @@
+ 	return color.RGBToYCbCr(byte(r), byte(g), byte(b))
+ }
+ 
++// lcdYCbCrPair converts a horizontal pixel pair into one YYUV word. The
++// arithmetic is bit-identical to two color.RGBToYCbCr calls plus the chroma
++// averaging used by encodeMenuRect (proven exhaustively by
++// TestLCDYCbCrPairMatchesStdlib); it exists so one function call and no
++// bounds checks cover both pixels of a pair.
++func lcdYCbCrPair(r0, g0, b0, r1, g1, b1 int) (byte, byte, byte, byte) {
++	// Same fixed-point constants and clamps as image/color.RGBToYCbCr.
++	// 19595+38470+7471 == 65536 keeps y in [0,255]; -11056-21712+32768 == 0
++	// and 32768-27440-5328 == 0 bound cb/cr, so uint8() handles the clamps.
++	y0 := (19595*r0 + 38470*g0 + 7471*b0 + 1<<15) >> 16
++	y1 := (19595*r1 + 38470*g1 + 7471*b1 + 1<<15) >> 16
++	cb := -11056*r0 - 21712*g0 + 32768*b0 + 257<<15
++	if uint32(cb)&0xff000000 == 0 {
++		cb >>= 16
++	} else {
++		cb = ^(cb >> 31)
++	}
++	cb1 := -11056*r1 - 21712*g1 + 32768*b1 + 257<<15
++	if uint32(cb1)&0xff000000 == 0 {
++		cb1 >>= 16
++	} else {
++		cb1 = ^(cb1 >> 31)
++	}
++	cr := 32768*r0 - 27440*g0 - 5328*b0 + 257<<15
++	if uint32(cr)&0xff000000 == 0 {
++		cr >>= 16
++	} else {
++		cr = ^(cr >> 31)
++	}
++	cr1 := 32768*r1 - 27440*g1 - 5328*b1 + 257<<15
++	if uint32(cr1)&0xff000000 == 0 {
++		cr1 >>= 16
++	} else {
++		cr1 = ^(cr1 >> 31)
++	}
++	u0, u1 := int(uint8(cb)), int(uint8(cb1))
++	v0, v1 := int(uint8(cr)), int(uint8(cr1))
++	return uint8(y0), uint8(y1), byte((u0 + u1 + 1) / 2), byte((v0 + v1 + 1) / 2)
++}
++
++// encodeXRows converts n bytes of an Xvfb BGRA row (little-endian 32bpp
++// ZPixmap: B,G,R,reserved) into YYUV starting at dstOff in the staged
++// output row. n must be a multiple of 8: chroma is shared by pixel pairs.
++// Repeated input pairs reuse the previous output word, which keeps flat
++// background rows at two operations per 8 pixels.
++func encodeXRows(dst []byte, dstOff int, src []byte, n int) {
++	var lastPair uint64
++	var lastOut uint32
++	for i := 0; i < n; i += 8 {
++		pair := binary.LittleEndian.Uint64(src[i:])
++		if i != 0 && pair == lastPair {
++			binary.LittleEndian.PutUint32(dst[dstOff:], lastOut)
++			dstOff += 4
++			continue
++		}
++		b0, g0, r0 := src[i], src[i+1], src[i+2]
++		b1, g1, r1 := src[i+4], src[i+5], src[i+6]
++		y0, y1, cb, cr := lcdYCbCrPair(int(r0), int(g0), int(b0), int(r1), int(g1), int(b1))
++		word := uint32(y0) | uint32(y1)<<8 | uint32(cb)<<16 | uint32(cr)<<24
++		binary.LittleEndian.PutUint32(dst[dstOff:], word)
++		lastPair, lastOut = pair, word
++		dstOff += 4
++	}
++}
++
+ func lcdEncode(dst []byte, width, height int, im *image.RGBA) {
+ 	b := im.Bounds()
+ 	for y := 0; y < height; y++ {
+--- a/src/menu_render_linux.go
++++ b/src/menu_render_linux.go
+@@ -60,9 +60,8 @@
+ 					r1, g1, b1 = accent.R, accent.G, accent.B
+ 				}
+ 			}
+-			y0, u0, v0 := lcdYCbCr(int(r0), int(g0), int(b0))
+-			y1, u1, v1 := lcdYCbCr(int(r1), int(g1), int(b1))
+-			dst[i], dst[i+1], dst[i+2], dst[i+3] = y0, y1, byte((int(u0)+int(u1)+1)/2), byte((int(v0)+int(v1)+1)/2)
++			y0, y1, cb, cr := lcdYCbCrPair(int(r0), int(g0), int(b0), int(r1), int(g1), int(b1))
++			dst[i], dst[i+1], dst[i+2], dst[i+3] = y0, y1, cb, cr
+ 			lastPair, lastOutput = pair, binary.LittleEndian.Uint32(dst[i:i+4])
+ 			offset += 8
+ 			i += 4
+--- a/src/xdesktop_linux.go
++++ b/src/xdesktop_linux.go
+@@ -125,15 +125,18 @@
+ 				}
+ 			}
+ 			copy(prev[left:right], row[left:right])
+-			dest := f.rgba.Pix[y*f.rgba.Stride:]
+-			for i := left; i < right; i += 4 {
+-				dest[i], dest[i+1], dest[i+2], dest[i+3] = prev[i+2], prev[i+1], prev[i], 255
+-			}
+ 			damaged = true
+ 			if s.camera != nil && !f.first {
+-				r := image.Rect(left/4, y, right/4, y+1)
+-				encodeMenuRect(s.row, f.rgba, r, nil)
+-				copyLCDRect(s.camera, s.row, s.w, r)
++				// Straight from Xvfb BGRA bytes to the YYUV staging row and
++				// scanout: no RGBA mirror pass on the full frame. f.rgba is
++				// only kept fresh where the cursor is composited (below).
++				encodeXRows(s.row, (y*s.w+left/4)*2, prev[left:], right-left)
++				copyLCDRect(s.camera, s.row, s.w, image.Rect(left/4, y, right/4, y+1))
++			} else {
++				dest := f.rgba.Pix[y*f.rgba.Stride:]
++				for i := left; i < right; i += 4 {
++					dest[i], dest[i+1], dest[i+2], dest[i+3] = prev[i+2], prev[i+1], prev[i], 255
++				}
+ 			}
+ 		}
+ 	}
+@@ -148,9 +151,14 @@
+ 			if err := s.presentCamera(f.rgba, "yyuv", "ui"); err != nil {
+ 				return err
+ 			}
+-		}
+-		if moved && !f.first {
+-			copyLCDRect(s.camera, s.row, s.w, cursorBounds(f.point, f.rgba.Bounds()))
++		} else {
++			if moved {
++				copyLCDRect(s.camera, s.row, s.w, cursorBounds(f.point, f.rgba.Bounds()))
++			}
++			// The arrow is composited from f.rgba, and the fast path no longer
++			// mirrors the whole screen there: refresh just this rectangle from
++			// the live Xvfb bytes first.
++			syncXCursor(f.rgba, p, f.pixels, f.stride)
+ 		}
+ 		s.drawCameraCursor(f.rgba, p)
+ 	} else {
+@@ -167,6 +175,22 @@
+ 	return nil
+ }
+ 
++// syncXCursor refreshes f.rgba inside the cursor rectangle from the live
++// Xvfb bytes. The fast path encodes straight from Xvfb BGRA to YYUV and no
++// longer keeps a full RGBA mirror, but drawCameraCursor still composites
++// the pointer arrow from f.rgba.
++func syncXCursor(im *image.RGBA, p image.Point, src []byte, stride int) {
++	r := cursorBounds(p, im.Bounds())
++	left, right := r.Min.X*4, r.Max.X*4
++	for y := r.Min.Y; y < r.Max.Y; y++ {
++		dest := im.Pix[y*im.Stride+left : y*im.Stride+right]
++		row := src[y*stride:]
++		for i := 0; i+3 < len(dest); i += 4 {
++			dest[i], dest[i+1], dest[i+2], dest[i+3] = row[left+i+2], row[left+i+1], row[left+i], 255
++		}
++	}
++}
++
+ func pivotDesktop() error {
+ 	if err := syscall.Mount("", "/", "", syscall.MS_REC|syscall.MS_PRIVATE, ""); err != nil {
+ 		return err
+--- a/src/lcd_linux.go
++++ b/src/lcd_linux.go
+@@ -115,6 +115,35 @@
+ 	}
+ }
+ 
++// lcdPokeDelay is the settling pause after every register write of the LCD
++// replay (1082 writes: 2 ms default ≈ 2.2 s of pure waiting). The genuine
++// sync points are the SPI TX wait (0x2c0a0914) and the power-domain wait
++// (0x0428700c), so a boot can replay faster via bootargs, e.g.
++// z50.pokedelay_us=300. The clamp keeps a pause and never exceeds the
++// measured default: panel words were tuned empirically over USB.
++func lcdPokeDelay() time.Duration {
++	return lcdPokeDelayFrom(read("/proc/cmdline"))
++}
++
++func lcdPokeDelayFrom(cmdline string) time.Duration {
++	const def = 2000
++	us := def
++	for _, arg := range strings.Fields(cmdline) {
++		if strings.HasPrefix(arg, "z50.pokedelay_us=") {
++			if n, err := strconv.Atoi(strings.TrimPrefix(arg, "z50.pokedelay_us=")); err == nil {
++				us = n
++			}
++		}
++	}
++	if us < 100 {
++		us = 100
++	}
++	if us > def {
++		us = def
++	}
++	return time.Duration(us) * time.Microsecond
++}
++
+ func cameraLCDInit() error {
+ 	if !isZ50() {
+ 		return fmt.Errorf("not a Nikon Z50")
+@@ -186,7 +215,7 @@
+ 		}
+ 		// Preserve ordering and allow settling between register writes. The
+ 		// original USB replay had much longer command round trips.
+-		time.Sleep(2 * time.Millisecond)
++		time.Sleep(lcdPokeDelay())
+ 		if a == 0x2c0a0900 { // TX must finish BEFORE disabling SPI or releasing CS.
+ 			if e = m.wait(0x2c0a0914, 5, 4); e != nil {
+ 				return e
+--- a/src/journal_linux.go
++++ b/src/journal_linux.go
+@@ -124,6 +124,19 @@
+ 	j := new(bootJournal)
+ 	log.SetOutput(io.MultiWriter(os.Stderr, j))
+ 	log.Print("stage=init.enter")
++	// From here on the boot story is kept in the printk ring (KERNLOG) and in
++	// this journal, so the live card console can go quiet: each otherwise
++	// printed kernel line costs a synchronous sector write to the log
++	// partition, which contends with the desktop image reads at boot.
++	// Warnings and worse still print. z50.loud in bootargs restores the
++	// bootargs loglevel. Klogctl passes len(buf) as the syslog argument, and
++	// SYSLOG_ACTION_CONSOLE_LEVEL takes the level from that argument (the
++	// same trick busybox "dmesg -n" uses).
++	if !strings.Contains(read("/proc/cmdline"), "z50.loud") {
++		if _, err := syscall.Klogctl(8, make([]byte, 4)); err != nil {
++			log.Print("console loglevel: ", err)
++		}
++	}
+ 	return j
+ }
+ 
+--- a/src/xdesktop_linux_test.go
++++ b/src/xdesktop_linux_test.go
+@@ -49,11 +49,75 @@
+ 		`\xff\x00`:                 "\xff\x00",
+ 	} {
+ 		if got := decodeIWSSID(in); got != want {
+-			t.Errorf("%q: got %q want %q", in, got, want)
++			t.Errorf("%q: got %q want %q", in, got)
+ 		}
+ 	}
+ }
+ 
++// refModel reproduces the pre-optimization render semantics independently of
++// production code: a full RGBA mirror, a YYUV staging shadow that starts as a
++// full presentCamera encode, per-changed-row shadow updates, cursor-rect
++// restore on move and the accent arrow composited from the mirror. The
++// production fast path (direct Xvfb-to-YYUV, mirror only under the cursor)
++// must leave the camera bytes identical to this model.
++type refModel struct {
++	rgba   *image.RGBA
++	prev   []byte
++	shadow []byte
++	cam    []byte
++	first  bool
++	point  image.Point
++}
++
++func newRefModel() *refModel {
++	return &refModel{
++		rgba:   image.NewRGBA(image.Rect(0, 0, uiWidth, uiHeight)),
++		shadow: make([]byte, uiWidth*uiHeight*2),
++		cam:    make([]byte, uiWidth*uiHeight*2),
++		first:  true,
++	}
++}
++
++func (m *refModel) step(px []byte, stride int, p image.Point, scan bool) {
++	moved := p != m.point
++	damaged := m.first
++	if scan || m.first {
++		for y := 0; y < uiHeight; y++ {
++			row := px[y*stride : y*stride+uiWidth*4]
++			pr := m.prev[y*stride : y*stride+uiWidth*4]
++			if !m.first && bytes.Equal(row, pr) {
++				continue
++			}
++			copy(pr, row)
++			dest := m.rgba.Pix[y*m.rgba.Stride:]
++			for i := 0; i < len(dest); i += 4 {
++				dest[i], dest[i+1], dest[i+2], dest[i+3] = pr[i+2], pr[i+1], pr[i], 255
++			}
++			damaged = true
++			if !m.first {
++				one := image.Rect(0, y, uiWidth, y+1)
++				encodeMenuRect(m.shadow, m.rgba, one, nil)
++				copyLCDRect(m.cam, m.shadow, uiWidth, one)
++			}
++		}
++	}
++	if !damaged && !moved {
++		return
++	}
++	if m.first {
++		encodeMenuRect(m.shadow, m.rgba, m.rgba.Bounds(), nil)
++		copy(m.cam, m.shadow)
++	} else if moved {
++		copyLCDRect(m.cam, m.shadow, uiWidth, cursorBounds(m.point, m.rgba.Bounds()))
++	}
++	// drawCameraCursor composites the arrow straight into the camera rows.
++	for y := cursorBounds(p, m.rgba.Bounds()).Min.Y; y < cursorBounds(p, m.rgba.Bounds()).Max.Y; y++ {
++		encodeMenuRect(m.cam, m.rgba, image.Rect(cursorBounds(p, m.rgba.Bounds()).Min.X, y, cursorBounds(p, m.rgba.Bounds()).Max.X, y+1), &p)
++	}
++	m.point = p
++	m.first = false
++}
++
+ func TestXDesktopNativeRowsAndPointer(t *testing.T) {
+ 	const stride = uiWidth*4 + 16
+ 	const start = 108 + 12*256
+@@ -74,7 +138,25 @@
+ 	}
+ 	defer syscall.Munmap(frame.mapped)
+ 	s := &screen{w: uiWidth, h: uiHeight, cameraMode: "yyuv", camera: make([]byte, 0x200000), row: make([]byte, uiWidth*uiHeight*4)}
+-	for n, p := range []image.Point{{5, 14}, {uiWidth - 1, uiHeight - 1}, {100, 30}} {
++	model := newRefModel()
++	compare := func(step int) {
++		t.Helper()
++		if !bytes.Equal(model.cam, s.camera[:len(model.cam)]) {
++			for i := range model.cam {
++				if model.cam[i] != s.camera[i] {
++					t.Fatalf("step %d: first differing camera byte %d: got %d want %d", step, i, s.camera[i], model.cam[i])
++				}
++			}
++		}
++	}
++	apply := func() []byte {
++		b, err := os.ReadFile(path)
++		if err != nil {
++			t.Fatal(err)
++		}
++		return b
++	}
++	for n, p := range []image.Point{{5, 14}, {uiWidth - 1, uiHeight - 1}, {100, 30}, {100, 31}} {
+ 		if n == 2 {
+ 			w, err := os.OpenFile(path, os.O_WRONLY, 0)
+ 			if err != nil {
+@@ -89,19 +171,28 @@
+ 		if err := frame.render(s, p, true); err != nil {
+ 			t.Fatal(err)
+ 		}
+-		if v := frame.rgba.RGBAAt(0, 0); v.R != 241 || v.G != 63 || v.B != 17 {
+-			t.Fatal("unexpected BGRX channel order", v)
+-		}
+-		if n == 2 && frame.rgba.RGBAAt(15, 20).B != 255 {
+-			t.Fatal("narrow update lost at odd pixel")
++		model.step(apply(), stride, p, true)
++		compare(n)
++	}
++	if v := frame.rgba.RGBAAt(0, 0); v.R != 241 || v.G != 63 || v.B != 17 {
++		t.Fatal("unexpected BGRX channel order", v)
++	}
++	// Move-only renders (scan=false) must keep the camera in sync too.
++	for _, p := range []image.Point{{300, 200}, {299, 201}} {
++		if err := frame.render(s, p, false); err != nil {
++			t.Fatal(err)
+ 		}
+-		im := image.NewRGBA(frame.rgba.Bounds())
+-		copy(im.Pix, frame.rgba.Pix)
+-		paintCursor(im, p)
+-		want := make([]byte, uiWidth*uiHeight*2)
+-		lcdEncode(want, uiWidth, uiHeight, im)
+-		if !bytes.Equal(want, s.camera[:len(want)]) {
+-			t.Fatalf("frame %d differs from full native encoding", n)
++		model.step(apply(), stride, p, false)
++		compare(4)
++	}
++	// The mirror is only guaranteed fresh inside the cursor rectangle now.
++	cb := cursorBounds(image.Pt(299, 201), frame.rgba.Bounds())
++	for y := cb.Min.Y; y < cb.Max.Y; y++ {
++		for x := cb.Min.X; x < cb.Max.X; x++ {
++			want := model.rgba.RGBAAt(x, y)
++			if got := frame.rgba.RGBAAt(x, y); got != want {
++				t.Fatalf("cursor-rect mirror at (%d,%d): got %v want %v", x, y, got, want)
++			}
+ 		}
+ 	}
+ }

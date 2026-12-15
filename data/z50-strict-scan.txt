@@ -1,0 +1,14 @@
+# functions with strict VFP/NEON hits: 9
+# mode histogram: {'ARM': 10614, 'THUMB': 41000, 'none': 0}
+# total VFP = 9
+# total NEON = 0
+# total VMRS/VMSR = 0
+100DBDA4	VFP	vmlaeq.f32 s0, s24, s16	firmware\auto\drivers\tg\100dbd98_FUN_100dbd98.c
+1024459C	VFP	vmlaeq.f32 s0, s24, s16	firmware\auto\services\storage\1024458c_FUN_1024458c.c
+10245BD0	VFP	vmlaeq.f32 s0, s24, s16	firmware\auto\services\storage\10245bc0_FUN_10245bc0.c
+1032BAA8	VFP	vnmlsne.f32 s9, s4, s27	firmware\auto\services\ptp\1032ba8c_FUN_1032ba8c.c
+104AD18E	VFP	vmlaeq.f32 s0, s24, s16	firmware\auto\modules\gen\0x104a\104ad17a_FUN_104ad17a.c
+104AD764	VFP	vmlaeq.f32 s0, s24, s16	firmware\auto\modules\gen\0x104a\104ad750_FUN_104ad750.c
+104B2178	VFP	vmlaeq.f32 s0, s24, s16	firmware\auto\services\playback\104b2164_FUN_104b2164.c
+10523894	VFP	vnmlshs.f32 s28, s6, s14	firmware\auto\modules\gen\0x1052\10523878_FUN_10523878.c
+105239BC	VFP	vnmlshs.f32 s28, s6, s14	firmware\auto\modules\gen\0x1052\1052399c_FUN_1052399c.c

@@ -1,0 +1,9 @@
+target_mhz,rate_dec,rate_hex,pll_pair_word_32bit,freq_field,note
+400,100,0x64,0x10641064,0x1,current measured CPU clock (z50); encoding per SC2000 PLLCNT6 precedent
+440,110,0x6E,0x106E106E,0x1,intermediate step
+480,120,0x78,0x10781078,0x1,first OC step (recommended first try)
+500,125,0x7D,0x107D107D,0x1,
+532,133,0x85,0x10851085,0x1,approx 533
+600,150,0x96,0x10961096,0x1,
+656,164,0xA4,0x10A410A4,0x1,value proven in SC2000 SDK boot.c:561 (fj_reboot); GP1 class 600-660
+800,200,0xC8,0x10C810C8,0x1,equals PLL1DIV2 x2 hypothesis; unlikely without voltage control
