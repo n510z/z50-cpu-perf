@@ -2,7 +2,7 @@
 
 [Русская версия](oc-clock-report.ru.md)
 
-> Archival document. Original: Z:\proshivka\isledovania\2026-12-04-perf-overclock\oc-clock\REPORT-RU.md, 2026-12-04.
+> Archival document. Original: [`Z:\proshivka\isledovania\2026-12-04-perf-overclock\oc-clock\REPORT-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/oc-clock/REPORT-RU.md), 2026-12-04.
 
 Date: 2026-12-04. Assistant OC (overclock/clocks) in the "Z50 performance" project.
 Target: Nikon Z50, EXPEED 6 = Socionext Milbeaut M-10V / SC2000A family, 2×Cortex-A7 r0p5 @ 400 MHz
@@ -465,4 +465,4 @@ The primary sources read in this research series:
 
 ## Provenance
 
-- `<workspace>` — the research workspace `Z:\proshivka` (not included in the repository); `<tmp>` — the workstation temporary directory `C:\tmp`.
+- `<workspace>` — the research workspace [`Z:\proshivka`](https://github.com/n510z/z50-open-gate/blob/main/collection/README.md) (not included in the repository); `<tmp>` — the workstation temporary directory `C:\tmp`.

@@ -73,9 +73,9 @@ The full legend of the repo is in the [README](../README.md).
 
 The copies were taken from the working folders of the project; the originals were not modified. `hwprobe.c` and `clkprobe.c` are byte-identical to the originals; in `hwprobe5.c` one comment line was reworded; in the build scripts the path of the builder was replaced by an argument.
 
-- workspace: `Z:\proshivka\mv10\apps\hwprobe\hwprobe.c`, `Z:\proshivka\mv10\apps\build_hwprobe.py`, `Z:\proshivka\mv10\apps\test_hwprobe.py` — HWPROBE 4, 2026-11-14.
-- workspace: `Z:\proshivka\isledovania\2026-12-04-cpu-fpu-clock\f-fpu-neon\` — HWPROBE 5: `hwprobe5.c`, `build_hwprobe5.py`, `test_hwprobe5.py`, `HWPROBE5.NKA`, 2026-12-04.
-- workspace: `Z:\proshivka\isledovania\2026-12-04-cpu-fpu-clock\g-clock-overclock\` — CLKPROBE: `clkprobe.c`, `build_clkprobe.py`, `CLKPROBE.NKA`, 2026-12-04.
-- workspace: `Z:\proshivka\isledovania\2026-12-04-perf-overclock\coord-pgdump\` — `extract_pgdump.py`, `oc_check.py`, 2026-12-03/04.
-- workspace: `Z:\proshivka\emulator\tools\build_nka.py` — the NKA builder (workspace-only dependency, not included).
-- workspace: `Z:\proshivka\mv10\apps\out\hwprobe\SNAKE.NKA` — the HWPROBE 4 build of 2026-11-14, used for the hash comparison.
+- workspace: [`mv10/apps/hwprobe/hwprobe.c`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/apps/hwprobe/hwprobe.c), [`mv10/apps/build_hwprobe.py`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/apps/build_hwprobe.py), [`mv10/apps/test_hwprobe.py`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/apps/test_hwprobe.py) — HWPROBE 4, 2026-11-14.
+- workspace: [`isledovania/2026-12-04-cpu-fpu-clock/f-fpu-neon`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/isledovania/2026-12-04-cpu-fpu-clock/f-fpu-neon) — HWPROBE 5: `hwprobe5.c`, `build_hwprobe5.py`, `test_hwprobe5.py`, `HWPROBE5.NKA`, 2026-12-04.
+- workspace: [`isledovania/2026-12-04-cpu-fpu-clock/g-clock-overclock`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-cpu-fpu-clock/g-clock-overclock/REPORT-RU.md) — CLKPROBE: `clkprobe.c`, `build_clkprobe.py`, `CLKPROBE.NKA`, 2026-12-04.
+- workspace: [`isledovania/2026-12-04-perf-overclock/coord-pgdump`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/coord-pgdump) — `extract_pgdump.py`, `oc_check.py`, 2026-12-03/04.
+- workspace: [`emulator/tools/build_nka.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/build_nka.py) — the NKA builder (in the emulator repository).
+- workspace: `Z:\proshivka\mv10\apps\out\hwprobe\SNAKE.NKA` (local only) — the HWPROBE 4 build of 2026-11-14, used for the hash comparison.

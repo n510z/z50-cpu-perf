@@ -70,6 +70,6 @@ C3 действует сразу после пересборки; C4 настр�
 
 ## Первоисточники
 
-- workspace: `Z:\proshivka\isledovania\2026-12-04-perf-overclock\ui-perf\candidates\` — файлы кандидатов C1-C4, `r98-ui-candidates.diff` (копия в этой папке) и инструкция `APPLY.txt` от 2026-12-04; заменена этим README.
-- workspace: `C:\tmp\z50-perf\ui\app` — дерево, на котором 2026-12-04 прогонялись хост-тесты (10 из 10) и кросс-сборка.
+- workspace: [`isledovania/2026-12-04-perf-overclock/ui-perf/candidates`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/ui-perf/candidates) — файлы кандидатов C1-C4, `r98-ui-candidates.diff` (копия в этой папке) и инструкция `APPLY.txt` от 2026-12-04; заменена этим README.
+- workspace: [`app`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/ui-perf/app) — дерево, на котором 2026-12-04 прогонялись хост-тесты (10 из 10) и кросс-сборка.
 - `ui-candidates.patch` собран 2026-12-05 из файлов дерева z50-linux (база — хэши выше) и частей C3/C4 диффа `r98-ui-candidates.diff`.

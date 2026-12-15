@@ -2,7 +2,7 @@
 
 [Русская версия](08-hwprobe-and-linux.ru.md)
 
-> Archival document. Original: Z:\proshivka\mv10\docs\08-HWPROBE-AND-LINUX-RU.md, 2026-11-14.
+> Archival document. Original: [`Z:\proshivka\mv10\docs\08-HWPROBE-AND-LINUX-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/08-HWPROBE-AND-LINUX-RU.md), 2026-11-14.
 
 Tags (the tags of the original are given in Latin form): Document classes (it refers to [../DEV-GUIDE-RU.md](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/DEV-GUIDE-RU.md)): [CAM] — measurements/logs on the camera; [STATIC] — our firmware statics (image, disassembly); [UNI] — Unicorn (test stand/model); [HYP] — hypothesis/estimate.
 
@@ -296,7 +296,7 @@ On the camera HWPROBE 4 works — §8.6.
 
 The report: `../evidence/camera/HWPROBE-4-2026-11-14.TXT`; `HWBOOT-4-2026-11-14.BIN` is byte for byte equal to the HWPROBE 3 dump.
 All 19 stages passed, the camera did not hang. The first attempt did not start: the `SNAKE.NKA` on the card had been truncated to the length
-of the old file (15,100 bytes instead of 16,352) — the loader returned −13 (read over USB: `emulator/tools/z50_usb/z50_nka_state.py`,
+of the old file (15,100 bytes instead of 16,352) — the loader returned −13 (read over USB: [`emulator/tools/z50_usb/z50_nka_state.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/z50_usb/z50_nka_state.py),
 the loader state `0xD0395EE0`). Before searching for an error in the application, verify the size and the hash of the file on the card.
 
 **L1 data prefetching speeds up the memory 3-fold:**

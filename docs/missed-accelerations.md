@@ -29,7 +29,7 @@ The expected gains in the whole table are estimates, not measurements on the cam
 | 11 | **MXIC QoS** — port priorities of the bus arbiter (`im_mxic.h:1056-1175`) | [SDK] | less UI jitter under DMA load | not started [PLANNED] |
 | 12 | **42 hardware face frames** (FFDSTA `0x20145800+`, FFDISPEN) | [SDK] `__jdsdisp_dcore.h:667-726` | debug overlays/rectangles for free | not started [PLANNED] |
 
-The files `emulator\emulator\qemu\nikon-z50-gpu.h` and `evidence/z50-openvg-egl-entry-table.txt` come from the project workspace (the emulator and the reverse-engineering tables); they are not part of the z50-cpu-perf repo.
+The files [`emulator\emulator\qemu\nikon-z50-gpu.h`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/emulator/qemu/nikon-z50-gpu.h) and `evidence/z50-openvg-egl-entry-table.txt` come from the project workspace (the emulator and the reverse-engineering tables); they are not part of the z50-cpu-perf repo.
 
 ## 2. Kernel: what vendors do that we do not
 

@@ -2,7 +2,7 @@
 
 [English version](hw-accel-report.md)
 
-> Архивный документ. Первоисточник: Z:\proshivka\isledovania\2026-12-04-perf-overclock\hw-accel\REPORT-RU.md, 2026-12-04.
+> Архивный документ. Первоисточник: [`Z:\proshivka\isledovania\2026-12-04-perf-overclock\hw-accel\REPORT-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/hw-accel/REPORT-RU.md), 2026-12-04.
 
 
 **Дата:** 2026-12-04. **Автор:** саб-агент HW (направление "hardware accelerations").
@@ -208,7 +208,7 @@ RTOS SDK: `MILB_API\include\im_xch.h` (драйвер "XH2D", заголовок
 
 Сравнение (все значения из файлов, пути указаны):
 
-| Опция | Наш r98 (`линукс\out\linux-r98-responsive\release\kernel.config`) | Socionext `milbeaut_defconfig` 4.4.15 | GoPro GP2 `milbeaut_m10v_defconfig` 4.19 | Ricoh GR III `milbeaut_ricoh_defconfig` 1.21.2 | Рекомендация |
+| Опция | Наш r98 ([`линукс\out\linux-r98-responsive\release\kernel.config`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/linux-r1-r102/out/linux-r98-responsive/release/kernel.config)) | Socionext `milbeaut_defconfig` 4.4.15 | GoPro GP2 `milbeaut_m10v_defconfig` 4.19 | Ricoh GR III `milbeaut_ricoh_defconfig` 1.21.2 | Рекомендация |
 |---|---|---|---|---|---|
 | PREEMPT | **PREEMPT_NONE** | PREEMPT=y | PREEMPT=y | PREEMPT=y | **ВКЛЮЧИТЬ CONFIG_PREEMPT** — все три вендора используют вытесняющее ядро; при NONE планировщик пробуждает UI с задержкой до кванта |
 | HZ | **100** | 100 (дефолт 4.4) | (NO_HZ_FULL) | (NO_HZ_FULL) | **250** (или NO_HZ_IDLE + 250); у GoPro/Ricoh NO_HZ_FULL — толстая настройка, нам достаточно 250 |
@@ -286,4 +286,4 @@ RTOS SDK: `MILB_API\include\im_xch.h` (драйвер "XH2D", заголовок
 
 ## Первоисточники
 
-- `<workspace>` — рабочее пространство исследований `Z:\proshivka` (в репозиторий не входит).
+- `<workspace>` — рабочее пространство исследований [`Z:\proshivka`](https://github.com/n510z/z50-open-gate/blob/main/collection/README.ru.md) (в репозиторий не входит).

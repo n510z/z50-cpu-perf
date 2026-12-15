@@ -29,7 +29,7 @@
 | 11 | **MXIC QoS** — приоритеты портов арбитра шины (`im_mxic.h:1056-1175`) | [SDK] | меньше джиттера UI при DMA-нагрузке | не начато [PLANNED] |
 | 12 | **42 аппаратные рамки лиц** (FFDSTA `0x20145800+`, FFDISPEN) | [SDK] `__jdsdisp_dcore.h:667-726` | отладочные оверлеи/прямоугольники бесплатно | не начато [PLANNED] |
 
-Файлы `emulator\emulator\qemu\nikon-z50-gpu.h` и `evidence/z50-openvg-egl-entry-table.txt` — из рабочего окружения проекта (эмулятор и таблицы реверса); в репозиторий z50-cpu-perf они не входят.
+Файлы [`emulator\emulator\qemu\nikon-z50-gpu.h`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/emulator/qemu/nikon-z50-gpu.h) и `evidence/z50-openvg-egl-entry-table.txt` — из рабочего окружения проекта (эмулятор и таблицы реверса); в репозиторий z50-cpu-perf они не входят.
 
 ## 2. Ядро: что делают вендоры, а мы нет
 

@@ -32,6 +32,6 @@
 
 ## Первоисточники
 
-workspace: `Z:\proshivka\isledovania\2026-12-04-cpu-fpu-clock\`
-workspace: `Z:\proshivka\isledovania\2026-12-04-perf-overclock\`
+workspace: [`isledovania/2026-12-04-cpu-fpu-clock`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-cpu-fpu-clock/README.ru.md)
+workspace: [`isledovania/2026-12-04-perf-overclock`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/README.ru.md)
 Даты файлов по `FILES.tsv`: 2026-12-04.

@@ -2,7 +2,7 @@
 
 [English version](08-hwprobe-and-linux.md)
 
-> Архивный документ. Первоисточник: Z:\proshivka\mv10\docs\08-HWPROBE-AND-LINUX-RU.md, 2026-11-14.
+> Архивный документ. Первоисточник: [`Z:\proshivka\mv10\docs\08-HWPROBE-AND-LINUX-RU.md`](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/docs/08-HWPROBE-AND-LINUX-RU.md), 2026-11-14.
 
 Обозначения (теги оригинала приведены к латинским): Классы документа (он отсылает к [../DEV-GUIDE-RU.md](https://github.com/n510z/z50-firmware-re/blob/main/mv10-workspace/DEV-GUIDE-RU.md)): [CAM] — измерения/логи на камере; [STATIC] — наша статика прошивки (образ, дизасемблирование); [UNI] — Unicorn (стенд/модель); [HYP] — гипотеза/оценка.
 
@@ -295,7 +295,7 @@ SCR = 0, как защищённый режим), линия 40 в модели 
 
 Отчёт: `../evidence/camera/HWPROBE-4-2026-11-14.TXT`; `HWBOOT-4-2026-11-14.BIN` байт в байт равен выгрузке HWPROBE 3.
 Все 19 этапов прошли, камера не зависала. Первая попытка не запускалась: `SNAKE.NKA` на карте был обрезан до длины
-старого файла (15 100 байт вместо 16 352) — загрузчик вернул −13 (прочитано по USB: `emulator/tools/z50_usb/z50_nka_state.py`,
+старого файла (15 100 байт вместо 16 352) — загрузчик вернул −13 (прочитано по USB: [`emulator/tools/z50_usb/z50_nka_state.py`](https://github.com/n510z/z50-qemu-emulator/blob/main/workspace-2026-12-16/tools/z50_usb/z50_nka_state.py),
 состояние загрузчика `0xD0395EE0`). Перед поиском ошибки в приложении сверять размер и хеш файла на карте.
 
 **Предвыборка данных L1 ускоряет память в 3 раза:**

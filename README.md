@@ -1,5 +1,26 @@
 # z50-cpu-perf — CPU and performance research for the Nikon Z50
 
+<!-- quick-start -->
+## Повторить разбор журнала · Replay the log
+
+| Русский | English |
+|---|---|
+| Сохраните [журнал r89](https://raw.githubusercontent.com/n510z/z50-open-gate/main/collection/workspace-archive/linux-r1-r102/out/camera-runs/r89-fault-20261203-225821.txt) как `r89-fault-20261203-225821.txt` в корне проекта. Нужен Python 3.12. | Save the [r89 log](https://raw.githubusercontent.com/n510z/z50-open-gate/main/collection/workspace-archive/linux-r1-r102/out/camera-runs/r89-fault-20261203-225821.txt) as `r89-fault-20261203-225821.txt` in the project root. Use Python 3.12. |
+| Сравните адреса и значения в `pages.txt` с [контрольной выборкой](data/pgdump-r89-20261203-clock-pages.txt). Анализ не меняет частоту процессора. | Compare addresses and values in `pages.txt` with the [reference](data/pgdump-r89-20261203-clock-pages.txt). This analysis does not change the CPU clock. |
+
+**PowerShell · из корня проекта / from the repository root**
+
+```powershell
+py -3.12 -I -B -X utf8 tools/pgdump/extract_pgdump.py r89-fault-20261203-225821.txt pages.txt
+```
+
+**RU** · [Результаты](docs/proven-cpu-facts.ru.md) · [Данные и скрипты](docs/tools-and-artifacts.ru.md)
+
+**EN** · [Findings](docs/proven-cpu-facts.md) · [Data and scripts](docs/tools-and-artifacts.md)
+
+[Опыты по теме / Related tests (reports in Russian)](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-cpu-fpu-clock/README.md) · [Все 12 серий / All 12 series](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/README.md)
+<!-- /quick-start -->
+
 [Русская версия](README.ru.md)
 
 > **[Support the project](https://donatr.ee/zondst/)** · Development took nearly two months. Your support helps me continue researching the Nikon Z50, test new features on the camera and release updates.
@@ -96,4 +117,4 @@ repositories and projects listed in the Credits section.
 
 ## Provenance and status
 
-Everything here was distilled from the research series of 2026-12-04 (source folders `Z:\proshivka\isledovania\2026-12-04-cpu-fpu-clock\` and `Z:\proshivka\isledovania\2026-12-04-perf-overclock\` plus their merged `*-ITOGI-RU.md` reports) and from camera evidence of 2026-11-14 / 2026-11-22 / 2026-11-23 / 2026-12-03. In that series nothing was flashed and nothing was run on the camera; the tools under [`tools/`](tools/) are provided as prepared artifacts, and HWPROBE5/CLKPROBE have not been run on a camera so far — that decision is still open.
+Everything here was distilled from the research series of 2026-12-04 (source folders [`Z:\proshivka\isledovania\2026-12-04-cpu-fpu-clock\`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-cpu-fpu-clock/README.md) and [`Z:\proshivka\isledovania\2026-12-04-perf-overclock\`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/README.md) plus their merged `*-ITOGI-RU.md` reports) and from camera evidence of 2026-11-14 / 2026-11-22 / 2026-11-23 / 2026-12-03. In that series nothing was flashed and nothing was run on the camera; the tools under [`tools/`](tools/) are provided as prepared artifacts, and HWPROBE5/CLKPROBE have not been run on a camera so far — that decision is still open.

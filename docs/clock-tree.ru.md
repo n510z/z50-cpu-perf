@@ -93,5 +93,5 @@
 - workspace: [`Z:\proshivka\isledovania\2026-12-04-perf-overclock\COORD-SUMMARY-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/COORD-SUMMARY-RU.md) §1.1-1.2 — сводная проверка и дамп.
 - workspace: [`Z:\proshivka\isledovania\2026-12-04-perf-overclock\oc-clock\REPORT-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/oc-clock/REPORT-RU.md) — полное тактовое дерево школы и карта окон.
 - workspace: [`Z:\proshivka\isledovania\2026-12-04-CPU-VFP-NEON-CLOCK-ITOGI-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-CPU-VFP-NEON-CLOCK-ITOGI-RU.md) §3 — сводный отчёт серии исследований от 2026-12-04.
-- workspace: `Z:\proshivka\линукс\out\camera-runs\r89-fault-20261203-225821.txt` — камерный журнал комплекта r89 (строки 620-706 — дамп страниц).
+- workspace: [`линукс/out/camera-runs/r89-fault-20261203-225821.txt`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/linux-r1-r102/out/camera-runs/r89-fault-20261203-225821.txt) — камерный журнал комплекта r89 (строки 620-706 — дамп страниц).
 - Копии в этом репозитории: `data/pgdump-r89-20261203-clock-pages.txt`, `data/pll-rate-table.csv`, `tools/pgdump/`.

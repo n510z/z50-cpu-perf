@@ -70,6 +70,6 @@ The full legend of the repo is in the [README](../../README.md).
 
 ## Provenance
 
-- workspace: `Z:\proshivka\isledovania\2026-12-04-perf-overclock\ui-perf\candidates\` — the candidate files C1-C4, `r98-ui-candidates.diff` (a copy is in this folder) and the instruction `APPLY.txt` of 2026-12-04; replaced by this README.
-- workspace: `C:\tmp\z50-perf\ui\app` — the tree on which the host tests (10 of 10) and the cross-build were run on 2026-12-04.
+- workspace: [`isledovania/2026-12-04-perf-overclock/ui-perf/candidates`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/ui-perf/candidates) — the candidate files C1-C4, `r98-ui-candidates.diff` (a copy is in this folder) and the instruction `APPLY.txt` of 2026-12-04; replaced by this README.
+- workspace: [`app`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/ui-perf/app) — the tree on which the host tests (10 of 10) and the cross-build were run on 2026-12-04.
 - `ui-candidates.patch` was assembled on 2026-12-05 from the files of the z50-linux tree (base: the hashes above) and the C3/C4 parts of the `r98-ui-candidates.diff` diff.

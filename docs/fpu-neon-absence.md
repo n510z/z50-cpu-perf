@@ -93,5 +93,5 @@ Corrected errors of the first HWPROBE5 version: the "MVFR2" word actually read M
 Documents and data of the project workspace; they are not part of the repo, except for the copies under `tools/` and `data/`.
 
 - workspace: [`Z:\proshivka\isledovania\2026-12-04-CPU-VFP-NEON-CLOCK-ITOGI-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-CPU-VFP-NEON-CLOCK-ITOGI-RU.md) (§1, §2) — summary of the research series of 2026-12-04.
-- workspace: `Z:\proshivka\isledovania\2026-12-04-cpu-fpu-clock\f-fpu-neon\` — probe, stand, scans; data copies in `data/`, code in [tools/hwprobe5/](../tools/README.md).
-- workspace: `C:\tmp\z50-r3\work\coord\trm-a7\cortex-a7-r0p3_djvu.txt` — local text extraction of the TRM (lines 10096–10255 — ACTLR/CPACR); the original is the public ARM document DDI 0464D.
+- workspace: [`isledovania/2026-12-04-cpu-fpu-clock/f-fpu-neon`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/isledovania/2026-12-04-cpu-fpu-clock/f-fpu-neon) — probe, stand, scans; data copies in `data/`, code in [tools/hwprobe5/](../tools/README.md).
+- workspace: `C:\tmp\z50-r3\work\coord\trm-a7\cortex-a7-r0p3_djvu.txt` (local only) — local text extraction of the TRM (lines 10096–10255 — ACTLR/CPACR); the original is the public ARM document DDI 0464D.

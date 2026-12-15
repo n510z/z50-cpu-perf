@@ -2,7 +2,7 @@
 
 [Русская версия](hw-accel-report.ru.md)
 
-> Archival document. Original: Z:\proshivka\isledovania\2026-12-04-perf-overclock\hw-accel\REPORT-RU.md, 2026-12-04.
+> Archival document. Original: [`Z:\proshivka\isledovania\2026-12-04-perf-overclock\hw-accel\REPORT-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/hw-accel/REPORT-RU.md), 2026-12-04.
 
 ---
 
@@ -209,7 +209,7 @@ RTOS SDK: `MILB_API\include\im_xch.h` (the "XH2D" driver, the register header `_
 
 Comparison (all values from files, the paths are given):
 
-| Option | Our r98 (`линукс\out\linux-r98-responsive\release\kernel.config`) | Socionext `milbeaut_defconfig` 4.4.15 | GoPro GP2 `milbeaut_m10v_defconfig` 4.19 | Ricoh GR III `milbeaut_ricoh_defconfig` 1.21.2 | Recommendation |
+| Option | Our r98 ([`линукс\out\linux-r98-responsive\release\kernel.config`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/linux-r1-r102/out/linux-r98-responsive/release/kernel.config)) | Socionext `milbeaut_defconfig` 4.4.15 | GoPro GP2 `milbeaut_m10v_defconfig` 4.19 | Ricoh GR III `milbeaut_ricoh_defconfig` 1.21.2 | Recommendation |
 |---|---|---|---|---|---|
 | PREEMPT | **PREEMPT_NONE** | PREEMPT=y | PREEMPT=y | PREEMPT=y | **ENABLE CONFIG_PREEMPT** — all three vendors use a preemptive kernel; with NONE the scheduler wakes the UI with a delay of up to a quantum |
 | HZ | **100** | 100 (the 4.4 default) | (NO_HZ_FULL) | (NO_HZ_FULL) | **250** (or NO_HZ_IDLE + 250); GoPro/Ricoh's NO_HZ_FULL is a heavy-duty setting, 250 is enough for us |
@@ -287,4 +287,4 @@ Comparison (all values from files, the paths are given):
 
 ## Provenance
 
-- `<workspace>` — the research workspace `Z:\proshivka` (not included in the repository).
+- `<workspace>` — the research workspace [`Z:\proshivka`](https://github.com/n510z/z50-open-gate/blob/main/collection/README.md) (not included in the repository).

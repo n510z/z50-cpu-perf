@@ -2,7 +2,7 @@
 
 [English version](probes-hdmi-report.md)
 
-> Архивный документ. Первоисточник: Z:\proshivka\isledovania\2026-12-04-perf-overclock\probes-hdmi\REPORT-RU.md, 2026-12-04.
+> Архивный документ. Первоисточник: [`Z:\proshivka\isledovania\2026-12-04-perf-overclock\probes-hdmi\REPORT-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/probes-hdmi/REPORT-RU.md), 2026-12-04.
 
 
 Дата: 2026-12-04. Составил агент PB по заданию координатора (проект «perf-overclock»).
@@ -886,7 +886,7 @@ CLOCK-ITOGI-RU.md` §2/3/7; `mv10\docs\08-…-RU.md`; `mv10\docs\48-…-RU.md` �
 (часть I §3, §6, §7); `firewere\firmware\include\hw\hw_map.h:72-92`;
 `линукс\{debugshell_linux.go, lcd_linux.go, lcd_sequence.txt, journal_linux.go, bt_console.py,
 verify_kit.py, README.md, build_lcd_release.py, kernel/z50-stage-led.patch,
-out\linux-r98-responsive\release\board.dts}`; `линукс\out\camera-runs\r98-live-baseline.txt`;
+out\linux-r98-responsive\release\board.dts}`; [`линукс\out\camera-runs\r98-live-baseline.txt`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/linux-r1-r102/out/camera-runs/r98-live-baseline.txt);
 `линукс\usbtrace\runs\lcd-probe-20261123\{emu-lcd-sequence.txt, 57-2016-peek.log}`;
 `mv10\apps\lcdsnap\{lcdsnap.c, README-RU.txt}`; `mv10\apps\` и `main\lcd\` (командные файлы u0/t1).
 

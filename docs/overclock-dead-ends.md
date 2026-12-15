@@ -60,5 +60,5 @@ What is **not** a method: repeating/changing the `0x04264020` write (memory doma
 
 ## 6. Provenance
 
-- workspace: `Z:\proshivka\isledovania\2026-12-04-perf-overclock\oc-clock\` — folder of the clock-window investigation: `REPORT-RU.md` (the full investigation and the R/T stage plan, §4), `scan_movt.py` and `movt_scan.txt` (the movw/movt pair scan).
-- workspace: `Z:\proshivka\isledovania\2026-12-04-cpu-fpu-clock\g-clock-overclock\` — source and build of CLKPROBE; copies in [tools/clkprobe/](../tools/README.md).
+- workspace: [`isledovania/2026-12-04-perf-overclock/oc-clock`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/oc-clock/REPORT-RU.md) — folder of the clock-window investigation: `REPORT-RU.md` (the full investigation and the R/T stage plan, §4), `scan_movt.py` and `movt_scan.txt` (the movw/movt pair scan).
+- workspace: [`isledovania/2026-12-04-cpu-fpu-clock/g-clock-overclock`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-cpu-fpu-clock/g-clock-overclock/REPORT-RU.md) — source and build of CLKPROBE; copies in [tools/clkprobe/](../tools/README.md).

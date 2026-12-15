@@ -74,5 +74,5 @@ Documents and logs of the project workspace; they are not part of the repo.
 
 - workspace: [`Z:\proshivka\isledovania\2026-12-04-perf-overclock\COORD-SUMMARY-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/COORD-SUMMARY-RU.md) `0.1, `1.4.
 - workspace: [`Z:\proshivka\isledovania\2026-12-04-perf-overclock\ui-perf\REPORT-RU.md`, §1](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/ui-perf/REPORT-RU.md#1-время-загрузки-до-рабочего-стола-по-этапам) (full timeline and arithmetic).
-- workspace: `Z:\proshivka\линукс\out\camera-runs\` — camera logs (r88/r89/r98).
+- workspace: [`линукс/out/camera-runs`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/out/camera-runs) — camera logs (r88/r89/r98).
 - Kernel and DTB — the repo [z50-linux](https://github.com/n510z/z50-linux/blob/main/README.md).

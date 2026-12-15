@@ -81,6 +81,6 @@ Target values (not results already achieved): `x11-ready` ≤ 65 s; full desktop
 Documents and logs of the project workspace; they are not part of the repo, except for the patch under `tools/ui-candidates/`.
 
 - workspace: [`Z:\proshivka\isledovania\2026-12-04-perf-overclock\ui-perf\REPORT-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/ui-perf/REPORT-RU.md) — the full breakdown (frame path step by step, CPU percentages, google.com by seconds, the §6 measurement plan).
-- workspace: `Z:\proshivka\isledovania\2026-12-04-perf-overclock\ui-perf\candidates\` — the original candidate files C1-C4 and the diff of 2026-12-04 (a copy of the diff is `tools/ui-candidates/r98-ui-candidates.diff`).
+- workspace: [`isledovania/2026-12-04-perf-overclock/ui-perf/candidates`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/ui-perf/candidates) — the original candidate files C1-C4 and the diff of 2026-12-04 (a copy of the diff is `tools/ui-candidates/r98-ui-candidates.diff`).
 - workspace: [`Z:\proshivka\isledovania\2026-12-04-perf-overclock\probes-hdmi\REPORT-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/probes-hdmi/REPORT-RU.md) — the HDMI runbooks (stage D).
-- workspace: `Z:\proshivka\линукс\out\camera-runs\` — camera logs r83/r88/r98.
+- workspace: [`линукс/out/camera-runs`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/out/camera-runs) — camera logs r83/r88/r98.

@@ -81,6 +81,6 @@ patch -p1 < ../z50-cpu-perf/tools/ui-candidates/ui-candidates.patch
 Документы и журналы рабочего окружения проекта; в репозиторий они не входят, кроме патча в `tools/ui-candidates/`.
 
 - workspace: [`Z:\proshivka\isledovania\2026-12-04-perf-overclock\ui-perf\REPORT-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/ui-perf/REPORT-RU.md) — полный разбор (путь кадра по шагам, проценты, google.com по секундам, план измерений §6).
-- workspace: `Z:\proshivka\isledovania\2026-12-04-perf-overclock\ui-perf\candidates\` — первичные файлы кандидатов C1-C4 и дифф от 2026-12-04 (копия диффа — `tools/ui-candidates/r98-ui-candidates.diff`).
+- workspace: [`isledovania/2026-12-04-perf-overclock/ui-perf/candidates`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/ui-perf/candidates) — первичные файлы кандидатов C1-C4 и дифф от 2026-12-04 (копия диффа — `tools/ui-candidates/r98-ui-candidates.diff`).
 - workspace: [`Z:\proshivka\isledovania\2026-12-04-perf-overclock\probes-hdmi\REPORT-RU.md`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/probes-hdmi/REPORT-RU.md) — регламенты HDMI (этап D).
-- workspace: `Z:\proshivka\линукс\out\camera-runs\` — камерные журналы r83/r88/r98.
+- workspace: [`линукс/out/camera-runs`](https://github.com/n510z/z50-open-gate/tree/main/collection/workspace-archive/linux-r1-r102/out/camera-runs) — камерные журналы r83/r88/r98.

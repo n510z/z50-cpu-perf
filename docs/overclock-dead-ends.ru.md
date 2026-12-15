@@ -60,5 +60,5 @@ SAPP повторяет записи загрузчика с теми же зн�
 
 ## 6. Первоисточники
 
-- workspace: `Z:\proshivka\isledovania\2026-12-04-perf-overclock\oc-clock\` — папка исследования тактовых окон: `REPORT-RU.md` (полное исследование и план этапов R/T, §4), `scan_movt.py` и `movt_scan.txt` (скан movw/movt-пар).
-- workspace: `Z:\proshivka\isledovania\2026-12-04-cpu-fpu-clock\g-clock-overclock\` — исходник и сборка CLKPROBE; копии в [tools/clkprobe/](../tools/README.ru.md).
+- workspace: [`isledovania/2026-12-04-perf-overclock/oc-clock`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-perf-overclock/oc-clock/REPORT-RU.md) — папка исследования тактовых окон: `REPORT-RU.md` (полное исследование и план этапов R/T, §4), `scan_movt.py` и `movt_scan.txt` (скан movw/movt-пар).
+- workspace: [`isledovania/2026-12-04-cpu-fpu-clock/g-clock-overclock`](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-cpu-fpu-clock/g-clock-overclock/REPORT-RU.md) — исходник и сборка CLKPROBE; копии в [tools/clkprobe/](../tools/README.ru.md).
