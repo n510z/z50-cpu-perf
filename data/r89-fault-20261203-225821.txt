@@ -1,0 +1,1601 @@
+boot_id 0a707e61-8ca2-4ca7-9778-c775b9479aed
+
+z50> cat /proc/sys/debug/user_debug
+open /proc/sys/debug/user_debug: no such file or directory
+z50> dmesg 1800
+<6>[    0.000000] Booting Linux on physical CPU 0xf00
+<5>[    0.000000] Linux version 6.1.176+ (z50@builder) (arm-none-eabi-gcc (Alpine Linux) 16.1.0, GNU ld (GNU Binutils) 2.45.1) #1 SMP 2026-11-22T00:00:00Z
+<5>[    0.000000] stage=kernel.enter
+<6>[    0.000000] printk: console [z50card0] enabled
+<5>[    0.000000] z50: early card console from the SAPP mailbox arg0=0x113200 step=0x1 sectors=512 boot=0x6c1
+<6>[    0.000000] CPU: ARMv7 Processor [410fc075] revision 5 (ARMv7), cr=10c5387d
+<6>[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+<6>[    0.000000] OF: fdt: Machine model: Nikon Z50 bring-up (sapp2)
+<5>[    0.000000] z50: card console moved to fixmap
+<5>[    0.000000] z50: card console already running (SAPP mailbox)
+<5>[    0.000000] stage=z50.led-3
+<6>[    0.000000] Memory policy: Data cache writealloc
+<6>[    0.000000] Zone ranges:
+<6>[    0.000000]   Normal   [mem 0x0000000081000000-0x00000000b0ffffff]
+<6>[    0.000000]   HighMem  [mem 0x00000000b1000000-0x00000000ffffefff]
+<6>[    0.000000] Movable zone start for each node
+<6>[    0.000000] Early memory node ranges
+<6>[    0.000000]   node   0: [mem 0x0000000081000000-0x00000000c0ffffff]
+<6>[    0.000000]   node   0: [mem 0x00000000c1000000-0x00000000c1609fff]
+<6>[    0.000000]   node   0: [mem 0x00000000c160a000-0x00000000c509cfff]
+<6>[    0.000000]   node   0: [mem 0x00000000c509d000-0x00000000c509dfff]
+<6>[    0.000000]   node   0: [mem 0x00000000c509e000-0x00000000dfbfffff]
+<6>[    0.000000]   node   0: [mem 0x00000000dfc00000-0x00000000dfffffff]
+<6>[    0.000000]   node   0: [mem 0x00000000e0000000-0x00000000ffffefff]
+<6>[    0.000000] Initmem setup node 0 [mem 0x0000000081000000-0x00000000ffffefff]
+<5>[    0.000000] stage=kernel.arch-ready
+<5>[    0.000000] stage=z50.led-4
+<6>[    0.000000] percpu: Embedded 9 pages/cpu s13588 r0 d23276 u36864
+<7>[    0.000000] pcpu-alloc: s13588 r0 d23276 u36864 alloc=9*4096
+<7>[    0.000000] pcpu-alloc: [0] 0 [0] 1 
+<6>[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 518655
+<5>[    0.000000] Kernel command line: rdinit=/init loglevel=7 printk.devkmsg=on z50log=00113200,001,200 z50led=0x04282020 z50.testcpus=2 z50_stages.pgdump=1 z50_stages.rampd=0 z50_stages.lcd_mode=0 z50.logdev=/dev/mmcblk0p1
+<6>[    0.000000] Dentry cache hash table entries: 131072 (order: 7, 524288 bytes, linear)
+<6>[    0.000000] Inode-cache hash table entries: 65536 (order: 6, 262144 bytes, linear)
+<6>[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+<6>[    0.000000] Memory: 2038316K/2080764K available (3908K kernel code, 538K rwdata, 904K rodata, 176K init, 754K bss, 42448K reserved, 0K cma-reserved, 1284048K highmem)
+<6>[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+<6>[    0.000000] rcu: Hierarchical RCU implementation.
+<6>[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+<6>[    0.000000] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+<5>[    0.000000] stage=kernel.irq-init-returned
+<5>[    0.000000] stage=z50.led-5
+<6>[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+<6>[    0.000000] arch_timer: cp15 timer(s) running at 48.00MHz (virt).
+<5>[    0.000000] arch_timer: z50: clocksource reads CNTPCT (counter shared by all cores)
+<6>[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0xb11fd3bfb, max_idle_ns: 440795203732 ns
+<6>[    0.000007] sched_clock: 56 bits at 48MHz, resolution 20ns, wraps every 4398046511096ns
+<6>[    0.001016] Switching to timer-based delay loop, resolution 20ns
+<5>[    0.002912] stage=kernel.time-init-returned
+<5>[    0.003886] stage=z50.led-6
+<6>[    4.156395] Console: colour dummy device 80x30
+<6>[    4.159085] printk: console [tty0] enabled
+<6>[    4.160418] Calibrating delay loop (skipped), value calculated using timer frequency.. 96.00 BogoMIPS (lpj=480000)
+<6>[    4.161519] CPU: Testing write buffer coherency: ok
+<6>[    4.162775] pid_max: default: 32768 minimum: 301
+<6>[    4.164681] Mount-cache hash table entries: 2048 (order: 1, 8192 bytes, linear)
+<6>[    4.167069] Mountpoint-cache hash table entries: 2048 (order: 1, 8192 bytes, linear)
+<6>[    4.176030] Setting up static identity map for 0x81008400 - 0x81008460
+<5>[    4.177526] z50: vfp unlock (boot cpu): NSACR 0x0 -> 0x0 (write accepted: CPU is Secure), CPACR 0x0 -> 0x0 (cp10/cp11 stay off: no FPU access)
+<5>[    4.178815] z50: cpu regs (boot cpu, before smp) NSACR=0x0 CPACR=0x0 ID_PFR1=0x11011 ACTLR=0x6040 MPIDR=0x80000f00 CNTKCTL=0x2 CNTVCT=0xfc7fc7d8786421bf CNTPCT=0x124afd280 virt-phys=-5255485968 s online=1
+<6>[    4.181955] rcu: Hierarchical SRCU implementation.
+<6>[    4.183219] rcu: 	Max phase no-delay instances is 1000.
+<6>[    4.186807] smp: Bringing up secondary CPUs ...
+<5>[    4.191121] z50: releasing cpu1 (mpidr 0xf01) from the ROM park loop, entry 0x810096c0
+<5>[    4.192835] z50: vfp unlock (secondary): NSACR 0x0 -> 0x0 (write accepted: CPU is Secure), CPACR 0x0 -> 0x0 (cp10/cp11 stay off: no FPU access)
+<5>[    4.194123] z50: cpu regs (secondary) NSACR=0x0 CPACR=0x0 ID_PFR1=0x11011 ACTLR=0x6040 MPIDR=0x80000f01 CNTKCTL=0x0 CNTVCT=0xa7ab56efec398ca0 CNTPCT=0x124bb08c7 virt-phys=-132602043016 s online=1
+<6>[    4.197277] smp: Brought up 1 node, 2 CPUs
+<6>[    4.198849] SMP: Total of 2 processors activated (192.00 BogoMIPS).
+<6>[    4.200035] CPU: All CPU(s) started in SVC mode.
+<6>[    4.205507] devtmpfs: initialized
+<6>[    4.212943] VFP support v0.3: not present
+<6>[    4.214762] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+<6>[    4.217176] futex hash table entries: 512 (order: 3, 32768 bytes, linear)
+<6>[    4.219060] pinctrl core: initialized pinctrl subsystem
+<6>[    4.222269] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+<6>[    4.224863] DMA: preallocated 256 KiB pool for atomic coherent allocations
+<6>[    4.230048] Serial: AMBA PL011 UART driver
+<6>[    4.265242] Bluetooth: Core ver 2.22
+<6>[    4.266725] NET: Registered PF_BLUETOOTH protocol family
+<6>[    4.269233] Bluetooth: HCI device and connection manager initialized
+<6>[    4.270756] Bluetooth: HCI socket layer initialized
+<6>[    4.272021] Bluetooth: L2CAP socket layer initialized
+<6>[    4.273222] Bluetooth: SCO socket layer initialized
+<6>[    4.275408] clocksource: Switched to clocksource arch_sys_counter
+<6>[    4.334909] NET: Registered PF_INET protocol family
+<6>[    4.337388] IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)
+<6>[    4.345179] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 4096 bytes, linear)
+<6>[    4.347889] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+<6>[    4.349272] TCP established hash table entries: 8192 (order: 3, 32768 bytes, linear)
+<6>[    4.350741] TCP bind hash table entries: 8192 (order: 5, 131072 bytes, linear)
+<6>[    4.352478] TCP: Hash tables configured (established 8192 bind 8192)
+<6>[    4.354131] UDP hash table entries: 512 (order: 2, 16384 bytes, linear)
+<6>[    4.355761] UDP-Lite hash table entries: 512 (order: 2, 16384 bytes, linear)
+<6>[    4.359079] NET: Registered PF_UNIX/PF_LOCAL protocol family
+<6>[    4.368361] Unpacking initramfs...
+<5>[    4.368375] Initialise system trusted keyrings
+<6>[    4.369393] workingset: timestamp_bits=30 max_order=19 bucket_order=0
+<5>[    4.631771] Key type asymmetric registered
+<5>[    4.632981] Asymmetric key parser 'x509' registered
+<6>[    4.639168] 2c090020.bt-uart: ttyUSI0 at MMIO 0x0 (irq = 28, base_baud = 6250000) is a mlb-usio-uart
+<6>[    4.646984] UDC core: g_serial: couldn't find an available UDC
+<6>[    4.648182] Bluetooth: HCI UART driver ver 2.3
+<6>[    4.649237] Bluetooth: HCI UART protocol H4 registered
+<6>[    4.650623] sdhci: Secure Digital Host Controller Interface driver
+<6>[    4.651692] sdhci: Copyright(c) Pierre Ossman
+<6>[    4.653012] sdhci-pltfm: SDHCI platform and OF driver helper
+<6>[    4.657524] NET: Registered PF_INET6 protocol family
+<6>[    4.665995] Segment Routing with IPv6
+<6>[    4.668714] In-situ OAM (IOAM) with IPv6
+<6>[    4.670242] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+<6>[    4.674609] NET: Registered PF_PACKET protocol family
+<5>[    4.676533] Registering SWP/SWPB emulation handler
+<5>[    4.716190] z50: lcd: cancelled (lcd_mode 0)
+<5>[    4.726491] z50: cpu regs (late) NSACR=0x0 CPACR=0x0 ID_PFR1=0x11011 ACTLR=0x6040 MPIDR=0x80000f01 CNTKCTL=0x2 CNTVCT=0xa7ab56efedbf76c8 CNTPCT=0x12640f2ef virt-phys=-132602043016 s online=2
+<5>[    4.728410] Loading compiled-in X.509 certificates
+<5>[    4.754016] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+<5>[    4.772228] cfg80211: Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+<5>[    4.779034] cfg80211: Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+<6>[    4.780508] clk: Disabling unused clocks
+<6>[    5.969365] Freeing initrd memory: 8556K
+<6>[    5.972100] Freeing unused kernel image (initmem) memory: 176K
+<4>[    5.973403] Kernel memory protection not selected by kernel config.
+<5>[    5.976123] stage=kernel.exec-init
+<5>[    5.977327] stage=z50.led-7
+<6>[   10.636836] Run /init as init process
+<7>[   10.638160]   with arguments:
+<7>[   10.638194]     /init
+<7>[   10.638225]   with environment:
+<7>[   10.638248]     HOME=/
+<7>[   10.638280]     TERM=linux
+<12>[   14.689813] z50-init: stage=lcd.scanout-ready format=YYUV size=720x480
+<5>[   14.865536] z50: alive 10s
+<12>[   16.216292] z50-init: stage=init.led-done
+<12>[   16.218759] z50-init: stage=modules.begin
+<3>[   16.221047] /dev/mmcblk0p1: Can't open blockdev
+<12>[   16.221685] z50-init: open /modules/order: no such file or directory
+<12>[   16.224156] z50-init: stage=modules.done
+<12>[   16.227207] z50-init: journal: waiting for /dev/mmcblk0p1: no such file or directory
+<12>[   16.230213] z50-init: stage=bluetooth.core socket=ready controllers=0
+<12>[   16.260330] z50-init: Z50 Linux GUI started. Online CPUs 0-1. Linux RAM: 74 / 1999 MiB used
+<12>[   16.322343] z50-init: stage=display.open width=720 height=480
+<12>[   17.071678] z50-init: stage=selftest.worker cpu=0 exchanges=128 bytes=8388608 high_pages=0
+<12>[   17.092545] z50-init: stage=selftest.worker cpu=1 exchanges=128 bytes=8388608 high_pages=0
+<12>[   17.096080] z50-init: stage=selftest.pass cpus=2 high_pages=0
+<12>[   17.892775] z50-init: stage=display.first-frame
+<3>[   18.230107] /dev/mmcblk0p1: Can't open blockdev
+<3>[   20.232962] /dev/mmcblk0p1: Can't open blockdev
+<3>[   22.238372] /dev/mmcblk0p1: Can't open blockdev
+<3>[   24.241875] /dev/mmcblk0p1: Can't open blockdev
+<5>[   25.105567] z50: alive 20s
+<5>[   25.106968] z50: sd: hand-over: PIO card console stops, sdhci-milbeaut takes the host
+<5>[   25.110316] z50: sd: CR_SET 0x0 CAPS 0x21ea0000 CDR 0x1 WP_CD 0x6 -> core clock 50000000 Hz
+<5>[   25.112186] z50: sd: creating the sdhci-milbeaut device: 0
+<6>[   25.158291] mmc0: SDHCI controller on f_sdh30 [2a100000.mmc] using ADMA
+<6>[   25.193036] mmc0: new high speed SDXC card at address aaaa
+<6>[   25.196976] mmcblk0: mmc0:aaaa SR64G 59.5 GiB 
+<6>[   25.201945]  mmcblk0: p1
+<5>[   25.625636] z50: card log: mmcblk0 open, KERNLOG sectors now written through the block layer
+<5>[   25.629530] z50: card log: first block-layer write done (sector 22)
+<4>[   26.259359] exFAT-fs (mmcblk0p1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+<12>[   26.568425] z50-init: stage=sd.journal-attached
+<12>[   26.606150] z50: power trace boot 0a707e61-8ca2-4ca7-9778-c775b9479aed
+<12>[   26.631320] z50: starting lever receiver independently of USB
+<12>[   26.651375] z50-init: stage=sd.kernel-log-synced
+<12>[   26.664197] z50: BT register 04282220: 0000011f -> 0000011f
+<12>[   26.686946] z50: BT pin mux restore done
+<12>[   26.703607] z50: BT wake pin restore done
+<12>[   26.712255] z50: BT register 0428212c: 0000000f -> 0000000f
+<12>[   26.720887] z50: BT register 0428202c: 000033b2 -> 000033b2
+<12>[   26.729092] z50: BT enable pin low done
+<12>[   26.741099] z50: BT register 04280088: 000000ee -> 000000ee
+<12>[   26.749490] z50: BT group selector restore done
+<12>[   26.759170] z50: BT power off request done
+<12>[   26.770607] z50: BT prepare off request done
+<12>[   26.827088] z50: BT module line P9.0=0 listener=false
+<12>[   26.836937] z50: BT module line done
+<12>[   27.647207] z50: power lever initial=1
+<5>[   35.345845] z50: alive 30s
+<5>[   35.427572] z50: pll: 0x04264000 = 0x21, +0x20 = 0x153b0803, +0x24 0x55ff01f +0x40 0x3f0000; 4M-loop 81256 us; pll_fix 1
+<5>[   39.825713] z50: usb: before: 0x0428101c = 0x7030101; 0x2b100000 +0 0x0 +4 0x0 +8 0x0 +c 0x0 (ok)
+<5>[   40.557673] z50: usb: r12: gate 0x28000000 |= 0xf (bit 3 kept), 0x2b000004 0x0 -> 0x3c; next: reset release
+<5>[   41.345682] z50: usb: r25: RAM_PD 0x04281058 0x61c80040 0x0428105c 0x1 left alone (rampd=0)
+<5>[   42.075698] z50: usb: r41: RAM_PD 0x58 0x61c80040 0x5c 0x1, 0x04280024 0x1; next: 0x04280024 = 1 (EG FUN_104e1808)
+<5>[   42.868085] z50: usb: r41: 0x04280024 0x1; next: clear RAM_PD 0x58 bit 6 only
+<5>[   43.591508] z50: usb: r41: RAM_PD now 0x58 0x61c80000 0x5c 0x1
+<5>[   44.312856] z50: usb: power-up done: 0x0428101c 0x7030101; 0x2b100000 +0 0x101 +4 0x0 +8 0x1 +c 0x0; next: probe 0x2aa20000
+<5>[   45.027730] z50: usb: r45: 0x2b000004 0x3c -> 0x34 (stock USB start clears bit 3)
+<5>[   45.595555] z50: alive 40s
+<5>[   45.745651] z50: usb: probe 0x2aa20000: read 0x408
+<5>[   46.465710] z50: usb: probe 0x2aa20008: read 0x10
+<5>[   47.185678] z50: usb: probe 0x2aa20800: read 0x0
+<5>[   47.905699] z50: usb: probe 0x2aa0c120: read 0x5533290a
+<5>[   48.625676] z50: usb: probe 0x2aa31080: read 0x0
+<5>[   49.347756] z50: usb: glue +0 0x408 -> 0x403, controller reset pulsed; glue +8 0x10 +0x800 0x0
+<5>[   50.065618] z50: usb: GSNPSID = 0x5533290a GCTL = 0x2ee12004 GUSB2PHYCFG = 0x102500 GUSB3PIPECTL = 0x110c0002 DCTL = 0xf00000
+<5>[   50.785681] z50: usb: r40 addrtest r45 after 0x2b000004 bit 3 clear wrote 0xa0001000 read 0xa0001000 SIZ 0x80000000
+<5>[   50.786004] z50: usb: r40 addrtest r45 after 0x2b000004 bit 3 clear wrote 0xc95c8c00 read 0xc95c8c00 SIZ 0x80000000
+<5>[   50.786175] z50: usb: r40 addrtest r45 after 0x2b000004 bit 3 clear wrote 0x1000 read 0x1000 SIZ 0x80000000
+<5>[   50.786323] z50: usb: r40 addrtest restored ADR 0x90977872:0x58e21678 SIZ 0x0
+<5>[   50.786445] z50: usb: r45 result: GEVNTADR HOLDS, SRAM 0x2aa10040 HOLDS, GDBGBMU 0x0, 0x2b000004 0x34
+<5>[   51.505711] z50: usb: r42: PHY status 0x2aa31108 0x50 (bit 4 set = no cable) DSTS 0xd302b4; waiting up to 0 s for the USB cable
+<5>[   52.745693] z50: usb: r42: NO CABLE, going on after 0.0 s: 0x2aa31108 0x50 DSTS 0xd237ec GEVNTADR 0x90977872:0x58e21678
+<5>[   53.505694] z50: usb: r40 addrtest r42 after cable wrote 0xa0001000 read 0xa0001000 SIZ 0x80000000
+<5>[   53.506057] z50: usb: r40 addrtest r42 after cable wrote 0xc95c8c00 read 0xc95c8c00 SIZ 0x80000000
+<5>[   53.506213] z50: usb: r40 addrtest r42 after cable wrote 0x1000 read 0x1000 SIZ 0x80000000
+<5>[   53.506356] z50: usb: r40 addrtest restored ADR 0x90977872:0x58e21678 SIZ 0x0
+<5>[   53.506481] z50: usb: r29 before CSFTRST: CKCTL 0x403 PHY 0x1026/0x1 PIPE 0x11080002 DCTL 0xf00000
+<5>[   54.225729] z50: usb: r40 addrtest r29 before CSFTRST wrote 0xa0001000 read 0xa0001000 SIZ 0x80000000
+<5>[   54.226029] z50: usb: r40 addrtest r29 before CSFTRST wrote 0xc95c8c00 read 0xc95c8c00 SIZ 0x80000000
+<5>[   54.226190] z50: usb: r40 addrtest r29 before CSFTRST wrote 0x1000 read 0x1000 SIZ 0x80000000
+<5>[   54.226330] z50: usb: r40 addrtest restored ADR 0x90977872:0x58e21678 SIZ 0x0
+<5>[   54.226547] z50: usb: r29 CSFTRST complete polls 1 DCTL 0xf00000 CKCTL 0x403 PHY 0x1026/0x1
+<5>[   54.945641] z50: usb: r40 addrtest r29 after CSFTRST wrote 0xa0001000 read 0xa0001000 SIZ 0x80000000
+<5>[   54.945943] z50: usb: r40 addrtest r29 after CSFTRST wrote 0xc95c8c00 read 0xc95c8c00 SIZ 0x80000000
+<5>[   54.946103] z50: usb: r40 addrtest r29 after CSFTRST wrote 0x1000 read 0x1000 SIZ 0x80000000
+<5>[   54.946244] z50: usb: r40 addrtest restored ADR 0x90977872:0x58e21678 SIZ 0x0
+<5>[   54.946353] z50: usb: r29 ALL_FIFO_FLUSH complete polls 0 DGCMD 0xa status 0
+<5>[   55.665802] z50: usb: r40 addrtest r29 after ALL_FIFO_FLUSH wrote 0xa0001000 read 0xa0001000 SIZ 0x80000000
+<5>[   55.666281] z50: usb: r40 addrtest r29 after ALL_FIFO_FLUSH wrote 0xc95c8c00 read 0xc95c8c00 SIZ 0x80000000
+<5>[   55.666448] z50: usb: r40 addrtest r29 after ALL_FIFO_FLUSH wrote 0x1000 read 0x1000 SIZ 0x80000000
+<5>[   55.666583] z50: usb: r40 addrtest restored ADR 0x90977872:0x58e21678 SIZ 0x0
+<5>[   55.666818] z50: usb: r40 addrtest r29 EG global config wrote 0xa0001000 read 0xa0001000 SIZ 0x80000000
+<5>[   55.666977] z50: usb: r40 addrtest r29 EG global config wrote 0xc95c8c00 read 0xc95c8c00 SIZ 0x80000000
+<5>[   55.667110] z50: usb: r40 addrtest r29 EG global config wrote 0x1000 read 0x1000 SIZ 0x80000000
+<5>[   55.667236] z50: usb: r40 addrtest restored ADR 0x90977872:0x58e21678 SIZ 0x0
+<5>[   55.667341] z50: usb: r29 LSP devsel 0 mux 0x0 data 0x0 BMU 0x0
+<5>[   55.667441] z50: usb: r29 LSP devsel 1 mux 0x10 data 0x0 BMU 0x0
+<5>[   55.667540] z50: usb: r29 LSP devsel 2 mux 0x20 data 0x0 BMU 0x0
+<5>[   55.667652] z50: usb: r29 LSP devsel 3 mux 0x30 data 0x0 BMU 0x0
+<5>[   55.667758] z50: usb: r29 LSP devsel 4 mux 0x40 data 0x1000 BMU 0x0
+<5>[   55.667862] z50: usb: r29 LSP devsel 5 mux 0x50 data 0x7c00000 BMU 0x0
+<5>[   55.667967] z50: usb: r29 LSP devsel 6 mux 0x60 data 0x0 BMU 0x0
+<5>[   55.668068] z50: usb: r29 LSP devsel 7 mux 0x70 data 0x7c03f000 BMU 0x0
+<5>[   55.668173] z50: usb: r29 LSP devsel 8 mux 0x80 data 0x3ffc BMU 0x0
+<5>[   55.668278] z50: usb: r29 LSP devsel 9 mux 0x90 data 0x0 BMU 0x0
+<5>[   55.668383] z50: usb: r29 LSP devsel 10 mux 0xa0 data 0x38 BMU 0x0
+<5>[   55.668483] z50: usb: r29 LSP devsel 11 mux 0xb0 data 0x38 BMU 0x0
+<5>[   55.668583] z50: usb: r29 LSP devsel 12 mux 0xc0 data 0x38 BMU 0x0
+<5>[   55.668686] z50: usb: r29 LSP devsel 13 mux 0xd0 data 0x38 BMU 0x0
+<5>[   55.668787] z50: usb: r29 LSP devsel 14 mux 0xe0 data 0x38 BMU 0x0
+<5>[   55.668893] z50: usb: r29 LSP devsel 15 mux 0xf0 data 0x38 BMU 0x0
+<5>[   55.669089] z50: usb: r29 FIFO type 0 space 0x420000
+<5>[   55.669200] z50: usb: r29 FIFO type 1 space 0x4850020
+<5>[   55.669294] z50: usb: r29 FIFO type 2 space 0x80040
+<5>[   55.669388] z50: usb: r29 FIFO type 3 space 0x80060
+<5>[   55.669478] z50: usb: r29 FIFO type 4 space 0x1a0080
+<5>[   55.669569] z50: usb: r29 FIFO type 5 space 0x1000a0
+<5>[   55.669661] z50: usb: r29 FIFO type 6 space 0xc0
+<5>[   55.669746] z50: usb: r29 FIFO type 7 space 0xe0
+<5>[   55.669835] z50: usb: r29 FIFO type 8 space 0x420000
+<5>[   55.670001] z50: usb: r25 sysctl 04281000: 00000300 00000000 00000000 00000000 00000000 00100001 00000000 07030101
+<5>[   55.670194] z50: usb: r25 sysctl 04281020: 00010101 00000000 310041d0 01630000 09032c00 20000000 00860b00 0e0f0000
+<5>[   55.670369] z50: usb: r25 sysctl 04281040: dd900900 b03db08a 00000080 30bbbbbb 00000000 00000000 61c80000 00000001
+<5>[   55.670543] z50: usb: r25 sysctl 04281060: 00000008 00000000 00080009 00000000 00000000 00000000 00000000 00000000
+<5>[   55.670791] z50: usb: r25 rst 2b100000: 00000101 00000000 00000001 00000000 00000000 00000000 00000000 00000000
+<5>[   55.671071] z50: usb: r25 phy 2aa31100: 00001000 000000aa 00000050 00000000 00000000 00000000 00000000 00000000
+<5>[   55.671289] z50: usb: r25 phy2 2aa32100: 00000000 00000000 002d0942 003bc400 00000000 00000000 00000000 00000000
+<5>[   55.671498] z50: usb: r25 hwparams 2aa0c140: 40204048 0160c93b 00000001 028c5085 47822004 04202088 00de8020 0485054e
+<5>[   55.671701] z50: usb: irq unit 0x2b000000: +0 0x1f +4 0x34 +8 0x5a +c 0xff +14 0x0 +18 0xc1f
+<5>[   55.825562] z50: alive 50s
+<5>[   56.385637] z50: usb: DWC3 revision 0x5533290a, creating the controller (dwc3 + g_serial ttyGS0)
+<5>[   57.105781] z50: usb: GIC SPI 192..287 enable 0x0 0x40 0x0 pending 0x0 0x0 0x0; poller on
+<5>[   57.836557] z50: usb: r44 matrix off (0) or ioremap failed
+<5>[   57.836829] z50: usb: r40 addrtest r40 before driver wrote 0xa0001000 read 0xa0001000 SIZ 0x80000000
+<5>[   57.837010] z50: usb: r40 addrtest r40 before driver wrote 0xc95c8c00 read 0xc95c8c00 SIZ 0x80000000
+<5>[   57.837157] z50: usb: r40 addrtest r40 before driver wrote 0x1000 read 0x1000 SIZ 0x80000000
+<5>[   57.837285] z50: usb: r40 addrtest restored ADR 0x90977872:0x58e21678 SIZ 0x0
+<5>[   57.837392] z50: usb: r41 before driver: RAM_PD 0x58 0x61c80000 0x5c 0x1 GEVNTADR 0x90977872:0x58e21678
+<6>[   58.627266] dwc3 2aa00000.usb: z50: event buffer 0x8190e000 len 4096: GEVNTADR reads 0x0:0x8190e000 SIZ 0x1000 after 1 writes, DCTL 0xf00000
+<6>[   58.628801] dwc3 2aa00000.usb: z50: 3 IN + 2 OUT endpoints, physical 0..5
+<6>[   58.633881] g_serial gadget.0: Gadget Serial v2.4
+<6>[   58.634137] g_serial gadget.0: g_serial ready
+<6>[   58.640830] dwc3 2aa00000.usb: z50: event buffer 0x8190e000 len 4096: GEVNTADR reads 0x0:0x8190e000 SIZ 0x1000 after 1 writes, DCTL 0xf00000
+<5>[   58.644214] z50: usb: of_platform_populate: 0
+<5>[   58.652629] z50: r46 event 00030601
+<5>[   58.809858] z50: r46 event 00000101
+<5>[   58.824592] z50: r46 event 00000201
+<5>[   58.860059] z50: r46 event 0000c040
+<5>[   58.860395] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   58.860555] z50: r46 event 000010c2
+<5>[   58.860705] z50: r46 event 0000c042
+<5>[   58.860819] z50: r46 done ep0out len 18 actual 18 status 0 dma 0x81960000
+<5>[   58.860958] z50: r46 event 000020c0
+<5>[   58.861246] z50: r46 event 0000c040
+<5>[   58.861445] z50: r46 event 0000c040
+<5>[   58.861667] z50: r47 setup 00 05 001e 0000 0000 -> 0
+<5>[   58.861826] z50: r46 event 000020c2
+<5>[   58.861985] z50: r46 event 0000c042
+<5>[   58.872211] z50: r46 event 0000c040
+<5>[   58.872487] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   58.872641] z50: r46 event 000010c2
+<5>[   58.872793] z50: r46 event 0000c042
+<5>[   58.872910] z50: r46 done ep0out len 18 actual 18 status 0 dma 0x81960000
+<5>[   58.873048] z50: r46 event 000020c0
+<5>[   58.873342] z50: r46 event 0000c040
+<5>[   58.881298] z50: r46 event 0000c040
+<5>[   58.881589] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   58.881740] z50: r46 event 000010c2
+<5>[   58.882022] z50: r46 event 0000c042
+<5>[   58.882199] z50: r46 done ep0out len 75 actual 75 status 0 dma 0x81960000
+<5>[   58.882349] z50: r46 event 000020c0
+<5>[   58.882734] z50: r46 event 0000c040
+<5>[   58.882955] z50: r46 event 0000c040
+<5>[   58.883125] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   58.883259] z50: r46 event 000010c2
+<5>[   58.883388] z50: r46 event 0000c042
+<5>[   58.883514] z50: r46 done ep0out len 12 actual 12 status 0 dma 0x81960000
+<5>[   58.883673] z50: r46 event 000020c0
+<5>[   58.884041] z50: r46 event 0000c040
+<5>[   58.884274] z50: r46 event 0000c040
+<5>[   58.884444] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   58.884598] z50: r46 event 000010c2
+<5>[   58.884731] z50: r46 event 0000c042
+<5>[   58.884845] z50: r46 done ep0out len 4 actual 4 status 0 dma 0x81960000
+<5>[   58.884988] z50: r46 event 000020c0
+<5>[   58.885557] z50: r46 event 0000c040
+<5>[   58.885844] z50: r46 event 0000c040
+<5>[   58.886034] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   58.886198] z50: r46 event 000010c2
+<5>[   58.886338] z50: r46 event 0000c042
+<5>[   58.886458] z50: r46 done ep0out len 38 actual 38 status 0 dma 0x81960000
+<5>[   58.886597] z50: r46 event 000020c0
+<5>[   58.886897] z50: r46 event 0000c040
+<5>[   58.947024] z50: r46 event 0000c040
+<5>[   58.947310] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   58.947475] z50: r46 event 000010c2
+<5>[   58.947635] z50: r46 event 0000c042
+<5>[   58.947751] z50: r46 done ep0out len 4 actual 4 status 0 dma 0x81960000
+<5>[   58.947926] z50: r46 event 000020c0
+<5>[   58.948294] z50: r46 event 0000c040
+<5>[   58.948518] z50: r46 event 0000c040
+<5>[   58.948697] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   58.948851] z50: r46 event 000010c2
+<5>[   58.948993] z50: r46 event 0000c042
+<5>[   58.949106] z50: r46 done ep0out len 64 actual 64 status 0 dma 0x81960000
+<5>[   58.949247] z50: r46 event 000020c0
+<5>[   58.949539] z50: r46 event 0000c040
+<5>[   58.949765] z50: r46 event 0000c040
+<5>[   58.949955] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   58.950109] z50: r46 event 000010c2
+<5>[   58.950258] z50: r46 event 0000c042
+<5>[   58.950388] z50: r46 done ep0out len 38 actual 38 status 0 dma 0x81960000
+<5>[   58.950537] z50: r46 event 000020c0
+<5>[   58.950859] z50: r46 event 0000c040
+<5>[   58.951083] z50: r46 event 0000c040
+<5>[   58.951254] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   58.951406] z50: r46 event 000010c2
+<5>[   58.951546] z50: r46 event 0000c042
+<5>[   58.951657] z50: r46 done ep0out len 4 actual 4 status 0 dma 0x81960000
+<5>[   58.951802] z50: r46 event 000020c0
+<5>[   58.952129] z50: r46 event 0000c040
+<5>[   58.952355] z50: r46 event 0000c040
+<5>[   58.952542] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   58.952690] z50: r46 event 000010c2
+<5>[   58.952839] z50: r46 event 0000c042
+<5>[   58.952951] z50: r46 done ep0out len 64 actual 64 status 0 dma 0x81960000
+<5>[   58.953097] z50: r46 event 000020c0
+<5>[   58.953379] z50: r46 event 0000c040
+<5>[   58.953620] z50: r46 event 0000c040
+<5>[   58.953811] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   58.953959] z50: r46 event 000010c2
+<5>[   58.954106] z50: r46 event 0000c042
+<5>[   58.954219] z50: r46 done ep0out len 38 actual 38 status 0 dma 0x81960000
+<5>[   58.954361] z50: r46 event 000020c0
+<5>[   58.954671] z50: r46 event 0000c040
+<12>[   59.331295] z50-init: stage=usb.console /dev/ttyGS0
+<5>[   59.435921] z50: dump 2aa20000: 00000403 1c1c7f05 00000010 00000000 00000000 00000000 00000000 00000000
+<5>[   59.436166] z50: dump 2aa20000 +0x20 done (0 all-zero rows skipped)
+<5>[   60.055718] z50: dump 2aa31000: 00000000 0000002a 08030300 00000900 2a729040 4100f000 00000000 00000000
+<5>[   60.056043] z50: dump 2aa31080: 00001026 00000001 00000000 00000000
+<5>[   60.056177] z50: dump 2aa31000 +0x90 done (3 all-zero rows skipped)
+<5>[   60.675814] z50: dump 2aa0c100: 00000001 00000300 00000000 08400000 2ee02004 00000000 00000000 05040002
+<5>[   60.676098] z50: dump 2aa0c120: 5533290a 00000000 000601b0 0a404010 00000000 00000000 00000000 00000000
+<5>[   60.676268] z50: dump 2aa0c140: 40204048 0160c93b 00000001 028c5085 47822004 04202088 00de8020 0485054e
+<5>[   60.676417] z50: dump 2aa0c160: 00420000 41090440 00000000 20300000 003f0000 00000000 00000801 00000000
+<5>[   60.676545] z50: dump 2aa0c100 +0x80 done (0 all-zero rows skipped)
+<5>[   61.305767] z50: dump 2aa0c700: 00d208f0 8cf00000 00000257 0083e4a8 00000000 00000000 00000000 00000000
+<5>[   61.306047] z50: dump 2aa0c720: 00000003 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+<5>[   61.306198] z50: dump 2aa0c700 +0x40 done (0 all-zero rows skipped)
+<5>[   61.935648] z50: usb: r17 after populate: DSTS 0x828220 DCTL 0x8cf00000 GSTS 0x0 GEVNTCOUNT 0x0 ADR 0x0:0x8190e000 SIZ 0x1000 GSBUSCFG 0x1 0x300 GCTL 0x2ee02004 DEVTEN 0x257 DALEPENA 0x3
+<5>[   65.025653] z50: usb: r17 +3 s: DSTS 0x838690 DCTL 0x8cf00000 GSTS 0x0 GEVNTCOUNT 0x0 ADR 0x0:0x8190e000 SIZ 0x1000 GSBUSCFG 0x1 0x300 GCTL 0x2ee02004 DEVTEN 0x257 DALEPENA 0x3
+<5>[   65.026066] z50: usb: r17: event buffer 0x8190e000 first words 0x30601 0x101 0x201 0xc040
+<5>[   65.026213] z50: usb: r29 after driver: CKCTL 0x403 PHY 0x1026/0x1 PIPE 0x11080002 GCTL 0x2ee02004
+<5>[   65.745717] z50: usb: r43 GEVNTADR HOLDS 0x8190e000 at t+0s (0x2aa31108 0x40, rewrites 0)
+<5>[   65.746115] z50: usb: t+0s: DSTS 0x823ab0 DCTL 0x8cf00000 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 41 kicks 0 DALEPENA 0x3 DEPCMD 0x6 0x10006 0x2123c4cd 0xb0ffecbb
+<5>[   66.065713] z50: alive 60s
+<5>[   66.785848] z50: usb: t+1s: DSTS 0x833e98 DCTL 0x8cf00000 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 41 kicks 0 DALEPENA 0x3 DEPCMD 0x6 0x10006 0x2123c4cd 0xb0ffecbb
+<5>[   67.825672] z50: usb: t+2s: DSTS 0x824288 DCTL 0x8cf00000 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 41 kicks 0 DALEPENA 0x3 DEPCMD 0x6 0x10006 0x2123c4cd 0xb0ffecbb
+<5>[   68.865659] z50: usb: t+3s: DSTS 0x834688 DCTL 0x8cf00000 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 41 kicks 0 DALEPENA 0x3 DEPCMD 0x6 0x10006 0x2123c4cd 0xb0ffecbb
+<5>[   69.905654] z50: usb: t+4s: DSTS 0x824a88 DCTL 0x8cf00000 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 41 kicks 0 DALEPENA 0x3 DEPCMD 0x6 0x10006 0x2123c4cd 0xb0ffecbb
+<5>[   70.945631] z50: usb: t+5s: DSTS 0x834e80 DCTL 0x8cf00000 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 41 kicks 0 DALEPENA 0x3 DEPCMD 0x6 0x10006 0x2123c4cd 0xb0ffecbb
+<5>[   71.985749] z50: usb: t+6s: DSTS 0x25280 DCTL 0x8cf00000 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 41 kicks 0 DALEPENA 0x3 DEPCMD 0x6 0x10006 0x2123c4cd 0xb0ffecbb
+<5>[   73.025655] z50: usb: t+7s: DSTS 0x835678 DCTL 0x8cf00000 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 41 kicks 0 DALEPENA 0x3 DEPCMD 0x6 0x10006 0x2123c4cd 0xb0ffecbb
+<5>[   74.065724] z50: usb: t+8s: DSTS 0x825a78 DCTL 0x8cf00000 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 41 kicks 0 DALEPENA 0x3 DEPCMD 0x6 0x10006 0x2123c4cd 0xb0ffecbb
+<5>[   75.105831] z50: usb: t+9s: DSTS 0x835e80 DCTL 0x8cf00000 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 41 kicks 0 DALEPENA 0x3 DEPCMD 0x6 0x10006 0x2123c4cd 0xb0ffecbb
+<5>[   76.145787] z50: usb: t+10s: DSTS 0x826278 DCTL 0x8cf00000 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 41 kicks 0 DALEPENA 0x3 DEPCMD 0x6 0x10006 0x2123c4cd 0xb0ffecbb
+<5>[   76.305653] z50: alive 70s
+<5>[   77.185782] z50: usb: t+11s: DSTS 0x836678 DCTL 0x8cf00000 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 41 kicks 0 DALEPENA 0x3 DEPCMD 0x6 0x10006 0x2123c4cd 0xb0ffecbb
+<5>[   78.225637] z50: usb: t+12s: DSTS 0x826a68 DCTL 0x8cf00000 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 41 kicks 0 DALEPENA 0x3 DEPCMD 0x6 0x10006 0x2123c4cd 0xb0ffecbb
+<5>[   79.266013] z50: usb: t+13s: DSTS 0x836e80 DCTL 0x8cf00000 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 41 kicks 0 DALEPENA 0x3 DEPCMD 0x6 0x10006 0x2123c4cd 0xb0ffecbb
+<5>[   80.315640] z50: usb: t+14s: DSTS 0x8274e0 DCTL 0x8cf00000 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 41 kicks 0 DALEPENA 0x3 DEPCMD 0x6 0x10006 0x2123c4cd 0xb0ffecbb
+<5>[   81.355553] z50: usb: t+15s: DSTS 0x8378d8 DCTL 0x8cf00000 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 41 kicks 0 DALEPENA 0x3 DEPCMD 0x6 0x10006 0x2123c4cd 0xb0ffecbb
+<5>[   82.386039] z50: usb: t+16s: DSTS 0x827a70 DCTL 0x8cf00000 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 41 kicks 0 DALEPENA 0x3 DEPCMD 0x6 0x10006 0x2123c4cd 0xb0ffecbb
+<5>[   83.435743] z50: usb: t+17s: DSTS 0x8380e0 DCTL 0x8cf00000 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 41 kicks 0 DALEPENA 0x3 DEPCMD 0x6 0x10006 0x2123c4cd 0xb0ffecbb
+<5>[   84.475763] z50: usb: t+18s: DSTS 0x8284e0 DCTL 0x8cf00000 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 41 kicks 0 DALEPENA 0x3 DEPCMD 0x6 0x10006 0x2123c4cd 0xb0ffecbb
+<5>[   85.505740] z50: usb: t+19s: DSTS 0x838658 DCTL 0x8cf00000 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 41 kicks 0 DALEPENA 0x3 DEPCMD 0x6 0x10006 0x2123c4cd 0xb0ffecbb
+<5>[   86.545700] z50: alive 80s
+<5>[   86.555699] z50: usb: t+20s: DSTS 0x828cd8 DCTL 0x8cf00000 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 41 kicks 0 DALEPENA 0x3 DEPCMD 0x6 0x10006 0x2123c4cd 0xb0ffecbb
+<5>[   87.595662] z50: usb: t+21s: DSTS 0x8390d0 DCTL 0x8cf00000 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 41 kicks 0 DALEPENA 0x3 DEPCMD 0x6 0x10006 0x2123c4cd 0xb0ffecbb
+<5>[   88.625898] z50: usb: t+22s: DSTS 0x829258 DCTL 0x8cf00000 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 41 kicks 0 DALEPENA 0x3 DEPCMD 0x6 0x10006 0x2123c4cd 0xb0ffecbb
+<5>[   88.949145] z50: r46 event 00000101
+<5>[   88.962591] z50: r46 event 00000201
+<5>[   88.997579] z50: r46 event 0000c040
+<5>[   88.997867] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   88.998046] z50: r46 event 000010c2
+<5>[   88.998205] z50: r46 event 0000c042
+<5>[   88.998328] z50: r46 done ep0out len 18 actual 18 status 0 dma 0x81960000
+<5>[   88.998468] z50: r46 event 000020c0
+<5>[   88.998765] z50: r46 event 0000c040
+<5>[   88.998967] z50: r46 event 0000c040
+<5>[   88.999157] z50: r47 setup 00 05 001f 0000 0000 -> 0
+<5>[   88.999296] z50: r46 event 000020c2
+<5>[   88.999540] z50: r46 event 0000c042
+<5>[   89.010295] z50: r46 event 0000c040
+<5>[   89.010609] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   89.010771] z50: r46 event 000010c2
+<5>[   89.011032] z50: r46 event 0000c042
+<5>[   89.011181] z50: r46 done ep0out len 18 actual 18 status 0 dma 0x81960000
+<5>[   89.011327] z50: r46 event 000020c0
+<5>[   89.011471] z50: r46 event 0000c040
+<5>[   89.018689] z50: r46 event 0000c040
+<5>[   89.019011] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   89.019178] z50: r46 event 000010c2
+<5>[   89.019344] z50: r46 event 0000c042
+<5>[   89.019465] z50: r46 done ep0out len 75 actual 75 status 0 dma 0x81960000
+<5>[   89.019612] z50: r46 event 000020c0
+<5>[   89.019938] z50: r46 event 0000c040
+<5>[   89.020145] z50: r46 event 0000c040
+<5>[   89.020320] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   89.020460] z50: r46 event 000010c2
+<5>[   89.020597] z50: r46 event 0000c042
+<5>[   89.020710] z50: r46 done ep0out len 12 actual 12 status 0 dma 0x81960000
+<5>[   89.020846] z50: r46 event 000020c0
+<5>[   89.021143] z50: r46 event 0000c040
+<5>[   89.021352] z50: r46 event 0000c040
+<5>[   89.021528] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   89.021666] z50: r46 event 000010c2
+<5>[   89.021795] z50: r46 event 0000c042
+<5>[   89.021909] z50: r46 done ep0out len 4 actual 4 status 0 dma 0x81960000
+<5>[   89.022046] z50: r46 event 000020c0
+<5>[   89.022342] z50: r46 event 0000c040
+<5>[   89.022543] z50: r46 event 0000c040
+<5>[   89.022725] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   89.022873] z50: r46 event 000010c2
+<5>[   89.023019] z50: r46 event 0000c042
+<5>[   89.023140] z50: r46 done ep0out len 38 actual 38 status 0 dma 0x81960000
+<5>[   89.023280] z50: r46 event 000020c0
+<5>[   89.023571] z50: r46 event 0000c040
+<5>[   89.030676] z50: r46 event 0000c040
+<5>[   89.031248] z50: r46 queue ep1out len 512 buf phys 0x819a3c00 flags 0x4009
+<5>[   89.031523] z50: r46 queue ep1out len 512 buf phys 0x819a3a00 flags 0x4009
+<5>[   89.031701] z50: r46 queue ep1out len 512 buf phys 0x818a1400 flags 0x4009
+<5>[   89.031879] z50: r46 queue ep1out len 512 buf phys 0x818a1600 flags 0x4009
+<5>[   89.032038] z50: r46 queue ep1out len 512 buf phys 0x818a1800 flags 0x4009
+<5>[   89.032200] z50: r46 queue ep1out len 512 buf phys 0x818a1a00 flags 0x4009
+<5>[   89.032372] z50: r46 queue ep1out len 512 buf phys 0x818a1c00 flags 0x4009
+<5>[   89.032527] z50: r46 queue ep1out len 512 buf phys 0x818a1e00 flags 0x4009
+<5>[   89.032695] z50: r46 queue ep1out len 512 buf phys 0x81bdc000 flags 0x4009
+<5>[   89.032867] z50: r46 queue ep1out len 512 buf phys 0x81bdc200 flags 0x4009
+<5>[   89.033038] z50: r46 queue ep1out len 512 buf phys 0x81bdc400 flags 0x4009
+<5>[   89.033198] z50: r46 queue ep1out len 512 buf phys 0x81bdc600 flags 0x4009
+<5>[   89.033366] z50: r46 queue ep1out len 512 buf phys 0x81bdc800 flags 0x4009
+<5>[   89.033528] z50: r46 queue ep1out len 512 buf phys 0x81bdca00 flags 0x4009
+<5>[   89.033703] z50: r46 queue ep1out len 512 buf phys 0x81bdcc00 flags 0x4009
+<5>[   89.033865] z50: r46 queue ep1out len 512 buf phys 0x81bdce00 flags 0x4009
+<5>[   89.034149] z50: r46 queue ep2in len 10 buf phys 0x820c8400 flags 0x4009
+<5>[   89.034440] z50: r47 setup 00 09 0002 0000 0000 -> 0
+<5>[   89.034601] z50: r46 event 000020c2
+<5>[   89.034978] z50: r46 event 0000c042
+<5>[   89.035136] z50: r46 done ep0out len 0 actual 0 status 0 dma 0x81960000
+<5>[   89.035991] z50: r46 event 0000c040
+<5>[   89.036284] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   89.036444] z50: r46 event 000010c2
+<5>[   89.036608] z50: r46 event 0000c042
+<5>[   89.036734] z50: r46 done ep0out len 7 actual 7 status 0 dma 0x81960000
+<5>[   89.036872] z50: r46 event 000020c0
+<5>[   89.037186] z50: r46 event 0000c040
+<5>[   89.037403] z50: r46 event 0000c040
+<5>[   89.037559] z50: r47 setup 21 22 0000 0000 0000 -> 0
+<5>[   89.037688] z50: r46 event 000020c2
+<5>[   89.037829] z50: r46 event 0000c042
+<5>[   89.037939] z50: r46 done ep0out len 0 actual 0 status 0 dma 0x81960000
+<5>[   89.038381] z50: r46 event 0000c040
+<5>[   89.038600] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   89.038755] z50: r46 event 000010c0
+<5>[   89.038902] z50: r46 event 00002040
+<5>[   89.039021] z50: r46 done ep0out len 7 actual 7 status 0 dma 0x81960000
+<5>[   89.039174] z50: r46 event 000020c2
+<5>[   89.039320] z50: r46 event 0000c042
+<5>[   89.039483] z50: r46 event 0000c040
+<5>[   89.039655] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   89.039791] z50: r46 event 000010c2
+<5>[   89.039926] z50: r46 event 000090c2
+<5>[   89.040029] z50: r46 event 0000c042
+<5>[   89.040130] z50: r46 done ep0out len 7 actual 7 status 0 dma 0x81960000
+<5>[   89.040277] z50: r46 event 000020c0
+<5>[   89.040597] z50: r46 event 0000c040
+<5>[   89.043536] z50: r46 queue ep1in len 1 buf phys 0x81bdd000 flags 0x4009
+<5>[   89.043968] z50: r46 queue ep1in len 2 buf phys 0x81bdd200 flags 0x4009
+<5>[   89.044223] z50: r46 queue ep1in len 55 buf phys 0x81bdd400 flags 0x4009
+<5>[   89.044453] z50: r46 queue ep1in len 2 buf phys 0x81bdd600 flags 0x4009
+<5>[   89.044670] z50: r46 queue ep1in len 5 buf phys 0x81bdd800 flags 0x4009
+<5>[   89.053980] z50: r46 event 0000c040
+<5>[   89.054281] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   89.054446] z50: r46 event 000010c2
+<5>[   89.054597] z50: r46 event 0000c042
+<5>[   89.054717] z50: r46 done ep0out len 4 actual 4 status 0 dma 0x81960000
+<5>[   89.054857] z50: r46 event 000020c0
+<5>[   89.055165] z50: r46 event 0000c040
+<5>[   89.055686] z50: r46 event 0000c040
+<5>[   89.055982] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   89.056145] z50: r46 event 000010c2
+<5>[   89.056300] z50: r46 event 0000c042
+<5>[   89.056413] z50: r46 done ep0out len 64 actual 64 status 0 dma 0x81960000
+<5>[   89.056553] z50: r46 event 000020c0
+<5>[   89.056941] z50: r46 event 0000c040
+<5>[   89.057170] z50: r46 event 0000c040
+<5>[   89.057354] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   89.057500] z50: r46 event 000010c2
+<5>[   89.057635] z50: r46 event 0000c042
+<5>[   89.057745] z50: r46 done ep0out len 38 actual 38 status 0 dma 0x81960000
+<5>[   89.057886] z50: r46 event 000020c0
+<5>[   89.058199] z50: r46 event 0000c040
+<5>[   89.058411] z50: r46 event 0000c040
+<5>[   89.058586] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   89.058730] z50: r46 event 000010c2
+<5>[   89.058866] z50: r46 event 0000c042
+<5>[   89.058981] z50: r46 done ep0out len 4 actual 4 status 0 dma 0x81960000
+<5>[   89.059116] z50: r46 event 000020c0
+<5>[   89.059398] z50: r46 event 0000c040
+<5>[   89.060419] z50: r46 event 0000c040
+<5>[   89.060688] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   89.060837] z50: r46 event 000010c2
+<5>[   89.060977] z50: r46 event 0000c042
+<5>[   89.061091] z50: r46 done ep0out len 64 actual 64 status 0 dma 0x81960000
+<5>[   89.061240] z50: r46 event 000020c0
+<5>[   89.061525] z50: r46 event 0000c040
+<5>[   89.061725] z50: r46 event 0000c040
+<5>[   89.061899] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[   89.062045] z50: r46 event 000010c2
+<5>[   89.062176] z50: r46 event 0000c042
+<5>[   89.062286] z50: r46 done ep0out len 38 actual 38 status 0 dma 0x81960000
+<5>[   89.062426] z50: r46 event 000020c0
+<5>[   89.062722] z50: r46 event 0000c040
+<5>[   89.665750] z50: usb: t+23s: DSTS 0x39650 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[   90.705747] z50: usb: t+24s: DSTS 0x29a48 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[   91.746990] z50: usb: t+25s: DSTS 0x39e98 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[   92.785589] z50: usb: t+26s: DSTS 0x2a238 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[   93.825636] z50: usb: t+27s: DSTS 0x3a638 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[   94.865942] z50: usb: t+28s: DSTS 0x2aa48 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[   95.905794] z50: usb: t+29s: DSTS 0x3ae40 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[   96.785623] z50: alive 90s
+<5>[   96.945598] z50: usb: t+30s: DSTS 0x2b230 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  107.025798] z50: alive 100s
+<5>[  107.345622] z50: usb: t+40s: DSTS 0x2da10 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  109.586152] z50: pg: next 0x2b000000
+<5>[  111.106299] z50: pg: 2b000000: 1f 34 5a ff 1c1c 0 c1f 0
+<5>[  111.107279] z50: pg: next 0x2b100000
+<5>[  112.625838] z50: pg: 2b100000: 101 0 1 0 0 0 0 0
+<5>[  112.626705] z50: pg: next 0x2b200000
+<5>[  114.145963] z50: pg: 2b200000: 0 eee 1001 0 0 0 0 0
+<5>[  114.146400] z50: pg: 2b200020: 0 0 0 0 0 10 0 0
+<5>[  114.146562] z50: pg: 2b200040: 0 80000000 0 10000 0 10001 40 10000000
+<5>[  114.146724] z50: pg: 2b200100: 7f7f0000 19 231818 7f7f 2020000 2090041 44 19
+<5>[  114.146858] z50: pg: 2b200120: 844 550 1000030c 0 6060e05 0 0 f0f0707
+<5>[  114.146991] z50: pg: 2b200140: f0f0707 22223636 5460546 5500550 1f40f cc049101 0 282828
+<5>[  114.147146] z50: pg: 2b2001c0: 0 0 0 0 0 0 33000200 0
+<5>[  114.147259] z50: pg: 2b2001e0: 0 0 100 0 0 20 0 0
+<5>[  114.147375] z50: pg: 2b200220: 0 10 0 0 0 11 0 0
+<5>[  114.148003] z50: pg: next 0x2aa0c000
+<5>[  115.666214] z50: pg: 2aa0c100: 1 300 0 8400000 2ee02004 0 0 5040002
+<5>[  115.666502] z50: pg: 2aa0c120: 5533290a 0 601b0 a404010 0 0 0 0
+<5>[  115.666658] z50: pg: 2aa0c140: 40204048 160c93b 1 28c5085 47822004 4202088 de8020 485054e
+<5>[  115.666811] z50: pg: 2aa0c160: 420000 41090440 0 20300010 3f0000 0 801 0
+<5>[  115.666956] z50: pg: 2aa0c200: 102500 0 0 0 0 0 0 0
+<5>[  115.667254] z50: pg: 2aa0c2c0: 11080002 0 0 0 0 0 0 0
+<5>[  115.667484] z50: pg: 2aa0c300: 42 420286 2c80286 0 0 0 0 0
+<5>[  115.667624] z50: pg: 2aa0c380: 485 0 0 0 0 0 0 0
+<5>[  115.667746] z50: pg: 2aa0c400: 8190e000 0 1000 0 0 0 0 0
+<5>[  115.667903] z50: pg: 2aa0c600: de 0 0 0 0 0 0 0
+<5>[  115.668035] z50: pg: 2aa0c700: d208f8 8cf00a00 257 2fa90 0 0 0 0
+<5>[  115.668160] z50: pg: 2aa0c720: 2f 0 0 0 0 0 0 0
+<5>[  115.668293] z50: pg: 2aa0c800: 0 8190f000 0 6 0 8190f000 0 10006
+<5>[  115.668429] z50: pg: 2aa0c820: 0 81b9d000 0 30007 0 81b9e000 0 20007
+<5>[  115.668562] z50: pg: 2aa0c840: f7be9369 5d7daeb7 753bfe0e 1d4617c9 0 0 0 0
+<5>[  115.668906] z50: pg: next 0x2aa20000
+<5>[  117.185823] z50: pg: 2aa20000: 403 1c1c7f05 10 0 0 0 0 0
+<5>[  117.186456] z50: pg: next 0x2aa21000
+<5>[  117.265619] z50: alive 110s
+<5>[  117.745679] z50: usb: t+50s: DSTS 0x301f0 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  118.705817] z50: pg: 2aa21000: 1 0 0 0 0 0 0 0
+<5>[  118.706603] z50: pg: next 0x2aa22000
+<5>[  120.225879] z50: pg: 2aa22000: 20002 0 0 0 0 0 0 0
+<5>[  120.226514] z50: pg: next 0x2aa23000
+<5>[  121.746176] z50: pg: next 0x2aa30000
+<5>[  123.265745] z50: pg: 2aa30000: 1 0 0 0 0 0 0 0
+<5>[  123.266657] z50: pg: next 0x2aa31000
+<5>[  124.785736] z50: pg: 2aa31000: 0 2a 8030300 900 2a729040 4100f000 0 0
+<5>[  124.786111] z50: pg: 2aa31080: 1026 1 0 0 0 0 0 0
+<5>[  124.786251] z50: pg: 2aa31100: 1000 aa 40 0 0 0 0 0
+<5>[  124.786704] z50: pg: next 0x2aa32000
+<5>[  126.305752] z50: pg: 2aa32100: 0 0 6bbc42 5c040 0 0 0 0
+<5>[  126.306333] z50: pg: next 0x4200000
+<5>[  127.505673] z50: alive 120s
+<5>[  127.825686] z50: pg: 04200000: 8003 10003 20003 0 0 0 0 0
+<5>[  127.826712] z50: pg: 04200fe0: 2 40 8 0 d 10 5 b1
+<5>[  127.826914] z50: pg: next 0x4220000
+<5>[  128.145959] z50: usb: t+60s: DSTS 0x329e8 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  129.345681] z50: pg: 04220000: 10003 11003 12003 13003 14002 15002 16002 17002
+<5>[  129.346003] z50: pg: 04220020: 18003 19003 1a002 1b002 1c002 1d002 1e002 1f002
+<5>[  129.346818] z50: pg: 04220fc0: 0 0 0 0 4 0 0 0
+<5>[  129.346974] z50: pg: 04220fe0: a7 b4 b 0 d 10 5 b1
+<5>[  129.347134] z50: pg: next 0x4230000
+<5>[  130.865844] z50: pg: 04230000: 3515f005 0 0 0 0 0 0 0
+<5>[  130.866149] z50: pg: 04230080: 0 c006b5b8 2000002 0 0 8 0 0
+<5>[  130.866302] z50: pg: 042300a0: c0039cd0 2ac24c86 31 0 0 0 0 0
+<5>[  130.866570] z50: pg: 04230100: 40004070 8d7bc06c 8050c200 48046048 609c0a40 539918 0 0
+<5>[  130.866733] z50: pg: 04230140: 800000 400180 400006 2 108002 e0a060 0 0
+<5>[  130.866875] z50: pg: 04230180: b20dd568 5247344 e7444b0 6c88611c 0 0 0 0
+<5>[  130.867013] z50: pg: 042301c0: 2000a3a 11146a02 10149400 800ba28 0 0 0 0
+<5>[  130.867157] z50: pg: 04230240: 0 0 0 0 95 3 0 0
+<5>[  130.867296] z50: pg: 04230300: 0 a 0 0 0 2b 0 0
+<5>[  130.867758] z50: pg: 04230d00: 410fc075 84448003 0 0 410fc075 80000f00 0 410fc075
+<5>[  130.867896] z50: pg: 04230d20: 1131 11011 2010555 0 10101105 40000000 1240000 2102211
+<5>[  130.868042] z50: pg: 04230d40: 2101110 13112111 21232041 11112131 10011142 0 0 0
+<5>[  130.868238] z50: pg: 04230ee0: 0 0 0 0 0 0 0 6
+<5>[  130.868377] z50: pg: 04230fa0: ff 0 0 0 0 3 ff 0
+<5>[  130.868490] z50: pg: 04230fc0: 0 1 1110f13 15 4 0 0 0
+<5>[  130.868603] z50: pg: 04230fe0: 7 bc 5b 0 d 90 5 b1
+<5>[  130.868759] z50: pg: next 0x4250000
+<5>[  132.386183] z50: pg: next 0x4251000
+<5>[  133.906446] z50: pg: next 0x4264000
+<5>[  135.425873] z50: pg: 04264000: 21 1 1 1 1 1 1 1
+<5>[  135.426121] z50: pg: 04264020: 153b0803 55ff01f 55ff01f 55ff01f 55ff01f 55ff01f 55ff01f 55ff01f
+<5>[  135.426416] z50: pg: 04264040: 3f0000 f0040 f0050 f0060 f0070 f0080 f0090 f00a0
+<5>[  135.426602] z50: pg: 04264080: 21 1 1 1 1 1 1 1
+<5>[  135.426720] z50: pg: 042640a0: 153b0803 55ff01f 55ff01f 55ff01f 55ff01f 55ff01f 55ff01f 55ff01f
+<5>[  135.426865] z50: pg: 042640c0: 3f0000 f0040 f0050 f0060 f0070 f0080 f0090 f00a0
+<5>[  135.427075] z50: pg: 04264400: 21 1 1 1 1 1 1 1
+<5>[  135.427191] z50: pg: 04264420: 153b0803 55ff01f 55ff01f 55ff01f 55ff01f 55ff01f 55ff01f 55ff01f
+<5>[  135.427341] z50: pg: 04264440: 3f0000 f0040 f0050 f0060 f0070 f0080 f0090 f00a0
+<5>[  135.427480] z50: pg: 04264480: 21 1 1 1 1 1 1 1
+<5>[  135.427591] z50: pg: 042644a0: 153b0803 55ff01f 55ff01f 55ff01f 55ff01f 55ff01f 55ff01f 55ff01f
+<5>[  135.427737] z50: pg: 042644c0: 3f0000 f0040 f0050 f0060 f0070 f0080 f0090 f00a0
+<5>[  135.427935] z50: pg: 04264800: 21 1 1 1 1 1 1 1
+<5>[  135.428048] z50: pg: 04264820: 153b0803 55ff01f 55ff01f 55ff01f 55ff01f 55ff01f 55ff01f 55ff01f
+<5>[  135.428190] z50: pg: 04264840: 3f0000 f0040 f0050 f0060 f0070 f0080 f0090 f00a0
+<5>[  135.428330] z50: pg: 04264880: 21 1 1 1 1 1 1 1
+<5>[  135.428440] z50: pg: 042648a0: 153b0803 55ff01f 55ff01f 55ff01f 55ff01f 55ff01f 55ff01f 55ff01f
+<5>[  135.428584] z50: pg: 042648c0: 3f0000 f0040 f0050 f0060 f0070 f0080 f0090 f00a0
+<5>[  135.428777] z50: pg: 04264c00: 21 1 1 1 1 1 1 1
+<5>[  135.428887] z50: pg: 04264c20: 153b0803 55ff01f 55ff01f 55ff01f 55ff01f 55ff01f 55ff01f 55ff01f
+<5>[  135.429034] z50: pg: 04264c40: 3f0000 f0040 f0050 f0060 f0070 f0080 f0090 f00a0
+<5>[  135.429171] z50: pg: 04264c80: 21 1 1 1 1 1 1 1
+<5>[  135.429284] z50: pg: 04264ca0: 153b0803 55ff01f 55ff01f 55ff01f 55ff01f 55ff01f 55ff01f 55ff01f
+<5>[  135.429431] z50: pg: 04264cc0: 3f0000 f0040 f0050 f0060 f0070 f0080 f0090 f00a0
+<5>[  135.429672] z50: pg: next 0x4266000
+<5>[  136.945818] z50: pg: 04266000: 3 0 a08945ff 2 0 0 0 0
+<5>[  136.946574] z50: pg: 04266fc0: 0 0 0 0 4 0 0 0
+<5>[  136.946714] z50: pg: 04266fe0: 1 b1 b 0 d f0 5 b1
+<5>[  136.946865] z50: pg: next 0x4268000
+<5>[  137.745846] z50: alive 130s
+<5>[  138.465639] z50: pg: 04268000: 1 0 0 0 0 0 0 0
+<5>[  138.466497] z50: pg: next 0x426a000
+<5>[  138.545657] z50: usb: t+70s: DSTS 0x351b0 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  139.985774] z50: pg: 0426a000: f 0 0 0 0 0 0 0
+<5>[  139.986581] z50: pg: next 0x426c000
+<5>[  141.505786] z50: pg: 0426c000: ffffffff ffffffff 0 0 0 0 0 0
+<5>[  141.506362] z50: pg: 0426cfe0: 5 18 14 0 d f0 5 b1
+<5>[  141.506536] z50: pg: next 0x426f000
+<5>[  143.025823] z50: pg: 0426f000: ffff 0 0 ca0c 0 ffff 0 0
+<5>[  143.026129] z50: pg: 0426f100: ffff 0 0 ca0c 0 ffff 0 0
+<5>[  143.026298] z50: pg: 0426f200: ffff 0 0 ca0c 0 ffff 0 0
+<5>[  143.026439] z50: pg: 0426f300: ffff 0 0 ca0c 0 ffff 0 0
+<5>[  143.026759] z50: pg: 0426f400: ffff 0 0 ca0c 0 ffff 0 0
+<5>[  143.026911] z50: pg: 0426f500: ffff 0 0 ca0c 0 ffff 0 0
+<5>[  143.027056] z50: pg: 0426f600: ffff 0 0 ca0c 0 ffff 0 0
+<5>[  143.027199] z50: pg: 0426f700: ffff 0 0 ca0c 0 ffff 0 0
+<5>[  143.027334] z50: pg: 0426f800: ffff 0 0 ca0c 0 ffff 0 0
+<5>[  143.027472] z50: pg: 0426f900: ffff 0 0 ca0c 0 ffff 0 0
+<5>[  143.027605] z50: pg: 0426fa00: ffff 0 0 ca0c 0 ffff 0 0
+<5>[  143.027747] z50: pg: 0426fb00: ffff 0 0 ca0c 0 ffff 0 0
+<5>[  143.027889] z50: pg: 0426fc00: ffff 0 0 ca0c 0 ffff 0 0
+<5>[  143.028030] z50: pg: 0426fd00: ffff 0 0 ca0c 0 ffff 0 0
+<5>[  143.028248] z50: pg: next 0x4280000
+<5>[  144.545833] z50: pg: 04280000: 30000018 0 20000000 0 0 0 0 0
+<5>[  144.546113] z50: pg: 04280020: 0 1 0 10 410 50000000 620000 55550000
+<5>[  144.546275] z50: pg: 04280040: 5555 c5 0 0 0 0 0 30000
+<5>[  144.546404] z50: pg: 04280060: 0 0 0 0 0 a4 0 ffffffff
+<5>[  144.546525] z50: pg: 04280080: 1ffc1ff 11ffffc3 ee 0 0 0 0 0
+<5>[  144.547054] z50: pg: done
+<5>[  147.985583] z50: alive 140s
+<5>[  148.945682] z50: usb: t+80s: DSTS 0x37990 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  158.225828] z50: alive 150s
+<5>[  159.345642] z50: usb: t+90s: DSTS 0x3a170 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  168.465620] z50: alive 160s
+<5>[  169.745708] z50: usb: t+100s: DSTS 0x3c958 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  178.705743] z50: alive 170s
+<5>[  180.145932] z50: usb: t+110s: DSTS 0x3f140 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  188.945671] z50: alive 180s
+<5>[  190.545832] z50: usb: t+120s: DSTS 0x21920 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  199.185797] z50: alive 190s
+<5>[  200.945627] z50: usb: t+130s: DSTS 0x240f0 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  209.425670] z50: alive 200s
+<5>[  211.346359] z50: usb: t+140s: DSTS 0x26900 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  219.665689] z50: alive 210s
+<5>[  221.745574] z50: usb: t+150s: DSTS 0x290b0 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  229.905735] z50: alive 220s
+<5>[  232.145695] z50: usb: t+160s: DSTS 0x2b890 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  240.145595] z50: alive 230s
+<5>[  242.545631] z50: usb: t+170s: DSTS 0x2e070 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  250.395641] z50: alive 240s
+<5>[  252.945796] z50: usb: t+180s: DSTS 0x30858 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  260.625700] z50: alive 250s
+<5>[  263.345756] z50: usb: t+190s: DSTS 0x33038 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  270.865909] z50: alive 260s
+<5>[  273.745783] z50: usb: t+200s: DSTS 0x35818 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  281.105583] z50: alive 270s
+<5>[  284.145615] z50: usb: t+210s: DSTS 0x37ff0 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  291.355717] z50: alive 280s
+<5>[  294.545778] z50: usb: t+220s: DSTS 0x3a7d8 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  301.585797] z50: alive 290s
+<5>[  304.945661] z50: usb: t+230s: DSTS 0x3cfb0 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  311.825685] z50: alive 300s
+<5>[  315.345592] z50: usb: t+240s: DSTS 0x3f790 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  322.075607] z50: alive 310s
+<5>[  325.745696] z50: usb: t+250s: DSTS 0x21f78 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  332.305655] z50: alive 320s
+<5>[  336.145693] z50: usb: t+260s: DSTS 0x24750 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  342.546258] z50: alive 330s
+<5>[  346.555639] z50: usb: t+270s: DSTS 0x271b0 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  352.785585] z50: alive 340s
+<5>[  356.955657] z50: usb: t+280s: DSTS 0x29990 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  363.025739] z50: alive 350s
+<5>[  367.345622] z50: usb: t+290s: DSTS 0x2bef0 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  373.265738] z50: alive 360s
+<5>[  377.755562] z50: usb: t+300s: DSTS 0x2e948 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  383.505719] z50: alive 370s
+<5>[  387.835583] z50: usb: t+310s: DSTS 0x2c130 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  393.745732] z50: alive 380s
+<5>[  397.915626] z50: usb: t+320s: DSTS 0x29910 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 94 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  400.976753] z50: r46 event 00030601
+<5>[  401.136493] z50: r46 event 00000001
+<3>[  401.136799] dwc3 2aa00000.usb: request (ptrval) was not queued to ep1in
+<5>[  401.138083] z50: r46 done ep1out len 512 actual 0 status -108 dma 0x819a3c00
+<5>[  401.138318] z50: r46 done ep1out len 512 actual 0 status -108 dma 0x819a3a00
+<5>[  401.138476] z50: r46 done ep1out len 512 actual 0 status -108 dma 0x818a1400
+<5>[  401.138612] z50: r46 done ep1out len 512 actual 0 status -108 dma 0x818a1600
+<5>[  401.138748] z50: r46 done ep1out len 512 actual 0 status -108 dma 0x818a1800
+<5>[  401.138888] z50: r46 done ep1out len 512 actual 0 status -108 dma 0x818a1a00
+<5>[  401.139022] z50: r46 done ep1out len 512 actual 0 status -108 dma 0x818a1c00
+<5>[  401.139163] z50: r46 done ep1out len 512 actual 0 status -108 dma 0x818a1e00
+<5>[  401.139292] z50: r46 done ep1out len 512 actual 0 status -108 dma 0x81bdc000
+<5>[  401.139420] z50: r46 done ep1out len 512 actual 0 status -108 dma 0x81bdc200
+<5>[  401.139549] z50: r46 done ep1out len 512 actual 0 status -108 dma 0x81bdc400
+<5>[  401.139686] z50: r46 done ep1out len 512 actual 0 status -108 dma 0x81bdc600
+<5>[  401.139827] z50: r46 done ep1out len 512 actual 0 status -108 dma 0x81bdc800
+<5>[  401.139963] z50: r46 done ep1out len 512 actual 0 status -108 dma 0x81bdca00
+<5>[  401.140104] z50: r46 done ep1out len 512 actual 0 status -108 dma 0x81bdcc00
+<5>[  401.140241] z50: r46 done ep1out len 512 actual 0 status -108 dma 0x81bdce00
+<5>[  401.141402] z50: r46 done ep1in len 1 actual 0 status -108 dma 0x81bdd000
+<5>[  401.141540] z50: r46 done ep1in len 2 actual 0 status -108 dma 0x81bdd200
+<5>[  401.141674] z50: r46 done ep1in len 55 actual 0 status -108 dma 0x81bdd400
+<5>[  401.141807] z50: r46 done ep1in len 2 actual 0 status -108 dma 0x81bdd600
+<5>[  401.141935] z50: r46 done ep1in len 5 actual 0 status -108 dma 0x81bdd800
+<5>[  401.143174] z50: r46 done ep2in len 10 actual 0 status -108 dma 0x820c8400
+<5>[  402.047301] z50: r46 event 00030601
+<5>[  402.145625] z50: r46 event 00000101
+<5>[  402.160161] z50: r46 event 00000201
+<12>[  402.163052] z50-init: stage=usb.console /dev/ttyGS0
+<5>[  402.196501] z50: r46 event 0000c040
+<5>[  402.196832] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  402.196998] z50: r46 event 000010c2
+<5>[  402.197153] z50: r46 event 0000c042
+<5>[  402.197294] z50: r46 done ep0out len 18 actual 18 status 0 dma 0x81960000
+<5>[  402.197451] z50: r46 event 000020c0
+<5>[  402.197659] z50: r46 event 0000c040
+<5>[  402.197859] z50: r46 event 0000c040
+<5>[  402.198063] z50: r47 setup 00 05 0020 0000 0000 -> 0
+<5>[  402.198230] z50: r46 event 000020c2
+<5>[  402.198397] z50: r46 event 0000c042
+<5>[  402.208836] z50: r46 event 0000c040
+<5>[  402.209211] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  402.209376] z50: r46 event 000010c2
+<5>[  402.209644] z50: r46 event 0000c042
+<5>[  402.209806] z50: r46 done ep0out len 18 actual 18 status 0 dma 0x81960000
+<5>[  402.209960] z50: r46 event 000020c0
+<5>[  402.210308] z50: r46 event 0000c040
+<5>[  402.215771] z50: r46 event 0000c040
+<5>[  402.216080] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  402.216253] z50: r46 event 000010c2
+<5>[  402.216545] z50: r46 event 0000c042
+<5>[  402.216713] z50: r46 done ep0out len 75 actual 75 status 0 dma 0x81960000
+<5>[  402.216866] z50: r46 event 000020c0
+<5>[  402.217208] z50: r46 event 0000c040
+<5>[  402.217450] z50: r46 event 0000c040
+<5>[  402.217652] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  402.217804] z50: r46 event 000010c2
+<5>[  402.217953] z50: r46 event 0000c042
+<5>[  402.218070] z50: r46 done ep0out len 12 actual 12 status 0 dma 0x81960000
+<5>[  402.218212] z50: r46 event 000020c0
+<5>[  402.218530] z50: r46 event 0000c040
+<5>[  402.218770] z50: r46 event 0000c040
+<5>[  402.218952] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  402.219096] z50: r46 event 000010c2
+<5>[  402.219253] z50: r46 event 0000c042
+<5>[  402.219375] z50: r46 done ep0out len 4 actual 4 status 0 dma 0x81960000
+<5>[  402.219513] z50: r46 event 000020c0
+<5>[  402.219810] z50: r46 event 0000c040
+<5>[  402.220034] z50: r46 event 0000c040
+<5>[  402.220233] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  402.220387] z50: r46 event 000010c2
+<5>[  402.220523] z50: r46 event 0000c042
+<5>[  402.220650] z50: r46 done ep0out len 38 actual 38 status 0 dma 0x81960000
+<5>[  402.220792] z50: r46 event 000020c0
+<5>[  402.221094] z50: r46 event 0000c040
+<5>[  402.239773] z50: r46 event 0000c040
+<5>[  402.240118] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  402.240278] z50: r46 event 000010c2
+<5>[  402.240527] z50: r46 event 0000c042
+<5>[  402.240697] z50: r46 done ep0out len 4 actual 4 status 0 dma 0x81960000
+<5>[  402.240843] z50: r46 event 000020c0
+<5>[  402.241178] z50: r46 event 0000c040
+<5>[  402.241385] z50: r46 event 0000c040
+<5>[  402.241587] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  402.241738] z50: r46 event 000010c2
+<5>[  402.241893] z50: r46 event 0000c042
+<5>[  402.242010] z50: r46 done ep0out len 64 actual 64 status 0 dma 0x81960000
+<5>[  402.242153] z50: r46 event 000020c0
+<5>[  402.242473] z50: r46 event 0000c040
+<5>[  402.242690] z50: r46 event 0000c040
+<5>[  402.242870] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  402.243019] z50: r46 event 000010c2
+<5>[  402.243158] z50: r46 event 0000c042
+<5>[  402.243289] z50: r46 done ep0out len 4 actual 4 status 0 dma 0x81960000
+<5>[  402.243429] z50: r46 event 000020c0
+<5>[  402.243683] z50: r46 event 0000c040
+<5>[  402.243884] z50: r46 event 0000c040
+<5>[  402.244063] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  402.244204] z50: r46 event 000010c2
+<5>[  402.244340] z50: r46 event 0000c042
+<5>[  402.244456] z50: r46 done ep0out len 38 actual 38 status 0 dma 0x81960000
+<5>[  402.244599] z50: r46 event 000020c0
+<5>[  402.244922] z50: r46 event 0000c040
+<5>[  402.245150] z50: r46 event 0000c040
+<5>[  402.245321] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  402.245457] z50: r46 event 000010c2
+<5>[  402.245908] z50: r46 event 0000c042
+<5>[  402.246130] z50: r46 done ep0out len 64 actual 64 status 0 dma 0x81960000
+<5>[  402.246290] z50: r46 event 000020c0
+<5>[  402.246643] z50: r46 event 0000c040
+<5>[  402.246870] z50: r46 event 0000c040
+<5>[  402.247061] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  402.247220] z50: r46 event 000010c2
+<5>[  402.247358] z50: r46 event 0000c042
+<5>[  402.247474] z50: r46 done ep0out len 38 actual 38 status 0 dma 0x81960000
+<5>[  402.247614] z50: r46 event 000020c0
+<5>[  402.247777] z50: r46 event 0000c040
+<5>[  402.946132] z50: usb: t+325s: DSTS 0x8382a0 DCTL 0x8cf00000 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 137 kicks 0 DALEPENA 0x3 DEPCMD 0x6 0x10006 0x30808 0x20808
+<5>[  403.985786] z50: alive 390s
+<5>[  405.762547] z50: r46 event 00000101
+<5>[  405.773877] z50: r46 event 00000201
+<5>[  405.808598] z50: r46 event 0000c040
+<5>[  405.808903] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  405.809060] z50: r46 event 000010c2
+<5>[  405.809267] z50: r46 event 0000c042
+<5>[  405.809415] z50: r46 done ep0out len 18 actual 18 status 0 dma 0x81960000
+<5>[  405.809561] z50: r46 event 000020c0
+<5>[  405.809802] z50: r46 event 0000c040
+<5>[  405.814508] z50: r46 event 00000101
+<5>[  405.825900] z50: r46 event 00000201
+<5>[  405.860611] z50: r46 event 0000c040
+<5>[  405.860924] z50: r47 setup 00 05 0020 0000 0000 -> 0
+<5>[  405.861103] z50: r46 event 000020c2
+<5>[  405.861447] z50: r46 event 0000c042
+<5>[  405.871643] z50: r46 event 0000c040
+<5>[  405.871957] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  405.872106] z50: r46 event 000010c2
+<5>[  405.872369] z50: r46 event 000090c2
+<5>[  405.872509] z50: r46 event 0000c042
+<5>[  405.872606] z50: r46 done ep0out len 18 actual 18 status 0 dma 0x81960000
+<5>[  405.872742] z50: r46 event 000020c0
+<5>[  405.872957] z50: r46 event 0000c040
+<5>[  405.908433] z50: r46 event 0000c040
+<5>[  405.908712] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  405.908872] z50: r46 event 000010c2
+<5>[  405.909023] z50: r46 event 0000c042
+<5>[  405.909139] z50: r46 done ep0out len 18 actual 18 status 0 dma 0x81960000
+<5>[  405.909273] z50: r46 event 000020c0
+<5>[  405.909570] z50: r46 event 0000c040
+<5>[  405.920119] z50: r46 event 0000c040
+<5>[  405.920437] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  405.920619] z50: r46 event 000010c2
+<5>[  405.920914] z50: r46 event 0000c042
+<5>[  405.921072] z50: r46 done ep0out len 18 actual 18 status 0 dma 0x81960000
+<5>[  405.921218] z50: r46 event 000020c0
+<5>[  405.921529] z50: r46 event 0000c040
+<5>[  405.929011] z50: r46 event 0000c040
+<5>[  405.929340] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  405.929496] z50: r46 event 000010c2
+<5>[  405.929740] z50: r46 event 0000c042
+<5>[  405.929886] z50: r46 done ep0out len 75 actual 75 status 0 dma 0x81960000
+<5>[  405.930028] z50: r46 event 000020c0
+<5>[  405.930328] z50: r46 event 0000c040
+<5>[  405.930532] z50: r46 event 0000c040
+<5>[  405.930700] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  405.930839] z50: r46 event 000010c2
+<5>[  405.930965] z50: r46 event 0000c042
+<5>[  405.931076] z50: r46 done ep0out len 12 actual 12 status 0 dma 0x81960000
+<5>[  405.931213] z50: r46 event 000020c0
+<5>[  405.931487] z50: r46 event 0000c040
+<5>[  405.931675] z50: r46 event 0000c040
+<5>[  405.931833] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  405.931973] z50: r46 event 000010c2
+<5>[  405.932104] z50: r46 event 0000c042
+<5>[  405.932231] z50: r46 done ep0out len 4 actual 4 status 0 dma 0x81960000
+<5>[  405.932369] z50: r46 event 000020c0
+<5>[  405.932646] z50: r46 event 0000c040
+<5>[  405.932854] z50: r46 event 0000c040
+<5>[  405.933021] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  405.933156] z50: r46 event 000010c2
+<5>[  405.933282] z50: r46 event 0000c042
+<5>[  405.933394] z50: r46 done ep0out len 38 actual 38 status 0 dma 0x81960000
+<5>[  405.933527] z50: r46 event 000020c0
+<5>[  405.933866] z50: r46 event 0000c040
+<5>[  405.957471] z50: r46 event 0000c040
+<5>[  405.958029] z50: r46 queue ep1out len 512 buf phys 0x818fcc00 flags 0x4009
+<5>[  405.958292] z50: r46 queue ep1out len 512 buf phys 0x818fca00 flags 0x4009
+<5>[  405.958480] z50: r46 queue ep1out len 512 buf phys 0x818fc800 flags 0x4009
+<5>[  405.958655] z50: r46 queue ep1out len 512 buf phys 0x818fc600 flags 0x4009
+<5>[  405.958817] z50: r46 queue ep1out len 512 buf phys 0x818fc400 flags 0x4009
+<5>[  405.958977] z50: r46 queue ep1out len 512 buf phys 0x818fc200 flags 0x4009
+<5>[  405.959136] z50: r46 queue ep1out len 512 buf phys 0x818fc000 flags 0x4009
+<5>[  405.959287] z50: r46 queue ep1out len 512 buf phys 0x818fd000 flags 0x4009
+<5>[  405.959445] z50: r46 queue ep1out len 512 buf phys 0x818fd200 flags 0x4009
+<5>[  405.959611] z50: r46 queue ep1out len 512 buf phys 0x818fd400 flags 0x4009
+<5>[  405.959767] z50: r46 queue ep1out len 512 buf phys 0x818fd600 flags 0x4009
+<5>[  405.959940] z50: r46 queue ep1out len 512 buf phys 0x818fd800 flags 0x4009
+<5>[  405.960113] z50: r46 queue ep1out len 512 buf phys 0x818fda00 flags 0x4009
+<5>[  405.960275] z50: r46 queue ep1out len 512 buf phys 0x818fdc00 flags 0x4009
+<5>[  405.960444] z50: r46 queue ep1out len 512 buf phys 0x818fde00 flags 0x4009
+<5>[  405.960602] z50: r46 queue ep1out len 512 buf phys 0x819a3e00 flags 0x4009
+<5>[  405.960891] z50: r46 queue ep2in len 10 buf phys 0x820c8400 flags 0x4009
+<5>[  405.961163] z50: r47 setup 00 09 0002 0000 0000 -> 0
+<5>[  405.961327] z50: r46 event 000020c2
+<5>[  405.961619] z50: r46 event 0000c042
+<5>[  405.961771] z50: r46 done ep0out len 0 actual 0 status 0 dma 0x81960000
+<5>[  405.962270] z50: r46 queue ep1in len 1 buf phys 0x819a3a00 flags 0x4009
+<5>[  405.962625] z50: r46 queue ep1in len 2 buf phys 0x819a3c00 flags 0x4009
+<5>[  405.962961] z50: r46 queue ep1in len 55 buf phys 0x818a1e00 flags 0x4009
+<5>[  405.963272] z50: r46 queue ep1in len 2 buf phys 0x818a1c00 flags 0x4009
+<5>[  405.963524] z50: r46 queue ep1in len 5 buf phys 0x818a1a00 flags 0x4009
+<5>[  405.963855] z50: r46 event 0000c040
+<5>[  405.964098] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  405.964241] z50: r46 event 000010c2
+<5>[  405.964390] z50: r46 event 0000c042
+<5>[  405.964526] z50: r46 done ep0out len 7 actual 7 status 0 dma 0x81960000
+<5>[  405.964675] z50: r46 event 000020c0
+<5>[  405.964997] z50: r46 event 0000c040
+<5>[  405.965216] z50: r46 event 0000c040
+<5>[  405.965358] z50: r47 setup 21 22 0000 0000 0000 -> 0
+<5>[  405.965497] z50: r46 event 000020c2
+<5>[  405.966033] z50: r46 event 0000c042
+<5>[  405.966254] z50: r46 done ep0out len 0 actual 0 status 0 dma 0x81960000
+<5>[  405.966481] z50: r46 event 0000c040
+<5>[  405.966681] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  405.966833] z50: r46 event 000010c0
+<5>[  405.966968] z50: r46 event 00002040
+<5>[  405.967087] z50: r46 done ep0out len 7 actual 7 status 0 dma 0x81960000
+<5>[  405.967233] z50: r46 event 000020c2
+<5>[  405.967576] z50: r46 event 0000c042
+<5>[  405.967830] z50: r46 event 0000c040
+<5>[  405.968035] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  405.968186] z50: r46 event 000010c2
+<5>[  405.968332] z50: r46 event 0000c042
+<5>[  405.968450] z50: r46 done ep0out len 7 actual 7 status 0 dma 0x81960000
+<5>[  405.968591] z50: r46 event 000020c0
+<5>[  405.968928] z50: r46 event 0000c040
+<5>[  405.972874] z50: r46 event 0000c040
+<5>[  405.973201] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  405.973374] z50: r46 event 000010c2
+<5>[  405.973568] z50: r46 event 0000c042
+<5>[  405.973703] z50: r46 done ep0out len 4 actual 4 status 0 dma 0x81960000
+<5>[  405.973855] z50: r46 event 000020c0
+<5>[  405.974201] z50: r46 event 0000c040
+<5>[  405.974666] z50: r46 event 0000c040
+<5>[  405.974926] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  405.975093] z50: r46 event 000010c2
+<5>[  405.975238] z50: r46 event 0000c042
+<5>[  405.975354] z50: r46 done ep0out len 64 actual 64 status 0 dma 0x81960000
+<5>[  405.975493] z50: r46 event 000020c0
+<5>[  405.976045] z50: r46 event 0000c040
+<5>[  405.976328] z50: r46 event 0000c040
+<5>[  405.976526] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  405.976684] z50: r46 event 000010c2
+<5>[  405.976893] z50: r46 event 0000c042
+<5>[  405.977030] z50: r46 done ep0out len 4 actual 4 status 0 dma 0x81960000
+<5>[  405.977182] z50: r46 event 000020c0
+<5>[  405.977499] z50: r46 event 0000c040
+<5>[  405.977712] z50: r46 event 0000c040
+<5>[  405.977894] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  405.978041] z50: r46 event 000010c2
+<5>[  405.978175] z50: r46 event 0000c042
+<5>[  405.978290] z50: r46 done ep0out len 38 actual 38 status 0 dma 0x81960000
+<5>[  405.978434] z50: r46 event 000020c0
+<5>[  405.978583] z50: r46 event 0000c040
+<5>[  405.983954] z50: r46 event 0000c040
+<5>[  405.984271] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  405.984443] z50: r46 event 000010c2
+<5>[  405.984733] z50: r46 event 0000c042
+<5>[  405.984880] z50: r46 done ep0out len 64 actual 64 status 0 dma 0x81960000
+<5>[  405.985048] z50: r46 event 000020c0
+<5>[  405.985658] z50: r46 event 0000c040
+<5>[  405.985976] z50: r46 event 0000c040
+<5>[  405.986179] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  405.986342] z50: r46 event 000010c2
+<5>[  405.986564] z50: r46 event 0000c042
+<5>[  405.986711] z50: r46 done ep0out len 38 actual 38 status 0 dma 0x81960000
+<5>[  405.986866] z50: r46 event 000020c0
+<5>[  405.987196] z50: r46 event 0000c040
+<5>[  405.990596] z50: r46 event 0000c040
+<5>[  405.990897] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  405.991055] z50: r46 event 000010c2
+<5>[  405.991293] z50: r46 event 0000c042
+<5>[  405.991447] z50: r46 done ep0out len 4 actual 4 status 0 dma 0x81960000
+<5>[  405.991589] z50: r46 event 000020c0
+<5>[  405.991882] z50: r46 event 0000c040
+<5>[  405.992341] z50: r46 event 0000c040
+<5>[  405.992575] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  405.992722] z50: r46 event 000010c2
+<5>[  405.992868] z50: r46 event 0000c042
+<5>[  405.992983] z50: r46 done ep0out len 64 actual 64 status 0 dma 0x81960000
+<5>[  405.993125] z50: r46 event 000020c0
+<5>[  405.993415] z50: r46 event 0000c040
+<5>[  405.993615] z50: r46 event 0000c040
+<5>[  405.993787] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  405.993927] z50: r46 event 000010c2
+<5>[  405.994053] z50: r46 event 0000c042
+<5>[  405.994163] z50: r46 done ep0out len 38 actual 38 status 0 dma 0x81960000
+<5>[  405.994293] z50: r46 event 000020c0
+<5>[  405.994565] z50: r46 event 0000c040
+<5>[  407.985700] z50: usb: t+330s: DSTS 0x26e78 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 207 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  414.225875] z50: alive 400s
+<5>[  418.065750] z50: usb: t+340s: DSTS 0x24658 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 207 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  424.466857] z50: alive 410s
+<5>[  428.145646] z50: usb: t+350s: DSTS 0x21e38 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 207 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  434.705948] z50: alive 420s
+<5>[  438.225693] z50: usb: t+360s: DSTS 0x3f618 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 207 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  444.945600] z50: alive 430s
+<5>[  448.305902] z50: usb: t+370s: DSTS 0x3ce08 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 207 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  455.185885] z50: alive 440s
+<5>[  458.395756] z50: usb: t+380s: DSTS 0x3a860 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 207 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  465.426025] z50: alive 450s
+<5>[  468.465795] z50: usb: t+390s: DSTS 0x37dc8 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 207 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  475.666145] z50: alive 460s
+<5>[  478.489955] z50: r46 event 00004086
+<5>[  478.490225] z50: r46 done ep1in len 1 actual 1 status 0 dma 0x819a3a00
+<5>[  478.490515] z50: r46 event 00004086
+<5>[  478.490675] z50: r46 done ep1in len 2 actual 2 status 0 dma 0x819a3c00
+<5>[  478.490841] z50: r46 event 00004086
+<5>[  478.490949] z50: r46 done ep1in len 55 actual 55 status 0 dma 0x818a1e00
+<5>[  478.491090] z50: r46 event 00004086
+<5>[  478.491194] z50: r46 done ep1in len 2 actual 2 status 0 dma 0x818a1c00
+<5>[  478.491331] z50: r46 event 00004086
+<5>[  478.491431] z50: r46 done ep1in len 5 actual 5 status 0 dma 0x818a1a00
+<5>[  478.491602] z50: r46 event 0000c040
+<5>[  478.491772] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  478.491909] z50: r46 event 000010c2
+<5>[  478.492043] z50: r46 event 0000c042
+<5>[  478.492164] z50: r46 done ep0out len 7 actual 7 status 0 dma 0x81960000
+<5>[  478.492316] z50: r46 event 000020c0
+<5>[  478.492468] z50: r46 event 0000c040
+<5>[  478.492645] z50: r46 event 0000c040
+<5>[  478.492806] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  478.492950] z50: r46 event 000010c2
+<5>[  478.493189] z50: r46 event 0000c042
+<5>[  478.493357] z50: r46 done ep0out len 7 actual 7 status 0 dma 0x81960000
+<5>[  478.493503] z50: r46 event 000020c0
+<5>[  478.493812] z50: r46 event 0000c040
+<5>[  478.494016] z50: r46 event 0000c040
+<5>[  478.494176] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  478.494312] z50: r46 event 000010c2
+<5>[  478.494443] z50: r46 event 0000c042
+<5>[  478.494565] z50: r46 done ep0out len 7 actual 7 status 0 dma 0x81960000
+<5>[  478.494710] z50: r46 event 000020c0
+<5>[  478.494873] z50: r46 event 0000c040
+<5>[  478.495037] z50: r46 event 0000c040
+<5>[  478.495205] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  478.495350] z50: r46 event 000010c2
+<5>[  478.495809] z50: r46 event 0000c042
+<5>[  478.496033] z50: r46 done ep0out len 7 actual 7 status 0 dma 0x81960000
+<5>[  478.496202] z50: r46 event 000020c0
+<5>[  478.496516] z50: r46 event 0000c040
+<5>[  478.496767] z50: r46 event 0000c040
+<5>[  478.496946] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  478.497094] z50: r46 event 000010c0
+<5>[  478.497240] z50: r46 event 00002040
+<5>[  478.497368] z50: r46 done ep0out len 7 actual 7 status 0 dma 0x81960000
+<5>[  478.497518] z50: r46 event 000020c2
+<5>[  478.497825] z50: r46 event 0000c042
+<5>[  478.498025] z50: r46 event 0000c040
+<5>[  478.498179] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  478.498318] z50: r46 event 000010c2
+<5>[  478.498451] z50: r46 event 0000c042
+<5>[  478.498566] z50: r46 done ep0out len 7 actual 7 status 0 dma 0x81960000
+<5>[  478.498702] z50: r46 event 000020c0
+<5>[  478.498850] z50: r46 event 0000c040
+<5>[  478.499184] z50: r46 event 0000c040
+<5>[  478.499352] z50: r47 setup 21 22 0003 0000 0000 -> 0
+<5>[  478.499490] z50: r46 event 000020c2
+<5>[  478.499842] z50: r46 event 0000c042
+<5>[  478.500028] z50: r46 done ep0out len 0 actual 0 status 0 dma 0x81960000
+<5>[  478.500228] z50: r46 event 0000c040
+<5>[  478.500406] z50: r47 setup 02 01 0000 0082 0000 -> 32767
+<5>[  478.500558] z50: r46 event 000020c2
+<5>[  478.515924] z50: r48 End Transfer complete (synthesized) ep2in flags 0x4819
+<5>[  478.516213] z50: r46 done ep2in len 10 actual 0 status -32 dma 0x820c8400
+<5>[  478.516775] z50: r46 event 0000c042
+<5>[  478.517036] z50: r46 event 0000c040
+<5>[  478.517227] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  478.517379] z50: r46 event 000010c0
+<5>[  478.517524] z50: r46 event 00002040
+<5>[  478.517635] z50: r46 done ep0out len 7 actual 7 status 0 dma 0x81960000
+<5>[  478.517783] z50: r46 event 000020c2
+<5>[  478.518101] z50: r46 event 0000c042
+<5>[  478.518321] z50: r46 event 0000c040
+<5>[  478.518501] z50: r47 setup 00 00 8196 0000 0000 -> 0
+<5>[  478.518638] z50: r46 event 000010c2
+<5>[  478.518777] z50: r46 event 0000c042
+<5>[  478.518889] z50: r46 done ep0out len 7 actual 7 status 0 dma 0x81960000
+<5>[  478.519033] z50: r46 event 000020c0
+<5>[  478.519331] z50: r46 event 0000c040
+<5>[  478.519722] z50: r46 event 00006084
+<5>[  478.519906] z50: r46 done ep1out len 512 actual 1 status 0 dma 0x818fcc00
+<5>[  478.521677] z50: r46 queue ep1out len 512 buf phys 0x818fcc00 flags 0x4009
+<5>[  478.523049] z50: r46 queue ep1in len 5 buf phys 0x818a1a00 flags 0x4009
+<5>[  478.523675] z50: r46 event 00004086
+<5>[  478.523883] z50: r46 done ep1in len 5 actual 5 status 0 dma 0x818a1a00
+<5>[  478.529082] z50: r46 event 0000c040
+<5>[  478.529364] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.529519] z50: r46 event 000020c2
+<5>[  478.529817] z50: r46 event 0000c042
+<5>[  478.539831] z50: r46 event 0000c040
+<5>[  478.540090] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.540242] z50: r46 event 000020c2
+<5>[  478.540512] z50: r46 event 0000c042
+<5>[  478.546160] z50: usb: t+400s: DSTS 0x8355c0 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 243 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  478.551784] z50: r46 event 0000c040
+<5>[  478.552052] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.552213] z50: r46 event 000020c2
+<5>[  478.552482] z50: r46 event 0000c042
+<5>[  478.563916] z50: r46 event 0000c040
+<5>[  478.564205] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.564357] z50: r46 event 000020c2
+<5>[  478.564636] z50: r46 event 0000c042
+<5>[  478.575884] z50: r46 event 0000c040
+<5>[  478.576182] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.576327] z50: r46 event 000020c2
+<5>[  478.576510] z50: r46 event 0000c042
+<5>[  478.587789] z50: r46 event 0000c040
+<5>[  478.588112] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.588253] z50: r46 event 000020c2
+<5>[  478.588440] z50: r46 event 0000c042
+<5>[  478.599816] z50: r46 event 0000c040
+<5>[  478.600128] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.600279] z50: r46 event 000020c2
+<5>[  478.600491] z50: r46 event 0000c042
+<5>[  478.611718] z50: r46 event 0000c040
+<5>[  478.612019] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.612173] z50: r46 event 000020c2
+<5>[  478.612433] z50: r46 event 0000c042
+<5>[  478.623912] z50: r46 event 0000c040
+<5>[  478.624161] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.624298] z50: r46 event 000020c2
+<5>[  478.624552] z50: r46 event 0000c042
+<5>[  478.635690] z50: r46 event 0000c040
+<5>[  478.635969] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.636143] z50: r46 event 000020c2
+<5>[  478.636474] z50: r46 event 0000c042
+<5>[  478.647852] z50: r46 event 0000c040
+<5>[  478.648101] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.648246] z50: r46 event 000020c2
+<5>[  478.648406] z50: r46 event 0000c042
+<5>[  478.659901] z50: r46 event 0000c040
+<5>[  478.660152] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.660301] z50: r46 event 000020c2
+<5>[  478.660553] z50: r46 event 0000c042
+<5>[  478.671931] z50: r46 event 0000c040
+<5>[  478.672198] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.672351] z50: r46 event 000020c2
+<5>[  478.672517] z50: r46 event 0000c042
+<5>[  478.683817] z50: r46 event 0000c040
+<5>[  478.684130] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.684303] z50: r46 event 000020c2
+<5>[  478.684638] z50: r46 event 0000c042
+<5>[  478.695810] z50: r46 event 0000c040
+<5>[  478.696086] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.696228] z50: r46 event 000020c2
+<5>[  478.696489] z50: r46 event 0000c042
+<5>[  478.707822] z50: r46 event 0000c040
+<5>[  478.708069] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.708212] z50: r46 event 000020c2
+<5>[  478.708364] z50: r46 event 0000c042
+<5>[  478.719787] z50: r46 event 0000c040
+<5>[  478.720090] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.720246] z50: r46 event 000020c2
+<5>[  478.720428] z50: r46 event 0000c042
+<5>[  478.731688] z50: r46 event 0000c040
+<5>[  478.731967] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.732119] z50: r46 event 000020c2
+<5>[  478.732418] z50: r46 event 0000c042
+<5>[  478.743721] z50: r46 event 0000c040
+<5>[  478.743998] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.744146] z50: r46 event 000020c2
+<5>[  478.744320] z50: r46 event 0000c042
+<5>[  478.755886] z50: r46 event 0000c040
+<5>[  478.756161] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.756301] z50: r46 event 000020c2
+<5>[  478.756491] z50: r46 event 0000c042
+<5>[  478.767719] z50: r46 event 0000c040
+<5>[  478.768019] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.768157] z50: r46 event 000020c2
+<5>[  478.768426] z50: r46 event 0000c042
+<5>[  478.780016] z50: r46 event 0000c040
+<5>[  478.780262] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.791849] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.804166] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.815901] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.827741] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.839836] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.851765] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.863815] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.877064] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.888566] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.899811] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.911874] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.923751] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.935251] z50: r46 event 00004086
+<5>[  478.935918] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.947627] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.952454] z50: r46 event 00004086
+<5>[  478.959784] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.962574] z50: r46 done ep1in len 17 actual 17 status 0 dma 0x818a1a00
+<5>[  478.971739] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.983645] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  478.989586] z50: r46 done ep1in len 2 actual 2 status 0 dma 0x818a1c00
+<5>[  478.996142] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.008210] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<12>[  479.009753] z50: BT listener request done
+<5>[  479.019754] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<12>[  479.031307] z50: BT power RX valid=true family=11 route=2 len=8 code=4 arg=0 payload=04000000000000000000000000000000
+<5>[  479.031738] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.043818] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.055858] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<12>[  479.056505] z50: BT reply 6 sent
+<5>[  479.067725] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.079796] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.091845] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<12>[  479.102955] z50: BT listener reply ok=true
+<5>[  479.103970] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.115837] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.128193] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.139967] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<12>[  479.142285] z50: BT listener reply done
+<5>[  479.151730] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.163701] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.163962] z50: r46 event 000020c2
+<12>[  479.168709] z50: BT prepare request done
+<5>[  479.175862] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.187751] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<12>[  479.189365] z50: BT register 0428212c: 0000000f -> 0000000f
+<5>[  479.199750] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<12>[  479.208898] z50: BT register 0428202c: 000033b2 -> 000033ba
+<5>[  479.211777] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.223691] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<12>[  479.230067] z50: BT enable pin high done
+<5>[  479.235920] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.247872] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<12>[  479.252260] z50: BT register 04282120: 0000de60 -> 0000de60
+<5>[  479.259854] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<12>[  479.271524] z50: BT register 04282020: 0000e11f -> 0000e11f
+<5>[  479.272066] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.283779] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<12>[  479.292553] z50: BT wake pin release done
+<5>[  479.295850] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.308493] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.319730] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.331894] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.343786] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.355725] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.367896] z50: r46 event 0000c040
+<5>[  479.368185] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.379722] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.391808] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.403830] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.415702] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.427865] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.439790] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.451846] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.463704] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.475821] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.487763] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.499821] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.511762] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.523719] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.535869] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.547901] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.559852] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.560203] z50: r46 event 0000c042
+<5>[  479.571972] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.583928] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.595837] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.607758] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.619733] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.631956] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.643769] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<12>[  479.652009] z50: BT register 04280088: 000000ee -> 000000aa
+<5>[  479.655870] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.667880] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<12>[  479.673264] z50: BT group selector done
+<5>[  479.679729] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.691768] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<12>[  479.700840] z50: BT power on request done
+<5>[  479.703774] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.715720] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<12>[  479.721559] z50: BT register 04282220: 0000011f -> 0000c11f
+<5>[  479.727648] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<12>[  479.738693] z50: BT pin mux done
+<5>[  479.739749] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.751656] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.763718] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.763971] z50: r46 event 000020c2
+<5>[  479.775694] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.787653] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.799765] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.811739] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<12>[  479.813154] z50: BT module line P9.0=1 listener=true
+<5>[  479.823698] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.835761] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<12>[  479.843636] z50: BT module line done
+<5>[  479.847718] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.859825] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.871834] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.883784] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.895985] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.907801] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.919807] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.931788] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.943756] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.955837] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.967802] z50: r46 event 0000c040
+<5>[  479.968106] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.979841] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  479.991806] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.003658] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.015790] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.027897] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.039832] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.051765] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<6>[  480.061818] sdhci-milbeaut 2a200000.mmc: Z50 SDIO fixed 1.8 V signaling
+<5>[  480.063907] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.079913] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.091880] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.103926] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<6>[  480.113554] mmc1: SDHCI controller on f_sdh30 [2a200000.mmc] using ADMA
+<5>[  480.115968] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.127828] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.139765] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.151806] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.163780] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.164191] z50: r46 event 0000c042
+<5>[  480.175986] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.187708] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.199775] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.211698] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.223700] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.235770] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.247838] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.259851] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.271679] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<6>[  480.283649] mmc1: new high speed SDIO card at address 0001
+<5>[  480.285817] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.295847] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.307764] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<6>[  480.319076] brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac43455-sdio for chip BCM4345/6
+<5>[  480.320667] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<4>[  480.322298] brcmfmac mmc1:0001:1: Direct firmware load for brcm/brcmfmac43455-sdio.nikon,z50.bin failed with error -2
+<5>[  480.332436] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<4>[  480.342170] brcmfmac mmc1:0001:1: Direct firmware load for brcm/brcmfmac43455-sdio.clm_blob failed with error -2
+<5>[  480.343802] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.356006] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.367888] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.368180] z50: r46 event 000020c2
+<5>[  480.379809] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.392061] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.404022] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.415807] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.427760] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.439842] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.451871] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.463936] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.475930] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.487877] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.499870] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.511971] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.524061] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<6>[  480.525282] brcmfmac: brcmf_c_process_clm_blob: no clm_blob available (err=-2), device may have limited channels available
+<6>[  480.528640] brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM4345/6 wl0: Jan 18 2022 01:16:31 version 7.45.244 (408afbc CY) FWID 01-b633c7e7
+<5>[  480.535898] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.547836] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.560000] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.572282] z50: r46 event 0000c040
+<5>[  480.572578] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.583919] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.595860] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.608135] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.619823] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.631955] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.643895] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.656218] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.667787] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.679874] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.691990] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.704530] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.715904] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.728584] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.740294] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<7>[  480.742594] busybox: CONFIG_KUSER_HELPERS disabled at 0xffff0fe0
+<5>[  480.751859] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.758455] z50: r46 done ep1in len 47 actual 47 status 0 dma 0x818a1c00
+<5>[  480.763718] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.775805] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.787710] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<7>[  480.793244] busybox: CONFIG_KUSER_HELPERS disabled at 0xffff0fe0
+<5>[  480.799823] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.807089] z50: r46 event 00004086
+<5>[  480.811795] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.823895] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.835911] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.847838] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.859847] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.871850] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.883983] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.895985] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.907997] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.919843] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.931804] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.944132] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.955917] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.967952] z50: r46 event 0000c040
+<5>[  480.968204] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.979902] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  480.991867] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.003812] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.015754] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.027926] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.039971] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.051877] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.063915] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.075788] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.087777] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.100098] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.111804] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.123887] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.135760] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.147791] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.159804] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.160158] z50: r46 event 0000c042
+<5>[  481.171996] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.183825] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.195791] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.207851] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.219718] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.231827] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.243856] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.255880] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.267864] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.279811] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.291799] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.304418] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.315814] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.327883] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.339804] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.351731] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.363896] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.364175] z50: r46 event 000020c2
+<5>[  481.375844] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.387834] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.399986] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.411788] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.423937] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.435823] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.447968] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.459878] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.471966] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.483839] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.495898] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.507860] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.519999] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.531927] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.543878] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.555908] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.567849] z50: r46 event 0000c040
+<5>[  481.568129] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.579844] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.591857] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.604180] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.615738] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.627817] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.640011] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.651888] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.664107] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.675960] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.687901] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.699901] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.711853] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.723862] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.735790] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.747889] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.759861] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.760218] z50: r46 event 0000c042
+<5>[  481.771865] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.783800] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.795942] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.807846] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.819848] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.831861] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.843789] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.855911] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.867853] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.879866] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.891848] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.903735] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.915769] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.928074] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.939962] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.951887] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.963841] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.964094] z50: r46 event 000020c2
+<5>[  481.975905] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  481.987917] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.000000] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.011873] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.023873] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.035897] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.047968] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.059895] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.071889] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.083932] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.095937] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.107952] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.119937] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.131988] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.143929] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.156048] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.167906] z50: r46 event 0000c040
+<5>[  482.168167] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.179960] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.191916] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.203910] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.215894] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.227881] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.239892] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.252016] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.263940] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.276016] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.287963] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.299977] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.312122] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.323967] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.336015] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.347947] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.359902] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.360273] z50: r46 event 0000c042
+<5>[  482.371917] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.384134] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.396014] z50: r47 setup 02 01 0000 0082 0000 -> 0
+<5>[  482.563900] z50: r46 event 000020c2
+<5>[  482.767877] z50: r46 event 0000c040
+<5>[  483.585699] z50: usb: t+405s: DSTS 0x824190 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 1022 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  485.905612] z50: alive 470s
+<5>[  488.625683] z50: usb: t+410s: DSTS 0x832d80 DCTL 0x8cf00a00 GEVNTCOUNT 0x0 GEVNTSIZ 0x1000 ADR 0x8190e000 phy 0x40 irq 31 count 1024 kicks 0 DALEPENA 0x2f DEPCMD 0x6 0x10006 0x30007 0x20007
+<5>[  494.245143] z50: r46 event 000010c2
+<5>[  494.336732] z50: r46 event 0000c042
+<5>[  494.540767] z50: r46 event 000020c2
+<5>[  494.660415] z50: r46 event 0000c040

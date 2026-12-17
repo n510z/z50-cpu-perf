@@ -1,17 +1,31 @@
 # z50-cpu-perf — исследование CPU и производительности Nikon Z50
 
+[English version](README.md)
+
 <!-- quick-start -->
-## Повторить разбор журнала · Replay the log
+**RU**  Как работают процессор и тактирование Nikon Z50? Здесь собраны измерения и исходные журналы. Начните с извлечения страниц регистров из записи реального запуска Linux.
+
+**EN**  Explore CPU and clock measurements on the Nikon Z50. Start by extracting register pages from a recorded Linux session on the camera.
+
+## Проверка на ПК · Check on your PC
 
 | Русский | English |
 |---|---|
-| Сохраните [журнал r89](https://raw.githubusercontent.com/n510z/z50-open-gate/main/collection/workspace-archive/linux-r1-r102/out/camera-runs/r89-fault-20261203-225821.txt) как `r89-fault-20261203-225821.txt` в корне проекта. Нужен Python 3.12. | Save the [r89 log](https://raw.githubusercontent.com/n510z/z50-open-gate/main/collection/workspace-archive/linux-r1-r102/out/camera-runs/r89-fault-20261203-225821.txt) as `r89-fault-20261203-225821.txt` in the project root. Use Python 3.12. |
-| Сравните адреса и значения в `pages.txt` с [контрольной выборкой](data/pgdump-r89-20261203-clock-pages.txt). Анализ не меняет частоту процессора. | Compare addresses and values in `pages.txt` with the [reference](data/pgdump-r89-20261203-clock-pages.txt). This analysis does not change the CPU clock. |
+| Python 3.12. [Журнал r89](data/r89-fault-20261203-225821.txt) и [контрольная выборка](data/pgdump-r89-20261203-clock-pages.txt) входят в проект. | Use Python 3.12. The [r89 transcript](data/r89-fault-20261203-225821.txt) and [reference](data/pgdump-r89-20261203-clock-pages.txt) are included. |
+| `R89-PASS` подтверждает совпадение 20 страниц. Тест не меняет частоту процессора. | `R89-PASS` confirms that 20 pages match. The test never changes the CPU clock. |
 
-**PowerShell · из корня проекта / from the repository root**
+**Code → Download ZIP** · Распакуйте проект и откройте PowerShell в папке с [reproduce.py](reproduce.py). / Extract the project and open PowerShell in the folder containing [reproduce.py](reproduce.py).
 
 ```powershell
-py -3.12 -I -B -X utf8 tools/pgdump/extract_pgdump.py r89-fault-20261203-225821.txt pages.txt
+py -3.12 -B reproduce.py
+```
+
+**RU**  Чтобы сохранить результат, выполните команду ниже в папке без `pages.txt`.
+
+**EN**  To keep the results, run this in a folder without an existing `pages.txt`.
+
+```powershell
+py -3.12 -I -B -X utf8 tools/pgdump/extract_pgdump.py data/r89-fault-20261203-225821.txt pages.txt
 ```
 
 **RU** · [Результаты](docs/proven-cpu-facts.ru.md) · [Данные и скрипты](docs/tools-and-artifacts.ru.md)
@@ -19,9 +33,8 @@ py -3.12 -I -B -X utf8 tools/pgdump/extract_pgdump.py r89-fault-20261203-225821.
 **EN** · [Findings](docs/proven-cpu-facts.md) · [Data and scripts](docs/tools-and-artifacts.md)
 
 [Опыты по теме / Related tests (reports in Russian)](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/2026-12-04-cpu-fpu-clock/README.ru.md) · [Все 12 серий / All 12 series](https://github.com/n510z/z50-open-gate/blob/main/collection/workspace-archive/isledovania/README.ru.md)
-<!-- /quick-start -->
 
-[English version](README.md)
+<!-- /quick-start -->
 
 > **[Поддержать проект](https://donatr.ee/zondst/)** · Разработка заняла почти два месяца. Ваша поддержка поможет продолжить исследования Nikon Z50, тестировать новые функции на камере и выпускать обновления.
 
